@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>API-avaimet</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-avain kumottu.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API-avain päivitetty.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API-avainten sivutus</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Toiminnot</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>Aktiivinen</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktiiviset avaimet</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Kaikki</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>API-avaimella on samat käyttöoikeudet kuin sen omistajalla. Lähetä se Authorization: Bearer -otsakkeen avulla.</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>API-avain perii nykyiset tilikunnallisuudet ja luoiston pääsyn. Lähetä se käyttämällä Authorization: Bearer. Voit muuttaa minkä tahansa avaimen vanhenemisaikaa (enintään 100 vuotta) ilman salaisuuden vaihtamista.</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>Automaatisoi lautojasi henkilökohtaisilla API-avaimilla</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Tyhjennä suodattimet</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sarakkeen järjestys</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>Kopioi tämä avain nyt. Sitä ei näytetä uudelleen.</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>Luo uusi API-avain</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Luo uusi avain</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Luo ensimmäinen avain</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>Luo henkilökohtainen API-avain Kanban CLI:n, SDK:n tai skriptien todennustaan nykyisillä oikeuksillasi.</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>Luotu</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Muokkaa</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>Vanhenee</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>Vanhentunut</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Vanhentuneet avaimet</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Ei pian</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Päätyy ensimmäisenä</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Suodata tilan mukaan</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>Avain</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Viimeksi käytetty</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>Hallinnoi henkilökohtaisia tunnuksia Kanban CLI:lle, SDK:lle ja HTTP API:lle.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Eniten kutsuja</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Nimi</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Nimi / Avain</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ei koskaan</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Uusimmat ensin</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Yhtään API-avainta ei vastaa nykyistä suodatinta.</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>Ei API-avaimia vielä.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Edellinen</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Viimeksi käytetty</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>Peruuta</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Hae API-avaimia</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Hae nimi tai etuliite...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Lajittele API-avaimet</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Tila</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Tila / Vastaanotto</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Yhteensä kutsuja</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Käyttö</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>API-avaimesi</value>
   </data>
 
 </root>

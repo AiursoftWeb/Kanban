@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>API-nycklar</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API-nyckel återskåp.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API-nyckel uppdaterad.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Paginering av API-nycklar</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Åtgärder</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>Aktiv</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Aktiva nycklar</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Alla</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>En API-nyckel har samma behörigheter som dess ägare. Skicka den med Authorization: Bearer.</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>En API-nyckel ärver dina aktuella kontobehörigheter och tillgång till anslagstavlor. Skicka den med Authorization: Bearer. Du kan justera utgångstiden för vilken nyckel som helst (upp till 100 år) utan att ändra hemligheten.</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>Automatisera dina brädor med personliga API-nycklar</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Rensa filter</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Kolumnsortering</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>Kopiera denna nyckel nu. Den visas inte igen.</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>Skapa ny API-nyckel</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Skapa ny nyckel</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Skapa din första nyckel</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>Skapa en personlig API-nyckel för att autentisera Kanban CLI, SDK eller skript med dina aktuella behörigheter.</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>Skapad</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Redigera</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>Utgångsdatum</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>Utgången</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Utgångna nycklar</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Utgår snart</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Snarast utgående</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filtrera efter status</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>Nyckel</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Senast använd</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>Hantera personliga autentiseringsuppgifter för Kanban CLI, SDK och HTTP API.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Flest anrop</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Namn</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Namn / Nyckel</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Aldrig</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Nyast först</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Nästa</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Inga API-nycklar matchar ditt aktuella filter.</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>Inga API-nycklar ännu.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Föregående</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Senast använda</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>Återkalla</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Sök API-nycklar</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Sök namn eller prefix...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sortera API-nycklar</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Status / Utgår</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Totalt antal anrop</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Använd</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>Dina API-nycklar</value>
   </data>
 
 </root>

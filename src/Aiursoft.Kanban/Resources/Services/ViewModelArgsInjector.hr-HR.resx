@@ -24,6 +24,9 @@
   <data name="AI Report Settings" xml:space="preserve">
     <value>Postavke AI izvještaja</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>Korištenje API ključa</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>API ključevi</value>
   </data>
@@ -89,6 +92,9 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>Direktorij</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>Uredi API ključ</value>
   </data>
   <data name="Edit Board" xml:space="preserve">
     <value>Uredi dasku</value>
@@ -197,6 +203,9 @@
   </data>
   <data name="Report Details" xml:space="preserve">
     <value>Detalji izvještaja</value>
+  </data>
+  <data name="Revoke API Key" xml:space="preserve">
+    <value>Opozovi API ključ</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Detalji uloge</value>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Key Created!" xml:space="preserve">
+    <value>API 키가 생성되었습니다!</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>활성</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>API 키로 돌아가기</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>curl로 HTTP API 호출</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>복사됨.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>복사 실패. 선택된 명령어를 수동으로 복사하세요.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>편집</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>만료됨</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>만료</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>곧 만료됨</value>
+  </data>
+  <data name="Key Prefix" xml:space="preserve">
+    <value>키 접두사</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>마지막 사용</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>사용 안 함</value>
+  </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>새 API 키를 지금 복사하세요. 다시 볼 수 없습니다!</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.Kanban.Client." xml:space="preserve">
+    <value>YOUR_API_KEY를 저장된 키로 교체하세요. dotnet tool install -g Aiursoft.Kanban.Client 명령어로 CLI를 전역으로 설치하세요.</value>
+  </data>
+  <data name="Send the personal API key in the Authorization: Bearer header for any API endpoint." xml:space="preserve">
+    <value>모든 API 엔드포인트에 대해 Authorization: Bearer 헤더에 개인 API 키를 전송하세요.</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>한 번만 표시</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>키를 소스 제어에 커밋하는 대신 마스킹된 CI 시크릿으로 저장하세요.</value>
+  </data>
+  <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
+    <value>이 시크릿을 비밀번호 관리자나 CI 시크릿 볼트에 저장하세요.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>총 호출 수</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>CI / 환경 변수 사용</value>
+  </data>
+  <data name="Use this key to authenticate the Kanban CLI, SDK, or HTTP API requests with your current account permissions." xml:space="preserve">
+    <value>이 키를 사용하여 현재 계정 권한으로 Kanban CLI, SDK 또는 HTTP API 요청을 인증하세요.</value>
+  </data>
+  <data name="Use with Kanban CLI (Recommended)" xml:space="preserve">
+    <value>Kanban CLI 사용 (권장)</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>새 API 키</value>
+  </data>
+
+</root>

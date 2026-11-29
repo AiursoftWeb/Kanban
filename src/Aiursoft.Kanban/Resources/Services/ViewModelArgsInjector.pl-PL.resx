@@ -24,6 +24,9 @@
   <data name="AI Report Settings" xml:space="preserve">
     <value>Ustawienia raportów AI</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>Wykorzystanie klucza API</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>Klucze API</value>
   </data>
@@ -98,6 +101,9 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>Katalog</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>Edytuj klucz API</value>
   </data>
   <data name="Edit Board" xml:space="preserve">
     <value>Edytuj tablicę</value>
@@ -206,6 +212,9 @@
   </data>
   <data name="Report Details" xml:space="preserve">
     <value>Szczegóły raportu</value>
+  </data>
+  <data name="Revoke API Key" xml:space="preserve">
+    <value>Cofnij klucz API</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Szczegóły roli</value>

@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>API Keys</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API key revoked.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API key updated.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API keys pagination</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Actions</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>Active</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Active Keys</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>An API key has the same permissions as its owner. Send it using Authorization: Bearer.</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret.</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>Automate your boards with personal API keys</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Clear Filters</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Column Sort</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>Copy this key now. It will not be shown again.</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>Create New API Key</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Create New Key</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Create Your First Key</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions.</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>Created</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>Expiry</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>Expired</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Expired Keys</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Expiring Soon</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Expiring Soonest</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filter by status</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>Key</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Last Used</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>Manage personal credentials for the Kanban CLI, SDK, and HTTP API.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Most Calls</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Name / Key</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Newest First</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>No API keys match your current filter.</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>No API keys yet.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Recently Used</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>Revoke</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Search API keys</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Search name or prefix...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sort API keys</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Status / Expires</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Total Calls</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Use</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>Your API Keys</value>
   </data>
 
 </root>

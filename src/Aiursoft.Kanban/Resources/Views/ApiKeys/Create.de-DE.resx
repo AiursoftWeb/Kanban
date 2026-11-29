@@ -18,7 +18,25 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A name to help you identify where this key is used." xml:space="preserve">
+      <data name="1 Day" xml:space="preserve">
+    <value>1 Tag</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 Monat</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 Woche</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 Jahr</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 Jahre</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 Jahre</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
     <value>Ein Name, mit dem Sie erkennen können, wofür dieser Schlüssel verwendet wird.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -27,11 +45,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>Neuen API-Schlüssel erstellen</value>
   </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Ablaufdatum</value>
+  </data>
   <data name="Friendly Name" xml:space="preserve">
     <value>Anzeigename</value>
   </data>
   <data name="Generate Key" xml:space="preserve">
     <value>Schlüssel generieren</value>
+  </data>
+  <data name="Generate a personal credential for the Kanban CLI, SDK, or HTTP API using your account permissions." xml:space="preserve">
+    <value>Erstellen Sie eine persönliche Zugangsangabe für die Kanban-CLI, SDK oder HTTP-API unter Verwendung Ihrer Kontoberechtigungen.</value>
+  </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Schlüssel laufen automatisch ab (maximal 100 Jahre). Sie können das Ablaufdatum später anpassen, ohne den Schlüssel zu rotieren.</value>
   </data>
   <data name="New Key Details" xml:space="preserve">
     <value>Details des neuen Schlüssels</value>
@@ -41,6 +68,9 @@
   </data>
   <data name="Validity cannot exceed 15 years." xml:space="preserve">
     <value>Die Gültigkeitsdauer darf 15 Jahre nicht überschreiten.</value>
+  </data>
+  <data name="e.g. CI/CD Pipeline, Personal CLI" xml:space="preserve">
+    <value>z. B. CI/CD-Pipeline, persönliche CLI</value>
   </data>
 
 </root>

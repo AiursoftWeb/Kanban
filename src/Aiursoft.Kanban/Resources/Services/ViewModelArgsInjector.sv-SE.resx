@@ -24,6 +24,9 @@
   <data name="AI Report Settings" xml:space="preserve">
     <value>Inställningar för AI-rapport</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>API-nyckelanvändning</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>API-nycklar</value>
   </data>
@@ -98,6 +101,9 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>Katalog</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>Redigera API-nyckel</value>
   </data>
   <data name="Edit Board" xml:space="preserve">
     <value>Redigera bräda</value>
@@ -206,6 +212,9 @@
   </data>
   <data name="Report Details" xml:space="preserve">
     <value>Rapportdetaljer</value>
+  </data>
+  <data name="Revoke API Key" xml:space="preserve">
+    <value>Återkalla API-nyckel</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Rollinformation</value>

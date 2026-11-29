@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Key Created!" xml:space="preserve">
+    <value>API 金鑰已建立！</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>啟用中</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>返回 API 金鑰</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>使用 curl 呼叫 HTTP API</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>已複製。</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>複製失敗。請手動複製選取的命令。</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>已過期</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>到期日</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>即將到期</value>
+  </data>
+  <data name="Key Prefix" xml:space="preserve">
+    <value>金鑰前綴</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>最後使用</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>從未</value>
+  </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>請立即複製您的新 API 金鑰。您將無法再次看到它！</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.Kanban.Client." xml:space="preserve">
+    <value>請將 YOUR_API_KEY 替換為您儲存的金鑰。使用 dotnet tool install -g Aiursoft.Kanban.Client 全域安裝 CLI。</value>
+  </data>
+  <data name="Send the personal API key in the Authorization: Bearer header for any API endpoint." xml:space="preserve">
+    <value>在任何 API 端點中，請在 Authorization: Bearer 標頭中傳送個人 API 金鑰。</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>僅顯示一次</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>請將金鑰儲存為已遮蔽的 CI 秘密變數，而非將其提交至版本控制系統。</value>
+  </data>
+  <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
+    <value>請將此金鑰儲存於您的密碼管理器或 CI 金鑰儲存庫中。</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>總呼叫次數</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>在 CI / 環境變數中使用</value>
+  </data>
+  <data name="Use this key to authenticate the Kanban CLI, SDK, or HTTP API requests with your current account permissions." xml:space="preserve">
+    <value>使用此金鑰，以您目前的帳戶權限驗證 Kanban CLI、SDK 或 HTTP API 請求。</value>
+  </data>
+  <data name="Use with Kanban CLI (Recommended)" xml:space="preserve">
+    <value>使用 Kanban CLI（建議）</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>您的新 API 金鑰</value>
+  </data>
+
+</root>

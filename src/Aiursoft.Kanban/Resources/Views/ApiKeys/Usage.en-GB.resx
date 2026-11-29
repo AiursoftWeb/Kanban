@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Key Created!" xml:space="preserve">
+    <value>API Key Created!</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>Back to API Keys</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>Call the HTTP API with curl</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Copied.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Copy failed. Copy the selected command manually.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>Expires</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Expiring Soon</value>
+  </data>
+  <data name="Key Prefix" xml:space="preserve">
+    <value>Key Prefix</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Last Used</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Please copy your new API key now. You won&apos;t be able to see it again!</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.Kanban.Client." xml:space="preserve">
+    <value>Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.Kanban.Client.</value>
+  </data>
+  <data name="Send the personal API key in the Authorization: Bearer header for any API endpoint." xml:space="preserve">
+    <value>Send the personal API key in the Authorization: Bearer header for any API endpoint.</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Shown Once</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>Store the key as a masked CI secret instead of committing it to source control.</value>
+  </data>
+  <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
+    <value>Store this secret in your password manager or CI secrets vault.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Total Calls</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>Use in CI / Environment Variables</value>
+  </data>
+  <data name="Use this key to authenticate the Kanban CLI, SDK, or HTTP API requests with your current account permissions." xml:space="preserve">
+    <value>Use this key to authenticate the Kanban CLI, SDK, or HTTP API requests with your current account permissions.</value>
+  </data>
+  <data name="Use with Kanban CLI (Recommended)" xml:space="preserve">
+    <value>Use with Kanban CLI (Recommended)</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Your New API Key</value>
+  </data>
+
+</root>

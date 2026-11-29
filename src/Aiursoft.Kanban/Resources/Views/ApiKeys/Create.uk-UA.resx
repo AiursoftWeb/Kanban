@@ -18,7 +18,25 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A name to help you identify where this key is used." xml:space="preserve">
+      <data name="1 Day" xml:space="preserve">
+    <value>1 день</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 місяць</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 тиждень</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 рік</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 років</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 років</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
     <value>Назва, яка допоможе вам визначити, де використовується цей ключ.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -27,11 +45,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>Створити новий ключ API</value>
   </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Термін дії</value>
+  </data>
   <data name="Friendly Name" xml:space="preserve">
     <value>Зрозуміла назва</value>
   </data>
   <data name="Generate Key" xml:space="preserve">
     <value>Згенерувати ключ</value>
+  </data>
+  <data name="Generate a personal credential for the Kanban CLI, SDK, or HTTP API using your account permissions." xml:space="preserve">
+    <value>Створіть особисті облікові дані для Kanban CLI, SDK або HTTP API за допомогою прав вашого облікового запису.</value>
+  </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Ключі автоматично застарівають (максимум 100 років). Ви можете пізніше змінити час завершення дії без обертання ключа.</value>
   </data>
   <data name="New Key Details" xml:space="preserve">
     <value>Деталі нового ключа</value>
@@ -41,6 +68,9 @@
   </data>
   <data name="Validity cannot exceed 15 years." xml:space="preserve">
     <value>Строк дії не може перевищувати 15 років.</value>
+  </data>
+  <data name="e.g. CI/CD Pipeline, Personal CLI" xml:space="preserve">
+    <value>напр. CI/CD Pipeline, Особистий CLI</value>
   </data>
 
 </root>

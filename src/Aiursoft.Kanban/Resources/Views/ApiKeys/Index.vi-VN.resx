@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>Khóa API</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Đã thu hồi khóa API.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Đã cập nhật khóa API.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Phân trang khóa API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Thao tác</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>Đang hoạt động</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Khóa đang hoạt động</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>Khóa API có cùng quyền với chủ sở hữu của nó. Gửi khóa bằng Authorization: Bearer.</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>Khóa API kế thừa các quyền tài khoản và quyền truy cập bảng hiện tại của bạn. Hãy gửi nó bằng Authorization: Bearer. Bạn có thể điều chỉnh thời hạn của bất kỳ khóa nào (tối đa 100 năm) mà không cần thay đổi bí mật.</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>Tự động hóa bảng của bạn với các khóa API cá nhân</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Sắp xếp theo cột</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>Hãy sao chép khóa này ngay bây giờ. Khóa sẽ không được hiển thị lại.</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>Tạo Khóa API Mới</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Tạo khóa mới</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Tạo Chìa Khóa Đầu Tiên Của Bạn</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>Tạo một khóa API cá nhân để xác thực Kanban CLI, SDK hoặc các script bằng quyền hiện tại của bạn.</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>Đã tạo</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Chỉnh sửa</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>Ngày hết hạn</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>Đã hết hạn</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Khóa đã hết hạn</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Sắp hết hạn</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Sắp hết hạn sớm nhất</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Lọc theo trạng thái</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>Khóa</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Lần cuối sử dụng</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>Quản lý thông tin xác thực cá nhân cho Kanban CLI, SDK và HTTP API.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Nhiều cuộc gọi nhất</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Tên</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Tên / Khóa</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Chưa bao giờ</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Mới nhất trước</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Tiếp theo</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Không có khóa API nào khớp với bộ lọc hiện tại của bạn.</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>Chưa có khóa API nào.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Trước</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Sử dụng gần đây</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>Thu hồi</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Tìm kiếm khóa API</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Tìm kiếm tên hoặc tiền tố...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Sắp xếp khóa API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Trạng thái</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Trạng thái / Hết hạn</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Tổng số cuộc gọi</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Sử dụng</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>Khóa API của bạn</value>
   </data>
 
 </root>

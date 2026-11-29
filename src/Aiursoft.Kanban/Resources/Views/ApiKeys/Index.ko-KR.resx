@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>API 키</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API 키가 폐기되었습니다.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API 키가 업데이트되었습니다.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API 키 페이지네이션</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>작업</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>활성</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>활성 키</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>전체</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>API 키에는 소유자와 동일한 권한이 부여됩니다. Authorization: Bearer를 사용해 전송하세요.</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>API 키는 현재 계정 권한 및 보드 접근 권한을 상속합니다. Authorization: Bearer를 사용하여 전송하세요. 시크릿을 변경하지 않고도 모든 키의 만료 시간(최대 100년)을 조정할 수 있습니다.</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>개인 API 키로 보드를 자동화하세요</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>필터 지우기</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>열 정렬</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>지금 이 키를 복사하세요. 이 키는 다시 표시되지 않습니다.</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>새 API 키 만들기</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>새 키 만들기</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>첫 번째 키 만들기</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>현재 권한을 사용하여 Kanban CLI, SDK 또는 스크립트를 인증할 수 있는 개인용 API 키를 생성하세요.</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>생성일</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>편집</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>만료</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>만료됨</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>만료된 키</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>만료 임박</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>가장 먼저 만료 예정</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>상태별로 필터링</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>키</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>마지막 사용</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>Kanban CLI, SDK 및 HTTP API용 개인 자격 증명을 관리합니다.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>최다 호출</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>이름</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>이름 / 키</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>사용 안 함</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>최신순</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>다음</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>현재 필터에 해당하는 API 키가 없습니다.</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>아직 API 키가 없습니다.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>이전</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>최근 사용</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>취소</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>API 키 검색</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>이름 또는 접두사 검색...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>API 키 정렬</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>상태</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>상태 / 만료</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>총 호출 수</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>사용</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>API 키</value>
   </data>
 
 </root>

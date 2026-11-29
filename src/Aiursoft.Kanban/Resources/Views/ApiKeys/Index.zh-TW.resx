@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>API 金鑰</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>API 金鑰已撤銷。</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>API 金鑰已更新。</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>API 金鑰分頁</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>操作</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>啟用</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>有效金鑰</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>全部</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>API 金鑰擁有與其擁有者相同的權限。請使用 Authorization: Bearer 傳送。</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>API 金鑰會繼承您目前的帳戶權限和看板存取權。請使用 Authorization: Bearer 傳送。您可以調整任何金鑰的過期時間（最長 100 年），而無需更改金鑰。</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>使用個人 API 金鑰自動化您的看板</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>清除篩選器</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>欄位排序</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>請立即複製此金鑰，之後將不會再顯示。</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>建立新的 API 金鑰</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>建立新金鑰</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>建立您的第一個金鑰</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>建立個人 API 金鑰，以使用您目前的權限驗證 Kanban CLI、SDK 或腳本。</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>建立時間</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>編輯</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>到期日</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>已過期</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>已過期的金鑰</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>即將過期</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>最快到期</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>依狀態篩選</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>金鑰</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>最近使用</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>管理用於 Kanban CLI、SDK 及 HTTP API 的個人憑證。</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>呼叫次數最多</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>名稱</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>名稱 / 金鑰</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>從未</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>最新優先</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一頁</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>沒有 API 金鑰符合您目前的篩選條件。</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>尚無 API 金鑰。</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>上一頁</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>最近使用</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>撤銷</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>搜尋 API 金鑰</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>搜尋名稱或前綴...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>排序 API 金鑰</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>狀態</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>狀態 / 到期日</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>總呼叫次數</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>您的 API 金鑰</value>
   </data>
 
 </root>

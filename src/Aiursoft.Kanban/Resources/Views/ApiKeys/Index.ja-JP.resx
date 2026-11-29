@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>API キー</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>APIキーが無効になりました。</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>APIキーが更新されました。</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>APIキーのページネーション</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>操作</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>有効</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>有効なキー</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>APIキーには、その所有者と同じ権限があります。Authorization: Bearer を使用して送信してください。</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>APIキーは、現在のアカウントの権限とボードへのアクセスを継承します。Authorization: Bearer を使用して送信してください。シークレットを変更せずに、任意のキーの有効期限（最大100年）を調整できます。</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>個人用APIキーでボードを自動化</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>列の並び替え</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>今すぐこのキーをコピーしてください。今後表示されません。</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>新しいAPIキーを作成</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>新しいキーを作成</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>最初のキーを作成</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>現在の権限を使用して、Kanban CLI、SDK、またはスクリプトを認証するための個人用APIキーを作成します。</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>作成日時</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>編集</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>期限</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>期限切れ</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>期限切れのキー</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>期限間近</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>最も早く期限切れ</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>ステータスで絞り込む</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>キー</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>最終使用</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>Kanban CLI、SDK、HTTP API用の個人認証情報を管理します。</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>呼び出し回数が多い順</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>名前</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>名前 / キー</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>未使用</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>新しい順</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>現在のフィルター条件に一致するAPIキーはありません。</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>まだAPIキーがありません。</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>前へ</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>最近使用</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>取り消す</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>APIキーを検索</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>名前またはプレフィックスを検索...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>APIキーの並び替え</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>ステータス</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>ステータス / 有効期限</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>総呼び出し数</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>使用</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>API キー</value>
   </data>
 
 </root>

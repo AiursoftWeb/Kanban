@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Key Created!" xml:space="preserve">
+    <value>Kunci API Dibuat!</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>Kembali ke API Keys</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>Panggil API HTTP dengan curl</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Disalin.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Gagal menyalin. Salin perintah yang dipilih secara manual.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Ubah</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Kedaluwarsa</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>Berlaku Hingga</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Segera Kedaluwarsa</value>
+  </data>
+  <data name="Key Prefix" xml:space="preserve">
+    <value>Awal Kunci</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Terakhir Dipakai</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Tidak Pernah</value>
+  </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Silakan salin kunci API baru Anda sekarang. Anda tidak akan dapat melihatnya lagi!</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.Kanban.Client." xml:space="preserve">
+    <value>Ganti YOUR_API_KEY dengan kunci yang Anda simpan. Instal CLI secara global dengan dotnet tool install -g Aiursoft.Kanban.Client.</value>
+  </data>
+  <data name="Send the personal API key in the Authorization: Bearer header for any API endpoint." xml:space="preserve">
+    <value>Kirim kunci API pribadi di header Authorization: Bearer untuk setiap endpoint API.</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Tampil Sekali</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>Simpan kunci sebagai rahasia CI yang disamarkan alih-alih mengomitmennya ke kontrol sumber.</value>
+  </data>
+  <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
+    <value>Simpan rahasia ini di manajer kata sandi atau brankas rahasia CI Anda.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Total Panggilan</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>Gunakan di CI / Variabel Lingkungan</value>
+  </data>
+  <data name="Use this key to authenticate the Kanban CLI, SDK, or HTTP API requests with your current account permissions." xml:space="preserve">
+    <value>Gunakan kunci ini untuk mengautentikasi permintaan Kanban CLI, SDK, atau HTTP API dengan izin akun Anda saat ini.</value>
+  </data>
+  <data name="Use with Kanban CLI (Recommended)" xml:space="preserve">
+    <value>Gunakan dengan Kanban CLI (Direkomendasikan)</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>API Kunci Baru Anda</value>
+  </data>
+
+</root>

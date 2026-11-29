@@ -18,7 +18,25 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A name to help you identify where this key is used." xml:space="preserve">
+      <data name="1 Day" xml:space="preserve">
+    <value>1 Ngày</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1 Tháng</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1 Tuần</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1 Năm</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10 Năm</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100 Năm</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
     <value>Một tên để giúp bạn xác định vị trí sử dụng khóa này.</value>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -27,11 +45,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>Tạo khóa API mới</value>
   </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>Hết hạn</value>
+  </data>
   <data name="Friendly Name" xml:space="preserve">
     <value>Tên thân thiện</value>
   </data>
   <data name="Generate Key" xml:space="preserve">
     <value>Tạo khóa</value>
+  </data>
+  <data name="Generate a personal credential for the Kanban CLI, SDK, or HTTP API using your account permissions." xml:space="preserve">
+    <value>Tạo thông tin xác thực cá nhân cho Kanban CLI, SDK hoặc HTTP API bằng quyền tài khoản của bạn.</value>
+  </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>Khóa sẽ hết hạn tự động (tối đa 100 năm). Bạn có thể điều chỉnh thời gian hết hạn sau mà không cần xoay khóa.</value>
   </data>
   <data name="New Key Details" xml:space="preserve">
     <value>Chi tiết khóa mới</value>
@@ -41,6 +68,9 @@
   </data>
   <data name="Validity cannot exceed 15 years." xml:space="preserve">
     <value>Thời hạn không được vượt quá 15 năm.</value>
+  </data>
+  <data name="e.g. CI/CD Pipeline, Personal CLI" xml:space="preserve">
+    <value>vd. CI/CD Pipeline, CLI cá nhân</value>
   </data>
 
 </root>

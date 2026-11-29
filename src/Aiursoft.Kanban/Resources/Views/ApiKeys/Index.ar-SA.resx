@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>مفاتيح API</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>تمت إلغاء مفتاح API.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>تم تحديث مفتاح API.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>ترقيم صفحات مفاتيح API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>إجراءات</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>نشط</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>المفاتيح النشطة</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>يتمتع مفتاح API بنفس الصلاحيات التي يتمتع بها مالكه. أرسله باستخدام Authorization: Bearer.</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>يرث مفتاح API أذونات حسابك الحالية وصلاحيات الوصول إلى اللوحة. أرسله باستخدام Authorization: Bearer. يمكنك تعديل وقت انتهاء صلاحية أي مفتاح (حتى 100 سنة) دون تغيير المفتاح السري.</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>أتمم لوحاتك باستخدام مفاتيح API شخصية</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>مسح عوامل التصفية</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>فرز الأعمدة</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>انسخ هذا المفتاح الآن. لن يظهر مرة أخرى.</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>إنشاء مفتاح API جديد</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>إنشاء مفتاح جديد</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>أنشئ مفتاحك الأول</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>أنشئ مفتاح API شخصيًا للمصادقة على Kanban CLI أو SDK أو النصوص البرمجية باستخدام أذوناتك الحالية.</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>تاريخ الإنشاء</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>تاريخ الانتهاء</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>منتهي الصلاحية</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>المفاتيح المنتهية</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>قريبة الانتهاء</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>ينتهي سريانه قريبا</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>تصفية حسب الحالة</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>المفتاح</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>آخر استخدام</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>إدارة بيانات الاعتماد الشخصية لـ Kanban CLI و SDK و HTTP API.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>أعلى عدد من المكالمات</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>الاسم</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>الاسم / المفتاح</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>أبدًا</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>الأحدث أولاً</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>لا توجد مفاتيح API تطابق مرشحك الحالي.</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>لا توجد مفاتيح API بعد.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>استُخدمت مؤخرًا</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>إلغاء</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>البحث في مفاتيح API</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>ابحث عن الاسم أو البادئة...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>ترتيب مفاتيح API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>الحالة</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>الحالة / انتهاء الصلاحية</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>إجمالي المكالمات</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>استخدام</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>مفاتيح API الخاصة بك</value>
   </data>
 
 </root>

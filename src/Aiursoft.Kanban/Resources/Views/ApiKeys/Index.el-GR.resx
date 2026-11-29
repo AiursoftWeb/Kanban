@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>Κλειδιά API</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Το κλειδί API αποσύρθηκε.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Το κλειδί API ενημερώθηκε.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Σελιδοποίηση κλειδιών API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Ενέργειες</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>Ενεργό</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Ενεργές Κλειδιά</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Όλα</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>Μια κλειδί API έχει τα ίδια δικαιώματα με τον ιδιοκτήτη της. Στείλτε το χρησιμοποιώντας Authorization: Bearer.</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>Μια κλειδί API κληρονομεί τα τρέχοντα δικαιώματα του λογαριασμού σας και την πρόσβαση στο πίνακα. Στείλτε το χρησιμοποιώντας Authorization: Bearer. Μπορείτε να ρυθμίσετε τον χρόνο λήξης οποιασδήποτε κλειδιού (έως 100 χρόνια) χωρίς να αλλάξετε το μυστικό.</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>Αυτοματοποιήστε τα πίνακές σας με προσωπικά κλειδιά API</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Καθαρισμός Φίλτρων</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Ταξινόμηση Στήλης</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>Αντιγράψτε αυτό το κλειδί τώρα. Δεν θα εμφανιστεί ξανά.</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>Δημιουργία νέου κλειδιού API</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Δημιουργία Νέου Κλειδιού</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Δημιουργήστε το πρώτο σας κλειδί</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>Δημιουργήστε ένα προσωπικό κλειδί API για την πιστοποίηση του Kanban CLI, SDK ή των σενάριων χρησιμοποιώντας τα τρέχοντα δικαιώματά σας.</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>Δημιουργήθηκε</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Επεξεργασία</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>Λήξη</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>Έληξε</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Ληγμένες Κλειδιά</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Λήξη σύντομα</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Λήξη πρώτα</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Φιλτράρισμα κατά κατάσταση</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>Κλειδί</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Τελευταία Χρήση</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>Διαχείριση προσωπικών διαπιστευτηρίων για το Kanban CLI, το SDK και το HTTP API.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Περισσότερες Κλήσεις</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Όνομα</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Όνομα / Κλειδί</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ποτέ</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Νεότερα πρώτα</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Κανένα κλειδί API δεν ταιριάζει με τον τρέχοντα φίλτρο σας.</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>Δεν υπάρχουν ακόμη κλειδιά API.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Προηγούμενο</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Χρησιμοποιήθηκαν πρόσφατα</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>Ακύρωση</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Αναζήτηση κλειδιών API</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Αναζήτηση ονόματος ή προέφωδου...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Ταξινόμηση κλειδιών API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Κατάσταση</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Κατάσταση / Λήξη</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Συνολικές Κλήσεις</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Χρήση</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>Τα κλειδιά API σας</value>
   </data>
 
 </root>

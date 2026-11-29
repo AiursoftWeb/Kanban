@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Key Created!" xml:space="preserve">
+    <value>API-ключ створено!</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Активний</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>Повернутися до API-ключів</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>Викличіть HTTP API за допомогою curl</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Скопійовано.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Копіювати</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Не вдалося скопіювати. Скопіюйте вибрану команду вручну.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Редагувати</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Прострочено</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>Діє до</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Скоро закінчиться</value>
+  </data>
+  <data name="Key Prefix" xml:space="preserve">
+    <value>Префікс ключа</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Останнє використання</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ніколи</value>
+  </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Будь ласка, скопіюйте ваш новий API-ключ зараз. Ви не зможете побачити його знову!</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.Kanban.Client." xml:space="preserve">
+    <value>Замініть YOUR_API_KEY на ваш збережений ключ. Встановіть CLI глобально за допомогою dotnet tool install -g Aiursoft.Kanban.Client.</value>
+  </data>
+  <data name="Send the personal API key in the Authorization: Bearer header for any API endpoint." xml:space="preserve">
+    <value>Надішліть особистий API-ключ у заголовку Authorization: Bearer для будь-якої точки кінцевого API.</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Показано один раз</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>Зберігайте ключ як замаскований секрет CI замість того, щоб комітити його в систему контролю версій.</value>
+  </data>
+  <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
+    <value>Збережіть цей секрет у вашому менеджері паролів або сховищі секретів CI.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Загальна кількість викликів</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>Використання в CI / змінних середовища</value>
+  </data>
+  <data name="Use this key to authenticate the Kanban CLI, SDK, or HTTP API requests with your current account permissions." xml:space="preserve">
+    <value>Використовуйте цей ключ для автентифікації запитів Kanban CLI, SDK або HTTP API з поточними правами вашого облікового запису.</value>
+  </data>
+  <data name="Use with Kanban CLI (Recommended)" xml:space="preserve">
+    <value>Використання з Kanban CLI (Рекомендовано)</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Ваш новий API-ключ</value>
+  </data>
+
+</root>

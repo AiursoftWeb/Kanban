@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Key Created!" xml:space="preserve">
+    <value>API कुंजी बनाई गई!</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>सक्रिय</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>API कुंजियों पर वापस जाएँ</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>curl के साथ HTTP API को कॉल करें</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>कॉपी हो गया।</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>कॉपी करें</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>कॉपी विफल रहा। चयनित कमांड को मैन्युअली कॉपी करें।</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>समाप्त</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>समाप्ति</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>जल्द समाप्त हो रहा है</value>
+  </data>
+  <data name="Key Prefix" xml:space="preserve">
+    <value>की प्रीफिक्स</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>अंतिम उपयोग</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>कभी नहीं</value>
+  </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>कृपया अपना नया API कुंजी अभी कॉपी करें। आपको इसे फिर कभी नहीं दिखाई देगा!</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.Kanban.Client." xml:space="preserve">
+    <value>YOUR_API_KEY को अपने सहेजे गए कुंजी से बदलें। dotnet tool install -g Aiursoft.Kanban.Client के साथ CLI को वैश्विक रूप से इंस्टॉल करें।</value>
+  </data>
+  <data name="Send the personal API key in the Authorization: Bearer header for any API endpoint." xml:space="preserve">
+    <value>किसी भी API एंडपॉइंट के लिए Authorization: Bearer हेडर में अपना व्यक्तिगत API कुंजी भेजें।</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>एक बार दिखाया गया</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>सोर्स कंट्रोल में कमिट करने के बजाय, की को एक मास्क्ड CI सीक्रेट के रूप में स्टोर करें।</value>
+  </data>
+  <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
+    <value>इस रहस्य को अपने पासवर्ड मैनेजर या CI रहस्यों के भंडार में संग्रहीत करें।</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>कुल कॉल</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>CI / पर्यावरण चरों में उपयोग करें</value>
+  </data>
+  <data name="Use this key to authenticate the Kanban CLI, SDK, or HTTP API requests with your current account permissions." xml:space="preserve">
+    <value>इस कुंजी का उपयोग करके Kanban CLI, SDK, या HTTP API अनुरोधों को अपने वर्तमान खाता अनुमतियों के साथ प्रमाणीकृत करें।</value>
+  </data>
+  <data name="Use with Kanban CLI (Recommended)" xml:space="preserve">
+    <value>Kanban CLI के साथ उपयोग करें (अनुशंसित)</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>आपकी नई API कुंजी</value>
+  </data>
+
+</root>
