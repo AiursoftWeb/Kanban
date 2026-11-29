@@ -18,27 +18,37 @@ namespace Aiursoft.Kanban.Tests.IntegrationTests;
 public sealed class PersonalApiKeyTests : TestBase
 {
     [TestMethod]
-    public async Task CreateShowsSecretOnceAndPersistsOnlyHashWithFifteenYearLimit()
+    public async Task CreateShowsSecretOnceAndPersistsOnlyHashWithHundredYearLimit()
     {
         await RegisterAndLoginAsync();
-        var token = await CreateKeyAsync(CreateViewModel.MaximumExpirationDays);
+        var (token, usageLocation) = await CreateKeyWithLocationAsync(CreateViewModel.MaxExpirationDays);
         await using var scope = Server!.Services.CreateAsyncScope();
-        var key = await scope.ServiceProvider.GetRequiredService<TemplateDbContext>().PersonalApiKeys.SingleAsync(k => k.KeyHash == Hash(token));
+        var key = await scope.ServiceProvider.GetRequiredService<TemplateDbContext>()
+            .PersonalApiKeys.SingleAsync(k => k.KeyHash == Hash(token));
         Assert.AreEqual(Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token))), key.KeyHash);
         Assert.AreNotEqual(token, key.KeyHash);
         Assert.AreEqual(token[..15], key.Prefix);
-        Assert.IsLessThanOrEqualTo(key.CreatedAt.AddYears(15), key.ExpirationTime);
-        Assert.IsGreaterThan(key.CreatedAt.AddYears(14), key.ExpirationTime);
-        var again = await Http.GetAsync("/ApiKeys");
-        Assert.IsFalse((await again.Content.ReadAsStringAsync()).Contains(token, StringComparison.Ordinal));
-        Assert.IsTrue(again.Headers.CacheControl?.NoStore);
+        Assert.IsLessThanOrEqualTo(key.CreatedAt.AddDays(CreateViewModel.MaxExpirationDays).AddSeconds(5), key.ExpirationTime);
+        Assert.IsGreaterThan(key.CreatedAt.AddDays(CreateViewModel.MaxExpirationDays - 1), key.ExpirationTime);
+
+        var usageAgain = await Http.GetAsync(usageLocation);
+        usageAgain.EnsureSuccessStatusCode();
+        Assert.IsFalse((await usageAgain.Content.ReadAsStringAsync()).Contains(token, StringComparison.Ordinal));
+        Assert.IsTrue(usageAgain.Headers.CacheControl?.NoStore);
+
+        var index = await Http.GetAsync("/ApiKeys");
+        index.EnsureSuccessStatusCode();
+        var indexHtml = await index.Content.ReadAsStringAsync();
+        Assert.IsFalse(indexHtml.Contains(token, StringComparison.Ordinal));
+        Assert.Contains(key.Prefix, indexHtml);
+        Assert.IsTrue(index.Headers.CacheControl?.NoStore);
     }
 
     [TestMethod]
     public async Task InvalidValidityAndMissingCsrfCannotCreateKey()
     {
         var (email, _) = await RegisterAndLoginAsync();
-        foreach (var days in new[] { -1, 0, CreateViewModel.MaximumExpirationDays + 1, int.MaxValue })
+        foreach (var days in new[] { -1, 0, CreateViewModel.MaxExpirationDays + 1, int.MaxValue })
         {
             using var response = await PostForm("/ApiKeys/Create", new Dictionary<string, string>
             {
@@ -57,7 +67,7 @@ public sealed class PersonalApiKeyTests : TestBase
     }
 
     [TestMethod]
-    public async Task KeyCreatesAndReadsBoardsAndRevocationTakesEffectImmediately()
+    public async Task KeyCreatesAndReadsBoardsTracksUsageAndRevocationTakesEffectImmediately()
     {
         await RegisterAndLoginAsync();
         var token = await CreateKeyAsync();
@@ -67,19 +77,78 @@ public sealed class PersonalApiKeyTests : TestBase
         var board = JsonConvert.DeserializeObject<BoardResponse>(await created.Content.ReadAsStringAsync())!;
         using var read = await Http.GetAsync($"/api/v1/boards/{board.Board.Id}");
         read.EnsureSuccessStatusCode();
+
         int keyId;
         await using (var scope = Server!.Services.CreateAsyncScope())
         {
-            keyId = await scope.ServiceProvider.GetRequiredService<TemplateDbContext>().PersonalApiKeys.Where(k => k.KeyHash == Hash(token)).Select(k => k.Id).SingleAsync();
+            var key = await scope.ServiceProvider.GetRequiredService<TemplateDbContext>()
+                .PersonalApiKeys.SingleAsync(k => k.KeyHash == Hash(token));
+            keyId = key.Id;
+            Assert.AreEqual(2, key.TotalUses);
+            Assert.IsNotNull(key.LastUsedAt);
         }
-        using var revoked = await PostForm($"/ApiKeys/Revoke/{keyId}", new Dictionary<string, string>(), "/ApiKeys");
-        Assert.AreEqual(HttpStatusCode.Found, revoked.StatusCode);
+
+        using var deletePage = await Http.GetAsync($"/ApiKeys/Delete/{keyId}");
+        deletePage.EnsureSuccessStatusCode();
+        using var revoked = await PostForm($"/ApiKeys/Delete/{keyId}", new Dictionary<string, string>(), $"/ApiKeys/Delete/{keyId}");
+        AssertRedirect(revoked, "/ApiKeys");
         using var denied = await Http.GetAsync("/api/v1/boards");
         Assert.AreEqual(HttpStatusCode.Unauthorized, denied.StatusCode);
     }
 
     [TestMethod]
-    public async Task AnotherUserCannotListOrRevokePersonalKey()
+    public async Task EditUpdatesNameAndExpirationWithoutRotatingSecretAndEnforcesHundredYearCap()
+    {
+        await RegisterAndLoginAsync();
+        var token = await CreateKeyAsync();
+        int keyId;
+        string originalHash;
+        string originalPrefix;
+        await using (var scope = Server!.Services.CreateAsyncScope())
+        {
+            var key = await scope.ServiceProvider.GetRequiredService<TemplateDbContext>()
+                .PersonalApiKeys.SingleAsync(k => k.KeyHash == Hash(token));
+            keyId = key.Id;
+            originalHash = key.KeyHash;
+            originalPrefix = key.Prefix;
+        }
+
+        using var editPage = await Http.GetAsync($"/ApiKeys/Edit/{keyId}");
+        editPage.EnsureSuccessStatusCode();
+
+        var overLimit = DateTime.UtcNow.AddDays(CreateViewModel.MaxExpirationDays + 30);
+        using var rejected = await PostForm($"/ApiKeys/Edit/{keyId}", new Dictionary<string, string>
+        {
+            ["Name"] = "Too Far Future",
+            ["ExpirationTime"] = overLimit.ToString("O")
+        }, $"/ApiKeys/Edit/{keyId}");
+        Assert.AreEqual(HttpStatusCode.OK, rejected.StatusCode);
+
+        var targetExpiry = DateTime.UtcNow.AddDays(180);
+        using var updated = await PostForm($"/ApiKeys/Edit/{keyId}", new Dictionary<string, string>
+        {
+            ["Name"] = "Renamed Automation",
+            ["ExpirationTime"] = targetExpiry.ToString("O")
+        }, $"/ApiKeys/Edit/{keyId}");
+        AssertRedirect(updated, "/ApiKeys");
+
+        await using (var scope = Server!.Services.CreateAsyncScope())
+        {
+            var key = await scope.ServiceProvider.GetRequiredService<TemplateDbContext>()
+                .PersonalApiKeys.SingleAsync(k => k.Id == keyId);
+            Assert.AreEqual("Renamed Automation", key.Name);
+            Assert.AreEqual(originalHash, key.KeyHash);
+            Assert.AreEqual(originalPrefix, key.Prefix);
+            Assert.IsLessThanOrEqualTo(TimeSpan.FromSeconds(5), (key.ExpirationTime - targetExpiry).Duration());
+        }
+
+        Http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        using var stillValid = await Http.GetAsync("/api/v1/boards");
+        stillValid.EnsureSuccessStatusCode();
+    }
+
+    [TestMethod]
+    public async Task AnotherUserCannotListUsageEditOrRevokePersonalKey()
     {
         await RegisterAndLoginAsync();
         var token = await CreateKeyAsync();
@@ -92,6 +161,20 @@ public sealed class PersonalApiKeyTests : TestBase
         await RegisterAndLoginAsync();
         using var list = await Http.GetAsync("/ApiKeys");
         Assert.IsFalse((await list.Content.ReadAsStringAsync()).Contains(token[..15], StringComparison.Ordinal));
+        using var usage = await Http.GetAsync($"/ApiKeys/Usage/{id}");
+        Assert.AreEqual(HttpStatusCode.NotFound, usage.StatusCode);
+        using var editGet = await Http.GetAsync($"/ApiKeys/Edit/{id}");
+        Assert.AreEqual(HttpStatusCode.NotFound, editGet.StatusCode);
+        using var editPost = await PostForm($"/ApiKeys/Edit/{id}", new Dictionary<string, string>
+        {
+            ["Name"] = "Hijacked",
+            ["ExpirationTime"] = DateTime.UtcNow.AddDays(10).ToString("O")
+        }, "/ApiKeys/Create");
+        Assert.AreEqual(HttpStatusCode.NotFound, editPost.StatusCode);
+        using var deleteGet = await Http.GetAsync($"/ApiKeys/Delete/{id}");
+        Assert.AreEqual(HttpStatusCode.NotFound, deleteGet.StatusCode);
+        using var deletePost = await PostForm($"/ApiKeys/Delete/{id}", new Dictionary<string, string>(), "/ApiKeys/Create");
+        Assert.AreEqual(HttpStatusCode.NotFound, deletePost.StatusCode);
         using var revoke = await PostForm($"/ApiKeys/Revoke/{id}", new Dictionary<string, string>(), "/ApiKeys/Create");
         Assert.AreEqual(HttpStatusCode.NotFound, revoke.StatusCode);
         Http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
@@ -201,16 +284,24 @@ public sealed class PersonalApiKeyTests : TestBase
 
     private async Task<string> CreateKeyAsync(int days = 365)
     {
+        var (token, _) = await CreateKeyWithLocationAsync(days);
+        return token;
+    }
+
+    private async Task<(string Token, string UsageLocation)> CreateKeyWithLocationAsync(int days = 365)
+    {
         using var response = await PostForm("/ApiKeys/Create", new Dictionary<string, string>
         {
             ["Name"] = "Automation", ["ExpirationDays"] = days.ToString()
         }, "/ApiKeys/Create");
-        AssertRedirect(response, "/ApiKeys");
-        using var shown = await Http.GetAsync("/ApiKeys");
+        AssertRedirect(response, "/ApiKeys/Usage/", exact: false);
+        var usageLocation = response.Headers.Location!.OriginalString;
+        using var shown = await Http.GetAsync(usageLocation);
         shown.EnsureSuccessStatusCode();
+        Assert.IsTrue(shown.Headers.CacheControl?.NoStore);
         var match = Regex.Match(await shown.Content.ReadAsStringAsync(), @"kanban_[A-F0-9]{64}");
         Assert.IsTrue(match.Success);
-        return match.Value;
+        return (match.Value, usageLocation);
     }
 
     private static string Hash(string token) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));

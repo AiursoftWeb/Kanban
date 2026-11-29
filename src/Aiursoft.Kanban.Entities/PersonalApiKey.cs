@@ -21,4 +21,6 @@ public class PersonalApiKey
     public User User { get; set; } = null!;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime ExpirationTime { get; set; }
+    public DateTime? LastUsedAt { get; set; }
+    public long TotalUses { get; set; }
 }

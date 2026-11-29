@@ -184,8 +184,8 @@ public sealed class KanbanCliTests : TestBase
         {
             ["Name"] = "CLI acceptance", ["ExpirationDays"] = "1"
         }, "/ApiKeys/Create");
-        AssertRedirect(created, "/ApiKeys");
-        using var shown = await Http.GetAsync("/ApiKeys");
+        AssertRedirect(created, "/ApiKeys/Usage/", exact: false);
+        using var shown = await Http.GetAsync(created.Headers.Location!);
         shown.EnsureSuccessStatusCode();
         var match = Regex.Match(await shown.Content.ReadAsStringAsync(), @"kanban_[A-F0-9]{64}");
         Assert.IsTrue(match.Success);
