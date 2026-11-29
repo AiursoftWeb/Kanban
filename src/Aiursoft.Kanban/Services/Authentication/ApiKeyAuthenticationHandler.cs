@@ -46,7 +46,7 @@ public sealed class ApiKeyAuthenticationHandler(
 
         var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
         // Credential revocation must not wait for the query cache to expire.
-        var key = await db.PersonalApiKeys.AsNoTracking().NotCacheable()
+        var key = await db.PersonalApiKeys.NotCacheable()
             .SingleOrDefaultAsync(k => k.KeyHash == hash, Context.RequestAborted);
         if (key == null || key.ExpirationTime <= DateTime.UtcNow)
         {
@@ -56,6 +56,17 @@ public sealed class ApiKeyAuthenticationHandler(
         if (user == null || await userManager.IsLockedOutAsync(user))
         {
             return AuthenticateResult.Fail("The API Key owner is unavailable.");
+        }
+
+        key.LastUsedAt = DateTime.UtcNow;
+        key.TotalUses++;
+        try
+        {
+            await db.SaveChangesAsync(Context.RequestAborted);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return AuthenticateResult.Fail("Invalid or expired API Key.");
         }
 
         // Rebuild current user and role claims on every request; keys carry no permission snapshot.

@@ -13,5 +13,4 @@ public class IndexViewModel : UiStackLayoutViewModel
     }
 
     public IReadOnlyList<PersonalApiKey> ApiKeys { get; init; } = [];
-    public string? NewKey { get; init; }
 }

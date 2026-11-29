@@ -16,8 +16,11 @@ public sealed class CategoryMigrationTests
         await connection.OpenAsync();
         await using var context = new SqliteContext(new DbContextOptionsBuilder<SqliteContext>().UseSqlite(connection).Options);
         var migrations = context.Database.GetMigrations().ToArray();
+        var categoryMigrationIndex = Array.FindIndex(migrations, m => m.EndsWith("_AddCardCategories", StringComparison.Ordinal));
+        Assert.IsGreaterThan(0, categoryMigrationIndex);
+        var beforeCategoryMigration = migrations[categoryMigrationIndex - 1];
         var migrator = context.GetService<IMigrator>();
-        await migrator.MigrateAsync(migrations[^2]);
+        await migrator.MigrateAsync(beforeCategoryMigration);
         await context.Database.ExecuteSqlRawAsync("""
             INSERT INTO KanbanBoards (Id, Name, IsPublic, CreationTime, IsArchived, "Order")
             VALUES (1, 'Existing board', 0, '2026-11-01', 0, 0), (2, 'Empty archived board', 0, '2026-11-01', 1, 1);
@@ -38,7 +41,7 @@ public sealed class CategoryMigrationTests
         Assert.AreEqual(Entities.ColumnStatus.InProgress, card.Column.ColumnStatus);
         Assert.AreEqual(new DateTime(2026, 11, 2), card.ActualStartTime);
         Assert.IsNull(card.ActualEndTime);
-        await migrator.MigrateAsync(migrations[^2]);
+        await migrator.MigrateAsync(beforeCategoryMigration);
         await migrator.MigrateAsync();
         context.ChangeTracker.Clear();
         Assert.AreEqual(1, await context.KanbanCards.CountAsync());
