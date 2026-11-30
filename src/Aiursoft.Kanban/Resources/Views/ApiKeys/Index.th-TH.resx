@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>คีย์ API</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>ยกเลิก API key แล้ว</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>อัปเดตคีย์ API แล้ว</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>การแบ่งหน้าสำหรับคีย์ API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>การดำเนินการ</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>ใช้งาน</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>คีย์ที่ใช้งานอยู่</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>คีย์ API มีสิทธิ์การใช้งานเหมือนกับเจ้าของ ส่งคีย์โดยใช้ Authorization: Bearer</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>คีย์ API จะสืบทอดสิทธิ์ของบัญชีปัจจุบันและการเข้าถึงบอร์ดของคุณ ส่งคีย์นี้โดยใช้ Authorization: Bearer คุณสามารถปรับเวลาหมดอายุของคีย์ใดก็ได้ (สูงสุด 100 ปี) โดยไม่ต้องเปลี่ยนค่า secret</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>สร้างระบบอัตโนมัติสำหรับบอร์ดของคุณด้วยคีย์ API ส่วนตัว</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>ล้างตัวกรอง</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>การเรียงลำดับคอลัมน์</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>คัดลอกคีย์นี้ทันที มันจะไม่ได้แสดงอีกต่อไป</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>สร้างคีย์ API ใหม่</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>สร้างคีย์ใหม่</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>สร้างคีย์แรกของคุณ</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>สร้างคีย์ API ส่วนตัวเพื่อตรวจสอบสิทธิ์สำหรับ Kanban CLI, SDK หรือสคริปต์ โดยใช้สิทธิ์ปัจจุบันของคุณ</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>สร้างเมื่อ</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>แก้ไข</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>วันหมดอายุ</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>หมดอายุ</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>คีย์หมดอายุ</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>ใกล้หมดอายุ</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>ใกล้หมดอายุก่อน</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>กรองตามสถานะ</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>คีย์</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>ใช้ล่าสุด</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>จัดการข้อมูลรับรองส่วนบุคคลสำหรับ Kanban CLI, SDK และ HTTP API</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>เรียกใช้มากที่สุด</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>ชื่อ</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>ชื่อ / คีย์</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>ไม่เคย</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>ใหม่สุดก่อน</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>ถัดไป</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>ไม่พบคีย์ API ที่ตรงกับตัวกรองปัจจุบันของคุณ</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>ยังไม่มีคีย์ API</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>ก่อนหน้า</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>ใช้ล่าสุด</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>เพิกถอน</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>ค้นหา API keys</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>ค้นหาชื่อหรือคำนำหน้า...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>เรียงลำดับคีย์ API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>สถานะ</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>สถานะ / หมดอายุ</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>จำนวนการเรียกทั้งหมด</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>การใช้</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>คีย์ API ของคุณ</value>
   </data>
 
 </root>

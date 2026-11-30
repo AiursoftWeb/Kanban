@@ -18,7 +18,25 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="A name to help you identify where this key is used." xml:space="preserve">
+      <data name="1 Day" xml:space="preserve">
+    <value>1日</value>
+  </data>
+  <data name="1 Month" xml:space="preserve">
+    <value>1か月</value>
+  </data>
+  <data name="1 Week" xml:space="preserve">
+    <value>1週間</value>
+  </data>
+  <data name="1 Year" xml:space="preserve">
+    <value>1年</value>
+  </data>
+  <data name="10 Years" xml:space="preserve">
+    <value>10年</value>
+  </data>
+  <data name="100 Years" xml:space="preserve">
+    <value>100年</value>
+  </data>
+  <data name="A name to help you identify where this key is used." xml:space="preserve">
     <value>このキーがどこで使用されているかを確認するための名前です。</value>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -27,11 +45,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>新しいAPIキーを作成</value>
   </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>有効期限</value>
+  </data>
   <data name="Friendly Name" xml:space="preserve">
     <value>表示名</value>
   </data>
   <data name="Generate Key" xml:space="preserve">
     <value>キーを生成</value>
+  </data>
+  <data name="Generate a personal credential for the Kanban CLI, SDK, or HTTP API using your account permissions." xml:space="preserve">
+    <value>アカウントの権限を使用して、Kanban CLI、SDK、または HTTP API 用の個人認証情報を生成します。</value>
+  </data>
+  <data name="Keys expire automatically (maximum 100 years). You can adjust the expiration time later without rotating the key." xml:space="preserve">
+    <value>キーは自動的に期限切れになります（最大100年）。キーをローテーションすることなく、後で有効期限を変更できます。</value>
   </data>
   <data name="New Key Details" xml:space="preserve">
     <value>新しいキーの詳細</value>
@@ -41,6 +68,9 @@
   </data>
   <data name="Validity cannot exceed 15 years." xml:space="preserve">
     <value>有効期限は15年を超えてはいけません。</value>
+  </data>
+  <data name="e.g. CI/CD Pipeline, Personal CLI" xml:space="preserve">
+    <value>例: CI/CD パイプライン、個人用 CLI</value>
   </data>
 
 </root>

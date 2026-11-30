@@ -24,6 +24,9 @@
   <data name="AI Report Settings" xml:space="preserve">
     <value>Pengaturan Laporan AI</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>Penggunaan API Key</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>Kunci API</value>
   </data>
@@ -98,6 +101,9 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>Direktori</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>Ubah Kunci API</value>
   </data>
   <data name="Edit Board" xml:space="preserve">
     <value>Edit Papan</value>
@@ -206,6 +212,9 @@
   </data>
   <data name="Report Details" xml:space="preserve">
     <value>Detail Laporan</value>
+  </data>
+  <data name="Revoke API Key" xml:space="preserve">
+    <value>Cabut Kunci API</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Detail Peran</value>

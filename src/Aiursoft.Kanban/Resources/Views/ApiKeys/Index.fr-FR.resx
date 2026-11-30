@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>Clés API</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Clé API révoquée.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Clé API mise à jour.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Pagination des clés API</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Actions</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>Actif</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Clés actives</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tous</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>Une clé API dispose des mêmes autorisations que son propriétaire. Envoyez-la en utilisant Authorization: Bearer.</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>Une clé API hérite de vos autorisations de compte et de votre accès aux tableaux actuels. Envoyez-la en utilisant Authorization: Bearer. Vous pouvez ajuster la date d&apos;expiration de n&apos;importe quelle clé (jusqu&apos;à 100 ans) sans modifier le secret.</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>Automatisez vos tableaux avec des clés API personnelles</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Effacer les filtres</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Tri par colonne</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>Copiez cette clé maintenant. Elle ne sera plus affichée.</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>Créer une nouvelle clé API</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Créer une nouvelle clé</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Créez votre première clé</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>Créez une clé API personnelle pour authentifier le CLI Kanban, le SDK ou les scripts en utilisant vos autorisations actuelles.</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>Créée</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Modifier</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>Expiration</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>Expirée</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Clés expirées</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Expire bientôt</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Expire le plus tôt</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Filtrer par statut</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>Clé</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Dernière utilisation</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>Gérer les informations d&apos;identification personnelles pour le CLI, le SDK et l&apos;API HTTP de Kanban.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Plus d&apos;appels</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Nom</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Nom / Clé</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Jamais</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Plus récentes d&apos;abord</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Aucune clé API ne correspond à votre filtre actuel.</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>Aucune clé API pour le moment.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Précédent</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Utilisé récemment</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>Révoquer</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Rechercher des clés API</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Rechercher un nom ou un préfixe...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Trier les clés API</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Statut</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Statut / Expire</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Appels totaux</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Utilisation</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>Vos clés API</value>
   </data>
 
 </root>

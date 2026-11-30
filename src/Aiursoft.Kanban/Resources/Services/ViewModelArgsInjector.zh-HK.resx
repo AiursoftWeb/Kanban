@@ -24,6 +24,9 @@
   <data name="AI Report Settings" xml:space="preserve">
     <value>AI 報告設定</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>API 金鑰使用量</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>API 金鑰</value>
   </data>
@@ -101,6 +104,9 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>目錄</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>編輯 API 金鑰</value>
   </data>
   <data name="Edit Board" xml:space="preserve">
     <value>編輯版面</value>
@@ -209,6 +215,9 @@
   </data>
   <data name="Report Details" xml:space="preserve">
     <value>報告詳情</value>
+  </data>
+  <data name="Revoke API Key" xml:space="preserve">
+    <value>撤銷 API 金鑰</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>角色詳情</value>

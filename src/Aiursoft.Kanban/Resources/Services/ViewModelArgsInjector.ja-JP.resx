@@ -24,6 +24,9 @@
   <data name="AI Report Settings" xml:space="preserve">
     <value>AIレポート設定</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>APIキーの使用状況</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>APIキー</value>
   </data>
@@ -101,6 +104,9 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>ディレクトリ</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>APIキーの編集</value>
   </data>
   <data name="Edit Board" xml:space="preserve">
     <value>ボード編集</value>
@@ -209,6 +215,9 @@
   </data>
   <data name="Report Details" xml:space="preserve">
     <value>レポート詳細</value>
+  </data>
+  <data name="Revoke API Key" xml:space="preserve">
+    <value>APIキーを無効化</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>ロール詳細</value>

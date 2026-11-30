@@ -21,14 +21,44 @@
       <data name="API Keys" xml:space="preserve">
     <value>Ключи API</value>
   </data>
+  <data name="API key revoked." xml:space="preserve">
+    <value>Ключ API отозван.</value>
+  </data>
+  <data name="API key updated." xml:space="preserve">
+    <value>Ключ API обновлён.</value>
+  </data>
+  <data name="API keys pagination" xml:space="preserve">
+    <value>Пагинация API-ключей</value>
+  </data>
   <data name="Actions" xml:space="preserve">
     <value>Действия</value>
   </data>
   <data name="Active" xml:space="preserve">
     <value>Активен</value>
   </data>
+  <data name="Active Keys" xml:space="preserve">
+    <value>Активные ключи</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Все</value>
+  </data>
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>API-ключ обладает теми же правами, что и его владелец. Отправляйте его с помощью Authorization: Bearer.</value>
+  </data>
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+    <value>API-ключ наследует разрешения вашей текущей учётной записи и доступ к доскам. Отправляйте его с помощью Authorization: Bearer. Вы можете изменить срок действия любого ключа (до 100 лет), не меняя секретный ключ.</value>
+  </data>
+  <data name="Automate your boards with personal API keys" xml:space="preserve">
+    <value>Автоматизируйте свои доски с помощью личных API-ключей</value>
+  </data>
+  <data name="Clear Filters" xml:space="preserve">
+    <value>Сбросить фильтры</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Column Sort" xml:space="preserve">
+    <value>Сортировка по столбцу</value>
   </data>
   <data name="Copy this key now. It will not be shown again." xml:space="preserve">
     <value>Скопируйте этот ключ сейчас. Он больше не будет отображаться.</value>
@@ -36,8 +66,20 @@
   <data name="Create New API Key" xml:space="preserve">
     <value>Создать новый ключ API</value>
   </data>
+  <data name="Create New Key" xml:space="preserve">
+    <value>Создать новый ключ</value>
+  </data>
+  <data name="Create Your First Key" xml:space="preserve">
+    <value>Создайте первый ключ</value>
+  </data>
+  <data name="Create a personal API key to authenticate the Kanban CLI, SDK, or scripts using your current permissions." xml:space="preserve">
+    <value>Создайте личный API-ключ для аутентификации Kanban CLI, SDK или скриптов с использованием ваших текущих разрешений.</value>
+  </data>
   <data name="Created" xml:space="preserve">
     <value>Дата создания</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Редактировать</value>
   </data>
   <data name="Expiration" xml:space="preserve">
     <value>Срок действия</value>
@@ -45,20 +87,83 @@
   <data name="Expired" xml:space="preserve">
     <value>Истёк</value>
   </data>
+  <data name="Expired Keys" xml:space="preserve">
+    <value>Истёкшие ключи</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Истекают скоро</value>
+  </data>
+  <data name="Expiring Soonest" xml:space="preserve">
+    <value>Скоро истекают</value>
+  </data>
+  <data name="Filter by status" xml:space="preserve">
+    <value>Фильтр по статусу</value>
+  </data>
   <data name="Key" xml:space="preserve">
     <value>Ключ</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Последнее использование</value>
+  </data>
+  <data name="Manage personal credentials for the Kanban CLI, SDK, and HTTP API." xml:space="preserve">
+    <value>Управляйте личными учетными данными для Kanban CLI, SDK и HTTP API.</value>
+  </data>
+  <data name="Most Calls" xml:space="preserve">
+    <value>Больше всего вызовов</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Название</value>
   </data>
+  <data name="Name / Key" xml:space="preserve">
+    <value>Название / Ключ</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Никогда</value>
+  </data>
+  <data name="Newest First" xml:space="preserve">
+    <value>Сначала новые</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="No API keys match your current filter." xml:space="preserve">
+    <value>Нет ключей API, соответствующих вашему текущему фильтру.</value>
+  </data>
   <data name="No API keys yet." xml:space="preserve">
     <value>API-ключей пока нет.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Предыдущая</value>
+  </data>
+  <data name="Recently Used" xml:space="preserve">
+    <value>Недавно использованные</value>
   </data>
   <data name="Revoke" xml:space="preserve">
     <value>Отозвать</value>
   </data>
+  <data name="Search API keys" xml:space="preserve">
+    <value>Поиск API-ключей</value>
+  </data>
+  <data name="Search name or prefix..." xml:space="preserve">
+    <value>Поиск по имени или префиксу...</value>
+  </data>
+  <data name="Sort API keys" xml:space="preserve">
+    <value>Сортировка API-ключей</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Статус</value>
+  </data>
+  <data name="Status / Expires" xml:space="preserve">
+    <value>Статус / Истекает</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Всего вызовов</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>Использование</value>
+  </data>
+  <data name="Your API Keys" xml:space="preserve">
+    <value>Ваши API-ключи</value>
   </data>
 
 </root>

@@ -24,6 +24,9 @@
   <data name="AI Report Settings" xml:space="preserve">
     <value>Налаштування звітів ШІ</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>Використання API-ключа</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>Ключі API</value>
   </data>
@@ -98,6 +101,9 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>Каталог</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>Редагувати API-ключ</value>
   </data>
   <data name="Edit Board" xml:space="preserve">
     <value>Редагувати дошку</value>
@@ -206,6 +212,9 @@
   </data>
   <data name="Report Details" xml:space="preserve">
     <value>Деталі звіту</value>
+  </data>
+  <data name="Revoke API Key" xml:space="preserve">
+    <value>Відкликати API-ключ</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Деталі ролі</value>

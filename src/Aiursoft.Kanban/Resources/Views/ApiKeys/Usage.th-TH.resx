@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Key Created!" xml:space="preserve">
+    <value>สร้าง API Key แล้ว!</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>ใช้งานอยู่</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>กลับไปยัง API Keys</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>เรียกใช้ HTTP API ด้วย curl</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>คัดลอกแล้ว</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>คัดลอก</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>คัดลอกไม่สำเร็จ กรุณาคัดลอกคำสั่งที่เลือกด้วยตนเอง</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>แก้ไข</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>หมดอายุ</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>หมดอายุ</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>ใกล้หมดอายุ</value>
+  </data>
+  <data name="Key Prefix" xml:space="preserve">
+    <value>คำนำหน้าคีย์</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>ใช้ล่าสุด</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>ไม่เคย</value>
+  </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>กรุณาคัดลอกคีย์ API ใหม่ของคุณตอนนี้ คุณจะไม่สามารถดูได้อีกครั้ง!</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.Kanban.Client." xml:space="preserve">
+    <value>แทนที่ YOUR_API_KEY ด้วยคีย์ที่คุณบันทึกไว้ ติดตั้ง CLI ทั่วโลกด้วยคำสั่ง dotnet tool install -g Aiursoft.Kanban.Client.</value>
+  </data>
+  <data name="Send the personal API key in the Authorization: Bearer header for any API endpoint." xml:space="preserve">
+    <value>ส่งคีย์ API ส่วนตัวในหัว Authorization: Bearer สำหรับจุดเชื่อมต่อ API ใดก็ได้</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>แสดงเพียงครั้งเดียว</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>เก็บคีย์เป็นค่าลับแบบปิดบังใน CI แทนที่จะคอมมิตไปยังระบบควบคุมเวอร์ชัน</value>
+  </data>
+  <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
+    <value>เก็บความลับนี้ในผู้จัดการรหัสผ่านหรือคลังความลับ CI ของคุณ</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>จำนวนการเรียกใช้ทั้งหมด</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>ใช้กับ CI / ตัวแปรสภาพแวดล้อม</value>
+  </data>
+  <data name="Use this key to authenticate the Kanban CLI, SDK, or HTTP API requests with your current account permissions." xml:space="preserve">
+    <value>ใช้คีย์นี้เพื่อตรวจสอบสิทธิ์การร้องขอของ Kanban CLI, SDK หรือ HTTP API โดยใช้สิทธิ์บัญชีปัจจุบันของคุณ</value>
+  </data>
+  <data name="Use with Kanban CLI (Recommended)" xml:space="preserve">
+    <value>ใช้กับ Kanban CLI (แนะนำ)</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>คีย์ API ใหม่ของคุณ</value>
+  </data>
+
+</root>

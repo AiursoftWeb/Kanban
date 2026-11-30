@@ -24,6 +24,9 @@
   <data name="AI Report Settings" xml:space="preserve">
     <value>AI रिपोर्ट सेटिंग्स</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>API Key उपयोग</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>एपीआई कुंजियाँ</value>
   </data>
@@ -98,6 +101,9 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>निर्देशिका</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>API कुंजी संपादित करें</value>
   </data>
   <data name="Edit Board" xml:space="preserve">
     <value>बोर्ड संपादित करें</value>
@@ -206,6 +212,9 @@
   </data>
   <data name="Report Details" xml:space="preserve">
     <value>रिपोर्ट विवरण</value>
+  </data>
+  <data name="Revoke API Key" xml:space="preserve">
+    <value>API कुंजी रद्द करें</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>भूमिका विवरण</value>

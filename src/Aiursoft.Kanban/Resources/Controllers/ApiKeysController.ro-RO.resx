@@ -18,7 +18,10 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="Validity cannot exceed 15 years." xml:space="preserve">
+      <data name="Expiration cannot be more than 100 years from now." xml:space="preserve">
+    <value>Expirarea nu poate fi cu mai mult de 100 de ani în viitor.</value>
+  </data>
+  <data name="Validity cannot exceed 15 years." xml:space="preserve">
     <value>Validitatea nu poate depăși 15 de ani.</value>
   </data>
 

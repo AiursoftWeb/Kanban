@@ -24,6 +24,9 @@
   <data name="AI Report Settings" xml:space="preserve">
     <value>Ρυθμίσεις Αναφοράς Τεχνητής Νοημοσύνης</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>Χρήση API Key</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>Κλειδιά API</value>
   </data>
@@ -98,6 +101,9 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>Κατάλογος</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>Επεξεργασία κλειδιού API</value>
   </data>
   <data name="Edit Board" xml:space="preserve">
     <value>Επεξεργασία πίνακα</value>
@@ -206,6 +212,9 @@
   </data>
   <data name="Report Details" xml:space="preserve">
     <value>Λεπτομέρειες Αναφοράς</value>
+  </data>
+  <data name="Revoke API Key" xml:space="preserve">
+    <value>Απόσυρση κλειδιού API</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Λεπτομέρειες Ρόλου</value>

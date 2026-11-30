@@ -131,6 +131,9 @@ public class ViewModelArgsInjector(
         _ = localizer["AI Report Settings"];
         _ = localizer["Weekly Report"];
         _ = localizer["Weekly Report Details"];
+        _ = localizer["API Key Usage"];
+        _ = localizer["Edit API Key"];
+        _ = localizer["Revoke API Key"];
     }
 
     public void InjectSimple(

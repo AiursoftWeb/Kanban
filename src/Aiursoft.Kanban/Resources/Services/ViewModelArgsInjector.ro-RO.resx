@@ -24,6 +24,9 @@
   <data name="AI Report Settings" xml:space="preserve">
     <value>Setări Raport IA</value>
   </data>
+  <data name="API Key Usage" xml:space="preserve">
+    <value>Utilizarea cheii API</value>
+  </data>
   <data name="API Keys" xml:space="preserve">
     <value>Chei API</value>
   </data>
@@ -98,6 +101,9 @@
   </data>
   <data name="Directory" xml:space="preserve">
     <value>Director</value>
+  </data>
+  <data name="Edit API Key" xml:space="preserve">
+    <value>Editare cheie API</value>
   </data>
   <data name="Edit Board" xml:space="preserve">
     <value>Modificare panou</value>
@@ -206,6 +212,9 @@
   </data>
   <data name="Report Details" xml:space="preserve">
     <value>Detaliile raportului</value>
+  </data>
+  <data name="Revoke API Key" xml:space="preserve">
+    <value>Revocă cheia API</value>
   </data>
   <data name="Role Details" xml:space="preserve">
     <value>Detalii Rol</value>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="API Key Created!" xml:space="preserve">
+    <value>API-Schlüssel erstellt!</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Back to API Keys" xml:space="preserve">
+    <value>Zurück zu API-Keys</value>
+  </data>
+  <data name="Call the HTTP API with curl" xml:space="preserve">
+    <value>HTTP-API mit curl aufrufen</value>
+  </data>
+  <data name="Copied." xml:space="preserve">
+    <value>Kopiert.</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="Copy failed. Copy the selected command manually." xml:space="preserve">
+    <value>Kopieren fehlgeschlagen. Kopieren Sie den ausgewählten Befehl manuell.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Abgelaufen</value>
+  </data>
+  <data name="Expires" xml:space="preserve">
+    <value>Läuft ab</value>
+  </data>
+  <data name="Expiring Soon" xml:space="preserve">
+    <value>Bald ablaufend</value>
+  </data>
+  <data name="Key Prefix" xml:space="preserve">
+    <value>Schlüsselpräfix</value>
+  </data>
+  <data name="Last Used" xml:space="preserve">
+    <value>Zuletzt verwendet</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+    <value>Bitte kopiere deinen neuen API-Schlüssel jetzt. Du kannst ihn nicht mehr erneut einsehen!</value>
+  </data>
+  <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.Kanban.Client." xml:space="preserve">
+    <value>Ersetzen Sie YOUR_API_KEY durch Ihren gespeicherten Schlüssel. Installieren Sie das CLI global mit dotnet tool install -g Aiursoft.Kanban.Client.</value>
+  </data>
+  <data name="Send the personal API key in the Authorization: Bearer header for any API endpoint." xml:space="preserve">
+    <value>Senden Sie den persönlichen API-Schlüssel im Authorization: Bearer-Header für jeden API-Endpunkt.</value>
+  </data>
+  <data name="Shown Once" xml:space="preserve">
+    <value>Einmalig angezeigt</value>
+  </data>
+  <data name="Store the key as a masked CI secret instead of committing it to source control." xml:space="preserve">
+    <value>Speichern Sie den Schlüssel als maskiertes CI-Geheimnis, anstatt ihn in die Quellcodeverwaltung einzuchecken.</value>
+  </data>
+  <data name="Store this secret in your password manager or CI secrets vault." xml:space="preserve">
+    <value>Speichern Sie dieses Geheimnis in Ihrem Passwortmanager oder im CI-Secrets-Safe.</value>
+  </data>
+  <data name="Total Calls" xml:space="preserve">
+    <value>Gesamtanrufe</value>
+  </data>
+  <data name="Use in CI / Environment Variables" xml:space="preserve">
+    <value>Nutzung in CI / Umgebungsvariablen</value>
+  </data>
+  <data name="Use this key to authenticate the Kanban CLI, SDK, or HTTP API requests with your current account permissions." xml:space="preserve">
+    <value>Verwenden Sie diesen Schlüssel, um Kanban-CLI-, SDK- oder HTTP-API-Anfragen mit den Berechtigungen Ihres aktuellen Kontos zu authentifizieren.</value>
+  </data>
+  <data name="Use with Kanban CLI (Recommended)" xml:space="preserve">
+    <value>Mit Kanban CLI verwenden (Empfohlen)</value>
+  </data>
+  <data name="Your New API Key" xml:space="preserve">
+    <value>Ihr neuer API-Schlüssel</value>
+  </data>
+
+</root>
