@@ -578,6 +578,226 @@ public class DailyReportTests : TestBase
         }
     }
 
+
+    [TestMethod]
+    public void ContextLengthExceededException_DetectsCommonProviderErrors()
+    {
+        Assert.IsTrue(ContextLengthExceededException.IsContextLengthError(
+            400, "This model's maximum context length is 16384 tokens. However, your prompt contains at least 16385 input tokens."));
+        Assert.IsTrue(ContextLengthExceededException.IsContextLengthError(
+            400, "{\"error\":{\"code\":\"context_length_exceeded\"}}"));
+        Assert.IsTrue(ContextLengthExceededException.IsContextLengthError(
+            400, "prompt is too long: 210000 tokens > 200000 maximum"));
+        Assert.IsTrue(ContextLengthExceededException.IsContextLengthError(
+            413, "Request has too many tokens for this model."));
+
+        Assert.IsFalse(ContextLengthExceededException.IsContextLengthError(
+            400, "{\"error\":{\"message\":\"invalid_api_key\"}}"));
+        Assert.IsFalse(ContextLengthExceededException.IsContextLengthError(
+            500, "maximum context length exceeded"));
+        Assert.IsFalse(ContextLengthExceededException.IsContextLengthError(
+            401, "Unauthorized"));
+    }
+
+    [TestMethod]
+    public async Task DailyReportBackgroundJob_WhenContextOverflows_ShrinksBy80PercentAndRetriesUntilSuccess()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var userId = GetUserIdByEmail(email);
+        var todayChina = (DateTime.UtcNow + TimeSpan.FromHours(8)).Date;
+
+        using (var seedScope = Server!.Services.CreateScope())
+        {
+            var db = seedScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var board = new KanbanBoard { Name = "Adaptive Daily Shrink Board", UserId = userId };
+            var todoCol = new KanbanColumn { Name = "In Progress", Order = 0, ColumnStatus = ColumnStatus.InProgress, Board = board };
+            var category = new KanbanCategory { Name = "Platform Operations", Board = board };
+            db.KanbanBoards.Add(board);
+            db.KanbanColumns.Add(todoCol);
+            db.KanbanCategories.Add(category);
+
+            var longSuffix = new string('x', 110);
+            for (var i = 0; i < 80; i++)
+            {
+                db.KanbanCards.Add(new KanbanCard
+                {
+                    Title = $"Daily Task #{i:D3} {longSuffix}",
+                    Column = todoCol,
+                    Category = category,
+                    AssignedUserId = userId,
+                    Priority = (Priority)(i % 4),
+                    DueDate = i < 20 ? DateTime.UtcNow.AddDays(-(i + 1)) : DateTime.UtcNow.AddDays(5)
+                });
+            }
+
+            await db.SaveChangesAsync();
+        }
+
+        using var scope = Server!.Services.CreateScope();
+        var jobDb = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var toolRegistry = scope.ServiceProvider.GetRequiredService<ToolRegistry>();
+        var loggerFactory = scope.ServiceProvider.GetRequiredService<ILoggerFactory>();
+
+        var seenPrompts = new List<string>();
+        var adaptiveClient = new InspectingAgentModelClient(messages =>
+        {
+            var prompt = messages[0].Content as string ?? "";
+            seenPrompts.Add(prompt);
+            if (prompt.Length > 5_500)
+            {
+                throw new ContextLengthExceededException(
+                    "Claude API returned 400: This model's maximum context length is 8192 tokens.");
+            }
+
+            return new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.TextBlock("Recovered daily plan after 80% context shrinking.")]
+            };
+        });
+
+        var job = new DailyReportBackgroundJob(
+            jobDb,
+            userManager,
+            new DailyPlanningSubagent(toolRegistry, adaptiveClient, Server.Services, loggerFactory),
+            new DailySummarySubagent(toolRegistry, adaptiveClient, Server.Services, loggerFactory),
+            loggerFactory.CreateLogger<DailyReportBackgroundJob>());
+
+        Assert.IsTrue(await job.GenerateAndSaveReport(userId, DailyReportType.Plan, todayChina));
+        Assert.IsGreaterThanOrEqualTo(3, seenPrompts.Count,
+            $"Expected multiple 80% shrink attempts before succeeding, got {seenPrompts.Count}.");
+
+        for (var i = 1; i < seenPrompts.Count; i++)
+        {
+            Assert.IsLessThan(seenPrompts[i - 1].Length, seenPrompts[i].Length,
+                $"Attempt {i + 1} prompt ({seenPrompts[i].Length}) should be shorter than attempt {i} ({seenPrompts[i - 1].Length}).");
+        }
+
+        var finalPrompt = seenPrompts[^1];
+        Assert.IsLessThanOrEqualTo(5_500, finalPrompt.Length);
+        StringAssert.Contains(finalPrompt, "## Incomplete Cards Assigned to You (80 total, sorted by priority)");
+        StringAssert.Contains(finalPrompt, "## ⚠️ Overdue Cards (20 total");
+        StringAssert.Contains(finalPrompt, "</context>");
+
+        var saved = await jobDb.DailyReports.SingleAsync(r =>
+            r.UserId == userId && r.Date == todayChina && r.ReportType == DailyReportType.Plan);
+        Assert.AreEqual("Recovered daily plan after 80% context shrinking.", saved.Content);
+    }
+
+    [TestMethod]
+    public async Task DailyReportBackgroundJob_WhenNonContextErrorOccurs_DoesNotRetryWithShrinking()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var userId = GetUserIdByEmail(email);
+        var todayChina = (DateTime.UtcNow + TimeSpan.FromHours(8)).Date;
+
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var toolRegistry = scope.ServiceProvider.GetRequiredService<ToolRegistry>();
+        var loggerFactory = scope.ServiceProvider.GetRequiredService<ILoggerFactory>();
+
+        var calls = 0;
+        var serverErrorClient = new InspectingAgentModelClient(_ =>
+        {
+            calls++;
+            throw new HttpRequestException("Claude API returned 500: internal server error");
+        });
+
+        var job = new DailyReportBackgroundJob(
+            db,
+            userManager,
+            new DailyPlanningSubagent(toolRegistry, serverErrorClient, Server.Services, loggerFactory),
+            new DailySummarySubagent(toolRegistry, serverErrorClient, Server.Services, loggerFactory),
+            loggerFactory.CreateLogger<DailyReportBackgroundJob>());
+
+        Assert.IsFalse(await job.GenerateAndSaveReport(userId, DailyReportType.Plan, todayChina));
+        Assert.AreEqual(1, calls, "Non-context-length errors must not trigger shrink retries.");
+        Assert.AreEqual(0, await db.DailyReports.CountAsync(r => r.UserId == userId));
+    }
+
+    [TestMethod]
+    public async Task SubagentBase_WhenToolHistoryOverflows_CompactsToolResultsBy80PercentAndRetries()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var userId = GetUserIdByEmail(email);
+
+        using (var seedScope = Server!.Services.CreateScope())
+        {
+            var db = seedScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var board = new KanbanBoard { Name = "Tool Compaction Board", UserId = userId };
+            var col = new KanbanColumn { Name = "To Do", Order = 0, ColumnStatus = ColumnStatus.NotStarted, Board = board };
+            var category = new KanbanCategory { Name = "General", Board = board };
+            db.KanbanBoards.Add(board);
+            db.KanbanColumns.Add(col);
+            db.KanbanCategories.Add(category);
+
+            for (var i = 0; i < 15; i++)
+            {
+                db.KanbanCards.Add(new KanbanCard
+                {
+                    Title = $"Tool Result Card #{i:D2} " + new string('z', 60),
+                    Column = col,
+                    Category = category,
+                    AssignedUserId = userId
+                });
+            }
+
+            await db.SaveChangesAsync();
+        }
+
+        using var scope = Server!.Services.CreateScope();
+        var toolRegistry = scope.ServiceProvider.GetRequiredService<ToolRegistry>();
+        var loggerFactory = scope.ServiceProvider.GetRequiredService<ILoggerFactory>();
+
+        var toolResultLengths = new List<int>();
+        var callIndex = 0;
+        var client = new InspectingAgentModelClient(messages =>
+        {
+            callIndex++;
+            if (callIndex == 1)
+            {
+                return new ClaudeResponse
+                {
+                    Content =
+                    [
+                        ClaudeContentBlock.ToolUse("tool-call-1", "GetMyTasks", new Dictionary<string, object?>())
+                    ]
+                };
+            }
+
+            var toolText = messages
+                .Skip(1)
+                .SelectMany(m => m.Content as List<ClaudeContentBlock> ?? [])
+                .First(b => b.Type == "tool_result")
+                .Content as string ?? "";
+            toolResultLengths.Add(toolText.Length);
+
+            if (callIndex == 2)
+            {
+                throw new ContextLengthExceededException(
+                    "Claude API returned 400: maximum context length exceeded.");
+            }
+
+            return new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.TextBlock("Recovered after compacting tool result.")]
+            };
+        });
+
+        var subagent = new DailyPlanningSubagent(toolRegistry, client, Server.Services, loggerFactory);
+        var result = await subagent.ExecuteWithResultAsync(userId, "Summarize my tasks.", CancellationToken.None);
+
+        Assert.IsTrue(result.Succeeded);
+        Assert.AreEqual("Recovered after compacting tool result.", result.Output);
+        Assert.AreEqual(2, toolResultLengths.Count);
+        Assert.IsLessThan(toolResultLengths[0], toolResultLengths[1],
+            $"Compacted tool_result ({toolResultLengths[1]}) should be shorter than initial ({toolResultLengths[0]}).");
+        Assert.IsLessThanOrEqualTo(
+            Math.Max(SubagentBase.MinCompactedToolResultChars, (int)Math.Floor(toolResultLengths[0] * SubagentBase.ToolResultShrinkFactor)),
+            toolResultLengths[1]);
+    }
+
     // ── Helpers ──────────────────────────────────────────
 
     private string GetCurrentUserId()
@@ -604,5 +824,16 @@ public class DailyReportTests : TestBase
             CancellationToken cancellationToken = default,
             int maxTokens = 4096) =>
             Task.FromResult(responder());
+    }
+
+    private sealed class InspectingAgentModelClient(Func<List<ClaudeMessage>, ClaudeResponse> responder) : IAgentModelClient
+    {
+        public Task<ClaudeResponse> SendAsync(
+            string systemPrompt,
+            List<ClaudeMessage> messages,
+            List<ClaudeTool>? tools,
+            CancellationToken cancellationToken = default,
+            int maxTokens = 4096) =>
+            Task.FromResult(responder(messages));
     }
 }

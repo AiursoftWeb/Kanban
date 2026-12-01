@@ -214,9 +214,23 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
     /// <summary>
     /// Builds a bounded context block with cards completed by the user this week.
     /// </summary>
-    internal static async Task<string> BuildWeeklyCardContextAsync(
-        TemplateDbContext db, string userId, DateTime weekStart)
+    internal static Task<string> BuildWeeklyCardContextAsync(
+        TemplateDbContext db, string userId, DateTime weekStart) =>
+        BuildWeeklyCardContextWithBudgetAsync(db, userId, weekStart, contextScale: 1.0, maxContextChars: MaxContextChars);
+
+    internal static async Task<string> BuildWeeklyCardContextWithBudgetAsync(
+        TemplateDbContext db,
+        string userId,
+        DateTime weekStart,
+        double contextScale,
+        int maxContextChars)
     {
+        var scale = Math.Clamp(contextScale, 0.25, 1.0);
+        var effectiveMaxChars = Math.Clamp(maxContextChars, ReportGenerationRetryHelper.MinContextChars, MaxContextChars);
+        var maxCompletedCards = ReportGenerationRetryHelper.ScaleLimit(MaxCompletedCardsInContext, scale, 3);
+        var maxTitleLen = ReportGenerationRetryHelper.ScaleLimit(MaxCardTitleLength, scale, 32);
+        var maxLabelLen = ReportGenerationRetryHelper.ScaleLimit(MaxLabelNameLength, scale, 24);
+
         var weekEnd = weekStart.AddDays(7);
         var sb = new StringBuilder();
         sb.AppendLine("<context>");
@@ -236,9 +250,10 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
             .OrderByDescending(c => c.ActualEndTime)
             .ToListAsync();
 
-        var descriptionLimit = completedCards.Count > CompactDescriptionCardThreshold
+        var baseDescriptionLimit = completedCards.Count > CompactDescriptionCardThreshold
             ? CompactCardDescriptionLength
             : MaxCardDescriptionLength;
+        var descriptionLimit = ReportGenerationRetryHelper.ScaleLimit(baseDescriptionLimit, scale, 24);
 
         DailyReportBackgroundJob.AppendBoundedLines(
             sb,
@@ -246,9 +261,9 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
                 ? string.Create(CultureInfo.InvariantCulture, $"## Completed Cards This Week ({completedCards.Count} total)")
                 : "## Completed Cards This Week",
             items: completedCards,
-            maxItems: MaxCompletedCardsInContext,
-            sectionCharBudget: MaxContextChars,
-            maxTotalChars: MaxContextChars,
+            maxItems: maxCompletedCards,
+            sectionCharBudget: effectiveMaxChars,
+            maxTotalChars: effectiveMaxChars,
             formatLine: card =>
             {
                 var descriptionText = DailyReportBackgroundJob.SanitizeSingleLine(card.Description, descriptionLimit);
@@ -257,7 +272,7 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
                     : "";
                 return string.Create(
                     CultureInfo.InvariantCulture,
-                    $"- \"{DailyReportBackgroundJob.SanitizeSingleLine(card.Title, MaxCardTitleLength)}\" on board **{DailyReportBackgroundJob.SanitizeSingleLine(card.Column.Board.Name, MaxLabelNameLength)}** (Category: {DailyReportBackgroundJob.SanitizeSingleLine(card.Category.Name, MaxLabelNameLength)}, ID: {card.CategoryId}; completed {card.ActualEndTime:yyyy-MM-dd}){description}");
+                    $"- \"{DailyReportBackgroundJob.SanitizeSingleLine(card.Title, maxTitleLen)}\" on board **{DailyReportBackgroundJob.SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {DailyReportBackgroundJob.SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId}; completed {card.ActualEndTime:yyyy-MM-dd}){description}");
             },
             formatOmissionLine: omitted => string.Create(
                 CultureInfo.InvariantCulture,
@@ -284,8 +299,6 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
         var language = DailyReportBackgroundJob.GetLanguageName(user?.DailyReportLanguage ?? "en");
 
         var chinaNow = DateTime.UtcNow + ChinaOffset;
-        var cardContext = await BuildWeeklyCardContextAsync(_db, userId, weekStart);
-        var prompt = BuildPrompt(cardContext, weekStart, chinaNow, language);
 
         _logger.LogInformation(
             "Calling subagent WeeklyReport for user {UserId}", userId);
@@ -293,7 +306,13 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
         SubagentExecutionResult result;
         try
         {
-            result = await _weeklySubagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
+            result = await ReportGenerationRetryHelper.ExecuteWithContextShrinkAsync(
+                _weeklySubagent,
+                userId,
+                MaxContextChars,
+                (scale, maxChars) => BuildWeeklyCardContextWithBudgetAsync(_db, userId, weekStart, scale, maxChars),
+                context => BuildPrompt(context, weekStart, chinaNow, language),
+                _logger);
         }
         catch (Exception ex)
         {

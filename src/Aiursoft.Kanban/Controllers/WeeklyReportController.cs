@@ -152,13 +152,16 @@ public class WeeklyReportController : Controller
         var user = await _userManager.FindByIdAsync(userId);
         var language = DailyReportBackgroundJob.GetLanguageName(user?.DailyReportLanguage ?? "en");
 
-        var cardContext = await WeeklyReportBackgroundJob.BuildWeeklyCardContextAsync(_db, userId, weekStart);
-        var prompt = WeeklyReportBackgroundJob.BuildPrompt(cardContext, weekStart, chinaNow, language);
-
         SubagentExecutionResult result;
         try
         {
-            result = await _weeklySubagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
+            result = await ReportGenerationRetryHelper.ExecuteWithContextShrinkAsync(
+                _weeklySubagent,
+                userId,
+                WeeklyReportBackgroundJob.MaxContextChars,
+                (scale, maxChars) => WeeklyReportBackgroundJob.BuildWeeklyCardContextWithBudgetAsync(_db, userId, weekStart, scale, maxChars),
+                context => WeeklyReportBackgroundJob.BuildPrompt(context, weekStart, chinaNow, language),
+                _logger);
         }
         catch (Exception ex)
         {
