@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Уведомления</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Открыть доску</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Открыть карточку</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>У вас &lt;strong&gt;{0}&lt;/strong&gt; непрочитанное уведомление.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>У вас &lt;strong&gt;{0}&lt;/strong&gt; непрочитанных уведомления.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>У вас нет непрочитанных уведомлений.</value>
   </data>

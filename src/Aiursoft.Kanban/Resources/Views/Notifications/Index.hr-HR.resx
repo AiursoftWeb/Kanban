@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Obavijesti</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Otvori dasku</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Otvori karticu</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>Imate &lt;strong&gt;{0}&lt;/strong&gt; nepročitano obavijest.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>Imate &lt;strong&gt;{0}&lt;/strong&gt; nepročitanih obavijesti.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>Nemate nepročitane obavijesti.</value>
   </data>

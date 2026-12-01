@@ -57,6 +57,9 @@
   <data name="Not yet generated" xml:space="preserve">
     <value>Henüz oluşturulmadı</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
   <data name="Preview" xml:space="preserve">
     <value>Önizleme</value>
   </data>
@@ -65,6 +68,9 @@
   </data>
   <data name="Regenerate" xml:space="preserve">
     <value>Yeniden Oluştur</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Özet</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>Bugün</value>

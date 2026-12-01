@@ -24,6 +24,12 @@
   <data name="Generated at" xml:space="preserve">
     <value>Được tạo lúc</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Kế hoạch</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Tóm tắt</value>
+  </data>
   <data name="UTC+8" xml:space="preserve">
     <value>UTC+8</value>
   </data>

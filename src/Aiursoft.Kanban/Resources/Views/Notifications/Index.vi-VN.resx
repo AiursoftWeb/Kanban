@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Thông báo</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Mở Bảng</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Mở Thẻ</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>Bạn có &lt;strong&gt;{0}&lt;/strong&gt; thông báo chưa đọc.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>Bạn có &lt;strong&gt;{0}&lt;/strong&gt; thông báo chưa đọc.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>Bạn không có thông báo nào chưa đọc.</value>
   </data>

@@ -57,6 +57,9 @@
   <data name="Not yet generated" xml:space="preserve">
     <value>ยังไม่ได้สร้าง</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>แผน</value>
+  </data>
   <data name="Preview" xml:space="preserve">
     <value>ตัวอย่างก่อนดู</value>
   </data>
@@ -65,6 +68,9 @@
   </data>
   <data name="Regenerate" xml:space="preserve">
     <value>สร้างใหม่</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>สรุป</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>วันนี้</value>

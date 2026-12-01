@@ -57,6 +57,9 @@
   <data name="Not yet generated" xml:space="preserve">
     <value>Ainda não gerado</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Plano</value>
+  </data>
   <data name="Preview" xml:space="preserve">
     <value>Visualização</value>
   </data>
@@ -65,6 +68,9 @@
   </data>
   <data name="Regenerate" xml:space="preserve">
     <value>Regenerar</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Resumo</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>Hoje</value>

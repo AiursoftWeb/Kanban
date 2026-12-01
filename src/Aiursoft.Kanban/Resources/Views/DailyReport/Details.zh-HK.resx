@@ -24,6 +24,12 @@
   <data name="Generated at" xml:space="preserve">
     <value>生成時間</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>計劃</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>總結</value>
+  </data>
   <data name="UTC+8" xml:space="preserve">
     <value>協調世界時+8</value>
   </data>

@@ -84,6 +84,9 @@
   <data name="Board Name" xml:space="preserve">
     <value>Board-Name</value>
   </data>
+  <data name="Board created by {0}" xml:space="preserve">
+    <value>Board erstellt von {0}</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Abbrechen</value>
   </data>
@@ -437,6 +440,9 @@
   </data>
   <data name="Recurring task" xml:space="preserve">
     <value>Wiederkehrende Aufgabe</value>
+  </data>
+  <data name="Recurring task has been returned to {0}." xml:space="preserve">
+    <value>Wiederkehrende Aufgabe wurde an {0} zurückgegeben.</value>
   </data>
   <data name="Release to add images" xml:space="preserve">
     <value>Ablassen, um Bilder hinzuzufügen</value>

@@ -93,6 +93,9 @@
   <data name="Due:" xml:space="preserve">
     <value>Data limită:</value>
   </data>
+  <data name="Everything assigned to this user" xml:space="preserve">
+    <value>Tot ce este atribuit acestui utilizator</value>
+  </data>
   <data name="Everything assigned to you" xml:space="preserve">
     <value>Totul atribuit ție</value>
   </data>
@@ -173,6 +176,12 @@
   </data>
   <data name="You are currently viewing tasks assigned to" xml:space="preserve">
     <value>În prezent vizualizați sarcinile atribuite lui</value>
+  </data>
+  <data name="{0} day overdue" xml:space="preserve">
+    <value>{0} zi întârziată</value>
+  </data>
+  <data name="{0} days overdue" xml:space="preserve">
+    <value>{0} zile întârziate</value>
   </data>
 
 </root>

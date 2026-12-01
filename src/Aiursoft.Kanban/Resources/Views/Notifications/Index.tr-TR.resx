@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Bildirimler</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Panoyu Aç</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Kartı Aç</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>&lt;strong&gt;{0}&lt;/strong&gt; okunmamış bildiriminiz var.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>&lt;strong&gt;{0}&lt;/strong&gt; okunmamış bildiriminiz var.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>Okunmamış bildiriminiz bulunmuyor.</value>
   </data>

@@ -93,6 +93,9 @@
   <data name="Due:" xml:space="preserve">
     <value>截止日期：</value>
   </data>
+  <data name="Everything assigned to this user" xml:space="preserve">
+    <value>分配給此用戶的所有項目</value>
+  </data>
   <data name="Everything assigned to you" xml:space="preserve">
     <value>指派給您的所有項目</value>
   </data>
@@ -173,6 +176,12 @@
   </data>
   <data name="You are currently viewing tasks assigned to" xml:space="preserve">
     <value>您目前正查看指派給</value>
+  </data>
+  <data name="{0} day overdue" xml:space="preserve">
+    <value>逾期 {0} 日</value>
+  </data>
+  <data name="{0} days overdue" xml:space="preserve">
+    <value>逾期{0}日</value>
   </data>
 
 </root>

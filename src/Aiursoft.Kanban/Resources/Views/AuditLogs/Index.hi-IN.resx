@@ -21,6 +21,9 @@
       <data name="IP Address" xml:space="preserve">
     <value>आईपी पता</value>
   </data>
+  <data name="My Operation Logs" xml:space="preserve">
+    <value>मेरे ऑपरेशन लॉग</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>अगला</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="Operation" xml:space="preserve">
     <value>कार्य</value>
+  </data>
+  <data name="Operation Logs" xml:space="preserve">
+    <value>कार्यसूची लॉग</value>
   </data>
   <data name="Operation logging is not enabled." xml:space="preserve">
     <value>संचालन लॉगिंग सक्षम नहीं है।</value>

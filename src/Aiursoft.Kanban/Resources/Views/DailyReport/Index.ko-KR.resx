@@ -57,6 +57,9 @@
   <data name="Not yet generated" xml:space="preserve">
     <value>아직 생성되지 않음</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>계획</value>
+  </data>
   <data name="Preview" xml:space="preserve">
     <value>미리보기</value>
   </data>
@@ -65,6 +68,9 @@
   </data>
   <data name="Regenerate" xml:space="preserve">
     <value>다시 생성</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>요약</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>오늘</value>

@@ -84,6 +84,9 @@
   <data name="Board Name" xml:space="preserve">
     <value>看板名稱</value>
   </data>
+  <data name="Board created by {0}" xml:space="preserve">
+    <value>由 {0} 建立的看板</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
@@ -437,6 +440,9 @@
   </data>
   <data name="Recurring task" xml:space="preserve">
     <value>循環任務</value>
+  </data>
+  <data name="Recurring task has been returned to {0}." xml:space="preserve">
+    <value>重複任務已返回至 {0}。</value>
   </data>
   <data name="Release to add images" xml:space="preserve">
     <value>放下即可添加圖片</value>

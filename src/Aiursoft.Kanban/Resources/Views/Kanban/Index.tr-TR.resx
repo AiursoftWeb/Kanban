@@ -84,6 +84,9 @@
   <data name="Board Name" xml:space="preserve">
     <value>Pano Adı</value>
   </data>
+  <data name="Board created by {0}" xml:space="preserve">
+    <value>{0} tarafından oluşturulan pano</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>İptal</value>
   </data>
@@ -437,6 +440,9 @@
   </data>
   <data name="Recurring task" xml:space="preserve">
     <value>Yinelenen görev</value>
+  </data>
+  <data name="Recurring task has been returned to {0}." xml:space="preserve">
+    <value>Tekrarlayan görev {0} adresine iade edildi.</value>
   </data>
   <data name="Release to add images" xml:space="preserve">
     <value>Resim eklemek için bırakın</value>

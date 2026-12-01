@@ -57,6 +57,9 @@
   <data name="Not yet generated" xml:space="preserve">
     <value>Ei vielä luotu</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Suunnitelma</value>
+  </data>
   <data name="Preview" xml:space="preserve">
     <value>Esikatselu</value>
   </data>
@@ -65,6 +68,9 @@
   </data>
   <data name="Regenerate" xml:space="preserve">
     <value>Luo uudelleen</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Yhteenveto</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>Tänään</value>

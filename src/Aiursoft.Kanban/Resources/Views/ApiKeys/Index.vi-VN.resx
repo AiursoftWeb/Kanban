@@ -147,6 +147,9 @@
   <data name="Search name or prefix..." xml:space="preserve">
     <value>Tìm kiếm tên hoặc tiền tố...</value>
   </data>
+  <data name="Showing {0}-{1} of {2}" xml:space="preserve">
+    <value>Hiển thị {0}-{1} trên {2}</value>
+  </data>
   <data name="Sort API keys" xml:space="preserve">
     <value>Sắp xếp khóa API</value>
   </data>

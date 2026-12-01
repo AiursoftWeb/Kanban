@@ -33,6 +33,12 @@
   <data name="Notifications" xml:space="preserve">
     <value>Notifications</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Open Board</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Open Card</value>
+  </data>
   <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
     <value>You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification.</value>
   </data>

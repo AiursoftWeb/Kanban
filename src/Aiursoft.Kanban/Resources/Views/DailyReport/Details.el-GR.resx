@@ -24,6 +24,12 @@
   <data name="Generated at" xml:space="preserve">
     <value>Δημιουργήθηκε στις</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Σχέδιο</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Σύνοψη</value>
+  </data>
   <data name="UTC+8" xml:space="preserve">
     <value>UTC+8</value>
   </data>

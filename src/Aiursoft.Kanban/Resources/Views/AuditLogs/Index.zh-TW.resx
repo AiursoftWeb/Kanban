@@ -21,6 +21,9 @@
       <data name="IP Address" xml:space="preserve">
     <value>IP 位址</value>
   </data>
+  <data name="My Operation Logs" xml:space="preserve">
+    <value>我的操作日誌</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>下一頁</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="Operation" xml:space="preserve">
     <value>操作</value>
+  </data>
+  <data name="Operation Logs" xml:space="preserve">
+    <value>操作日誌</value>
   </data>
   <data name="Operation logging is not enabled." xml:space="preserve">
     <value>未啟用操作記錄。</value>

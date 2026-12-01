@@ -93,6 +93,9 @@
   <data name="Due:" xml:space="preserve">
     <value>Срок:</value>
   </data>
+  <data name="Everything assigned to this user" xml:space="preserve">
+    <value>Всё, что назначено этому пользователю</value>
+  </data>
   <data name="Everything assigned to you" xml:space="preserve">
     <value>Все назначенные вам задачи</value>
   </data>
@@ -173,6 +176,12 @@
   </data>
   <data name="You are currently viewing tasks assigned to" xml:space="preserve">
     <value>Вы просматриваете задачи, назначенные</value>
+  </data>
+  <data name="{0} day overdue" xml:space="preserve">
+    <value>{0} день просрочен</value>
+  </data>
+  <data name="{0} days overdue" xml:space="preserve">
+    <value>{0} дн. просрочено</value>
   </data>
 
 </root>

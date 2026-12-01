@@ -57,6 +57,9 @@
   <data name="Not yet generated" xml:space="preserve">
     <value>Ще не сформовано</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>План</value>
+  </data>
   <data name="Preview" xml:space="preserve">
     <value>Попередній перегляд</value>
   </data>
@@ -65,6 +68,9 @@
   </data>
   <data name="Regenerate" xml:space="preserve">
     <value>Згенерувати повторно</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Підсумок</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>Сьогодні</value>

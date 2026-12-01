@@ -75,6 +75,9 @@
   <data name="Board Name" xml:space="preserve">
     <value>Naziv daske</value>
   </data>
+  <data name="Board created by {0}" xml:space="preserve">
+    <value>Nadzorna ploča koju je kreirao {0}</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Odustani</value>
   </data>
@@ -350,6 +353,9 @@
   </data>
   <data name="Recurring" xml:space="preserve">
     <value>Ponovljajuće</value>
+  </data>
+  <data name="Recurring task has been returned to {0}." xml:space="preserve">
+    <value>Ponavljajući zadatak vraćen je na {0}.</value>
   </data>
   <data name="Release to add images" xml:space="preserve">
     <value>Pustite za dodavanje slika</value>

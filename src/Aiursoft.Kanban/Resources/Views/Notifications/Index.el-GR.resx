@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Ειδοποιήσεις</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Άνοιγμα Πίνακα</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Ανοίγουμε Κάρτα</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>Έχετε &lt;strong&gt;{0}&lt;/strong&gt; αναγνώστημη ειδοποίηση.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>Έχετε &lt;strong&gt;{0}&lt;/strong&gt; αναγνώσεις ειδοποιήσεις.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>Δεν έχετε μη αναγνωσμένες ειδοποιήσεις.</value>
   </data>
