@@ -22,7 +22,8 @@ public sealed class ReportApiController(
     UserManager<User> userManager,
     DailyPlanningSubagent planningSubagent,
     DailySummarySubagent summarySubagent,
-    WeeklyReportSubagent weeklySubagent) : ControllerBase
+    WeeklyReportSubagent weeklySubagent,
+    ILogger<ReportApiController> logger) : ControllerBase
 {
     private const int PageSize = 10;
     private const int MaxDisplayItems = 100;
@@ -207,16 +208,6 @@ public sealed class ReportApiController(
         }
 
         var todayChina = chinaNow.Date;
-        var existing = await db.DailyReports
-            .Where(report => report.UserId == userId &&
-                report.Date == todayChina &&
-                report.ReportType == reportType.Value)
-            .ToListAsync();
-        if (existing.Count > 0)
-        {
-            db.DailyReports.RemoveRange(existing);
-        }
-
         ISubagent subagent = reportType.Value == DailyReportType.Plan
             ? planningSubagent
             : summarySubagent;
@@ -227,23 +218,39 @@ public sealed class ReportApiController(
             userManager,
             userId,
             reportType.Value);
-        var prompt = reportType.Value == DailyReportType.Plan
-            ? cardContext +
-              $"\nGenerate a daily plan for {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). " +
-              $"Analyze the data above, then produce a structured plan essay in {language}."
-            : cardContext +
-              $"\nGenerate a daily summary for {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). " +
-              $"Review the data above, then produce a structured summary essay in {language}.";
-        string content;
+        var prompt = DailyReportBackgroundJob.BuildPrompt(cardContext, reportType.Value, chinaNow, language);
+
+        SubagentExecutionResult result;
         try
         {
-            content = await subagent.ExecuteAsync(userId, prompt, CancellationToken.None);
+            result = await subagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
         }
-        catch
+        catch (Exception ex)
         {
-            content = reportType.Value == DailyReportType.Plan
-                ? "无法生成今日计划。请稍后再试。\n\n(Plan generation failed. Please try again later.)"
-                : "无法生成今日总结。请稍后再试。\n\n(Summary generation failed. Please try again later.)";
+            logger.LogError(ex,
+                "Failed to generate {ReportType} via API for user {UserId}",
+                reportType.Value, userId);
+            return this.Protocol(Code.RemoteNotAccessible,
+                "Failed to generate daily report. Please try again later.");
+        }
+
+        if (!result.Succeeded || string.IsNullOrWhiteSpace(result.Output))
+        {
+            logger.LogWarning(
+                "Skipping saving {ReportType} via API for user {UserId} because subagent {SubagentName} failed: {Error}",
+                reportType.Value, userId, subagent.Name, result.ErrorMessage ?? "Empty output.");
+            return this.Protocol(Code.RemoteNotAccessible,
+                "Failed to generate daily report. Please try again later.");
+        }
+
+        var existing = await db.DailyReports
+            .Where(report => report.UserId == userId &&
+                report.Date == todayChina &&
+                report.ReportType == reportType.Value)
+            .ToListAsync();
+        if (existing.Count > 0)
+        {
+            db.DailyReports.RemoveRange(existing);
         }
 
         var report = new DailyReport
@@ -251,7 +258,7 @@ public sealed class ReportApiController(
             Id = Guid.NewGuid(),
             UserId = userId,
             ReportType = reportType.Value,
-            Content = content,
+            Content = result.Output,
             Date = todayChina,
             GeneratedAt = DateTime.UtcNow
         };
@@ -294,25 +301,36 @@ public sealed class ReportApiController(
             db,
             userId,
             weekStart);
-        var prompt = cardContext +
-                     $"\nGenerate a weekly report for the week of {weekStart:yyyy-MM-dd} " +
-                     $"(Monday–Sunday, UTC+8). Current time: {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). " +
-                     $"Review the completed cards above and produce a concise bullet-point summary in {language}.";
-        string content;
+        var prompt = WeeklyReportBackgroundJob.BuildPrompt(cardContext, weekStart, chinaNow, language);
+
+        SubagentExecutionResult result;
         try
         {
-            content = await weeklySubagent.ExecuteAsync(userId, prompt, CancellationToken.None);
+            result = await weeklySubagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
         }
-        catch
+        catch (Exception ex)
         {
-            content = "无法生成本周周报。请稍后再试。\n\n(Weekly report generation failed. Please try again later.)";
+            logger.LogError(ex,
+                "Failed to generate weekly report via API for user {UserId}",
+                userId);
+            return this.Protocol(Code.RemoteNotAccessible,
+                "Failed to generate weekly report. Please try again later.");
+        }
+
+        if (!result.Succeeded || string.IsNullOrWhiteSpace(result.Output))
+        {
+            logger.LogWarning(
+                "Skipping saving weekly report via API for user {UserId} because subagent WeeklyReport failed: {Error}",
+                userId, result.ErrorMessage ?? "Empty output.");
+            return this.Protocol(Code.RemoteNotAccessible,
+                "Failed to generate weekly report. Please try again later.");
         }
 
         var report = new WeeklyReport
         {
             Id = Guid.NewGuid(),
             UserId = userId,
-            Content = content,
+            Content = result.Output,
             WeekStart = weekStart
         };
         db.WeeklyReports.Add(report);

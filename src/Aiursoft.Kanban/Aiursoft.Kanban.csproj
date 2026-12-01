@@ -10,6 +10,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Aiursoft.Kanban.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Aiursoft.ClickhouseLoggerProvider" Version="10.0.30" />
     <PackageReference Include="Aiursoft.DbTools.Switchable" Version="10.0.32" />
     <PackageReference Include="HtmlSanitizer" Version="11.0.26" />

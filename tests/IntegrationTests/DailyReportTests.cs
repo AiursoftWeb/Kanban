@@ -1,10 +1,16 @@
 using System.Net;
+using System.Net.Http.Headers;
+using System.Text;
+using Aiursoft.AiurProtocol.Models;
 using Aiursoft.Kanban.Authorization;
 using Aiursoft.Kanban.Entities;
+using Aiursoft.Kanban.SDK.Models;
 using Aiursoft.Kanban.Services.Agent;
 using Aiursoft.Kanban.Services.Agent.Subagent;
 using Aiursoft.Kanban.Services.BackgroundJobs;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 
 namespace Aiursoft.Kanban.Tests.IntegrationTests;
 
@@ -259,6 +265,157 @@ public class DailyReportTests : TestBase
         }
     }
 
+    [TestMethod]
+    public async Task BuildCardContextAsync_CapsLargeCardListsWithinBudget_PlanAndSummary()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var userId = GetUserIdByEmail(email);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var board = new KanbanBoard { Name = "Heavy Bot Board", UserId = userId };
+            db.KanbanBoards.Add(board);
+            await db.SaveChangesAsync();
+
+            var category = await db.KanbanCategories.SingleAsync(c => c.BoardId == board.Id && c.IsDefault);
+            var activeCol = new KanbanColumn { Name = "In Progress", BoardId = board.Id, ColumnStatus = ColumnStatus.InProgress };
+            var doneCol = new KanbanColumn { Name = "Completed", BoardId = board.Id, ColumnStatus = ColumnStatus.Completed };
+            db.KanbanColumns.AddRange(activeCol, doneCol);
+
+            var now = DateTime.UtcNow;
+            var longTitleSuffix = new string('x', 180);
+            for (var i = 0; i < 350; i++)
+            {
+                db.KanbanCards.Add(new KanbanCard
+                {
+                    Title = $"Incomplete card #{i:D3}\n{longTitleSuffix}",
+                    Column = activeCol,
+                    Category = category,
+                    AssignedUserId = userId,
+                    Priority = i < 20 ? Priority.Urgent : Priority.High,
+                    DueDate = i < 125 ? now.Date.AddDays(-(i % 15 + 1)) : null
+                });
+            }
+
+            for (var i = 0; i < 50; i++)
+            {
+                db.KanbanCards.Add(new KanbanCard
+                {
+                    Title = $"Completed today card #{i:D2} {longTitleSuffix}",
+                    Column = doneCol,
+                    Category = category,
+                    AssignedUserId = userId,
+                    Priority = Priority.Medium,
+                    ActualEndTime = now.AddMinutes(-i)
+                });
+            }
+
+            await db.SaveChangesAsync();
+        }
+
+        using (var readScope = Server!.Services.CreateScope())
+        {
+            var db = readScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var userManager = readScope.ServiceProvider.GetRequiredService<UserManager<User>>();
+
+            var planContext = await DailyReportBackgroundJob.BuildCardContextAsync(
+                db, userManager, userId, DailyReportType.Plan);
+            Assert.IsLessThanOrEqualTo(DailyReportBackgroundJob.MaxContextChars, planContext.Length,
+                $"Plan context length ({planContext.Length}) must not exceed {DailyReportBackgroundJob.MaxContextChars}.");
+            Assert.IsTrue(planContext.TrimEnd().EndsWith("</context>", StringComparison.Ordinal));
+            StringAssert.Contains(planContext, "(350 total, sorted by priority)");
+            StringAssert.Contains(planContext, "(125 total, past due date");
+            StringAssert.Contains(planContext, "more incomplete card(s) omitted to fit context budget.");
+            StringAssert.Contains(planContext, "more overdue card(s) omitted to fit context budget.");
+
+            var summaryContext = await DailyReportBackgroundJob.BuildCardContextAsync(
+                db, userManager, userId, DailyReportType.Summary);
+            Assert.IsLessThanOrEqualTo(DailyReportBackgroundJob.MaxContextChars, summaryContext.Length,
+                $"Summary context length ({summaryContext.Length}) must not exceed {DailyReportBackgroundJob.MaxContextChars}.");
+            Assert.IsTrue(summaryContext.TrimEnd().EndsWith("</context>", StringComparison.Ordinal));
+            StringAssert.Contains(summaryContext, "(350 total, sorted by priority)");
+            StringAssert.Contains(summaryContext, "(125 total, past due date");
+            StringAssert.Contains(summaryContext, "## Completed Today (50 total)");
+            StringAssert.Contains(summaryContext, "Completed today card #00");
+            StringAssert.Contains(summaryContext, "more completed card(s) omitted to fit context budget.");
+        }
+    }
+
+    [TestMethod]
+    public async Task DailyReportBackgroundJob_GenerateAndSaveReport_DoesNotPersistRaw400OrOverwriteExisting()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var userId = GetUserIdByEmail(email);
+        var today = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var toolRegistry = Server.Services.GetRequiredService<ToolRegistry>();
+        var loggerFactory = Server.Services.GetRequiredService<ILoggerFactory>();
+
+        // 1. LLM throws HTTP 400 -> no report is saved when none exists
+        var failingClient = new FakeAgentModelClient(() => throw new HttpRequestException(
+            "Claude API returned 400: {\"error\":{\"message\":\"This model's maximum context length is 16384 tokens.\"}}"));
+        var failingJob = new DailyReportBackgroundJob(
+            db,
+            userManager,
+            new DailyPlanningSubagent(toolRegistry, failingClient, Server.Services, loggerFactory),
+            new DailySummarySubagent(toolRegistry, failingClient, Server.Services, loggerFactory),
+            loggerFactory.CreateLogger<DailyReportBackgroundJob>());
+
+        var savedOnFirstFailure = await failingJob.GenerateAndSaveReport(userId, DailyReportType.Plan, today);
+        Assert.IsFalse(savedOnFirstFailure);
+        Assert.AreEqual(0, await db.DailyReports.CountAsync(r => r.UserId == userId && r.Date == today));
+
+        // 2. Existing valid report is preserved when regeneration fails with 400
+        var existingId = Guid.NewGuid();
+        db.DailyReports.Add(new DailyReport
+        {
+            Id = existingId,
+            UserId = userId,
+            ReportType = DailyReportType.Plan,
+            Content = "Existing valid morning plan.",
+            Date = today,
+            GeneratedAt = DateTime.UtcNow.AddHours(-1)
+        });
+        await db.SaveChangesAsync();
+
+        var savedOnRegenFailure = await failingJob.GenerateAndSaveReport(userId, DailyReportType.Plan, today);
+        Assert.IsFalse(savedOnRegenFailure);
+        var preserved = await db.DailyReports.SingleAsync(r => r.UserId == userId && r.Date == today);
+        Assert.AreEqual(existingId, preserved.Id);
+        Assert.AreEqual("Existing valid morning plan.", preserved.Content);
+
+        // 3. Empty LLM response also does not overwrite existing report
+        var emptyClient = new FakeAgentModelClient(() => new ClaudeResponse { Content = [] });
+        var emptyJob = new DailyReportBackgroundJob(
+            db,
+            userManager,
+            new DailyPlanningSubagent(toolRegistry, emptyClient, Server.Services, loggerFactory),
+            new DailySummarySubagent(toolRegistry, emptyClient, Server.Services, loggerFactory),
+            loggerFactory.CreateLogger<DailyReportBackgroundJob>());
+        Assert.IsFalse(await emptyJob.GenerateAndSaveReport(userId, DailyReportType.Plan, today));
+        var stillPreserved = await db.DailyReports.SingleAsync(r => r.UserId == userId && r.Date == today);
+        Assert.AreEqual("Existing valid morning plan.", stillPreserved.Content);
+
+        // 4. Succeeding LLM response replaces existing report cleanly
+        var okClient = new FakeAgentModelClient(() => new ClaudeResponse
+        {
+            Content = [ClaudeContentBlock.TextBlock("Updated valid morning plan.")]
+        });
+        var okJob = new DailyReportBackgroundJob(
+            db,
+            userManager,
+            new DailyPlanningSubagent(toolRegistry, okClient, Server.Services, loggerFactory),
+            new DailySummarySubagent(toolRegistry, okClient, Server.Services, loggerFactory),
+            loggerFactory.CreateLogger<DailyReportBackgroundJob>());
+        Assert.IsTrue(await okJob.GenerateAndSaveReport(userId, DailyReportType.Plan, today));
+        var updated = await db.DailyReports.SingleAsync(r => r.UserId == userId && r.Date == today);
+        Assert.AreEqual("Updated valid morning plan.", updated.Content);
+    }
+
     // ── Subagent Tests ───────────────────────────────────
 
     [TestMethod]
@@ -355,6 +512,72 @@ public class DailyReportTests : TestBase
         Assert.AreEqual(HttpStatusCode.Found, response.StatusCode);
     }
 
+    [TestMethod]
+    public async Task DailyReport_Regenerate_AndApiGenerate_PreserveExistingReportWhenSubagentFails()
+    {
+        var (email, password) = await RegisterAndLoginAsync();
+        var userId = GetUserIdByEmail(email);
+        var chinaNow = DateTime.UtcNow + TimeSpan.FromHours(8);
+        var todayChina = chinaNow.Date;
+        var reportType = chinaNow.Hour < 16 ? DailyReportType.Plan : DailyReportType.Summary;
+        var typeParam = reportType == DailyReportType.Plan ? "plan" : "summary";
+        var existingId = Guid.NewGuid();
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            db.KanbanBoards.Add(new KanbanBoard { Name = "Regen Guard Board", UserId = userId });
+            db.DailyReports.Add(new DailyReport
+            {
+                Id = existingId,
+                UserId = userId,
+                ReportType = reportType,
+                Content = "Valid existing report that must survive LLM failure.",
+                Date = todayChina,
+                GeneratedAt = DateTime.UtcNow.AddMinutes(-30)
+            });
+            await db.SaveChangesAsync();
+        }
+
+        // 1. MVC Regenerate fails (unconfigured LLM endpoint in test server) -> redirects and keeps existing report
+        var mvcResponse = await PostForm("/DailyReport/Regenerate", new Dictionary<string, string>
+        {
+            { "type", typeParam }
+        });
+        Assert.AreEqual(HttpStatusCode.Found, mvcResponse.StatusCode);
+
+        // 2. API Generate fails -> returns Code.RemoteNotAccessible and keeps existing report
+        var loginPayload = JsonConvert.SerializeObject(new LocalLoginRequest
+        {
+            EmailOrUserName = email,
+            Password = password
+        });
+        using var loginResponse = await Http.PostAsync(
+            "/api/v1/auth/local/login",
+            new StringContent(loginPayload, Encoding.UTF8, "application/json"));
+        loginResponse.EnsureSuccessStatusCode();
+        var auth = JsonConvert.DeserializeObject<LocalAuthenticationResponse>(
+            await loginResponse.Content.ReadAsStringAsync());
+        Assert.IsNotNull(auth);
+
+        using var apiRequest = new HttpRequestMessage(HttpMethod.Post, $"/api/v1/reports/daily/{typeParam}/generate");
+        apiRequest.Headers.Authorization = new AuthenticationHeaderValue("Bearer", auth.AccessToken);
+        using var apiResponse = await Http.SendAsync(apiRequest);
+        var apiModel = JsonConvert.DeserializeObject<AiurResponse>(
+            await apiResponse.Content.ReadAsStringAsync());
+        Assert.IsNotNull(apiModel);
+        Assert.AreEqual(Code.RemoteNotAccessible, apiModel.Code);
+
+        using (var verifyScope = Server!.Services.CreateScope())
+        {
+            var db = verifyScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var preserved = await db.DailyReports.SingleAsync(r =>
+                r.UserId == userId && r.Date == todayChina && r.ReportType == reportType);
+            Assert.AreEqual(existingId, preserved.Id);
+            Assert.AreEqual("Valid existing report that must survive LLM failure.", preserved.Content);
+        }
+    }
+
     // ── Helpers ──────────────────────────────────────────
 
     private string GetCurrentUserId()
@@ -363,5 +586,23 @@ public class DailyReportTests : TestBase
         var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
         var adminUser = db.Users.First(u => u.UserName == "admin");
         return adminUser.Id;
+    }
+
+    private string GetUserIdByEmail(string email)
+    {
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        return db.Users.Single(u => u.Email == email).Id;
+    }
+
+    private sealed class FakeAgentModelClient(Func<ClaudeResponse> responder) : IAgentModelClient
+    {
+        public Task<ClaudeResponse> SendAsync(
+            string systemPrompt,
+            List<ClaudeMessage> messages,
+            List<ClaudeTool>? tools,
+            CancellationToken cancellationToken = default,
+            int maxTokens = 4096) =>
+            Task.FromResult(responder());
     }
 }

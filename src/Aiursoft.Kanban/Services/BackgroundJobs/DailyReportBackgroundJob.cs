@@ -17,6 +17,24 @@ namespace Aiursoft.Kanban.Services.BackgroundJobs;
 /// </summary>
 public class DailyReportBackgroundJob : IBackgroundJob
 {
+    internal const int MaxContextChars = 10_000;
+    internal const int MaxBoardsInContext = 20;
+    internal const int MaxPlanIncompleteCards = 60;
+    internal const int MaxPlanOverdueCards = 25;
+    internal const int MaxSummaryIncompleteCards = 40;
+    internal const int MaxSummaryOverdueCards = 15;
+    internal const int MaxSummaryCompletedTodayCards = 30;
+    internal const int MaxCardTitleLength = 120;
+    internal const int MaxLabelNameLength = 80;
+
+    private const int BoardsSectionCharBudget = 1_200;
+    private const int PlanIncompleteSectionCharBudget = 5_800;
+    private const int PlanOverdueSectionCharBudget = 2_300;
+    private const int SummaryIncompleteSectionCharBudget = 3_800;
+    private const int SummaryOverdueSectionCharBudget = 1_700;
+    private const int SummaryCompletedTodaySectionCharBudget = 2_500;
+    private const string ClosingContextTag = "</context>";
+
     private readonly TemplateDbContext _db;
     private readonly UserManager<User> _userManager;
     private readonly DailyPlanningSubagent _planningSubagent;
@@ -88,8 +106,10 @@ public class DailyReportBackgroundJob : IBackgroundJob
 
             try
             {
-                await GenerateAndSaveReport(userId, reportType, todayChina);
-                processed++;
+                if (await GenerateAndSaveReport(userId, reportType, todayChina))
+                {
+                    processed++;
+                }
             }
             catch (Exception ex)
             {
@@ -220,9 +240,9 @@ public class DailyReportBackgroundJob : IBackgroundJob
     }
 
     /// <summary>
-    /// Builds a context block with all cards assigned to the user, sorted by priority.
+    /// Builds a bounded context block with cards assigned to the user, sorted by priority.
     /// Injected into the subagent prompt so it doesn't need to spend iterations on
-    /// tool calls to discover basic card data.
+    /// tool calls to discover basic card data, while staying within model context limits.
     /// </summary>
     internal static async Task<string> BuildCardContextAsync(
         TemplateDbContext db, UserManager<User> userManager, string userId, DailyReportType reportType)
@@ -273,16 +293,31 @@ public class DailyReportBackgroundJob : IBackgroundJob
 
         if (relevantBoards.Count > 0)
         {
-            sb.AppendLine("## Your Boards (with cards assigned to you)");
+            var boardEntries = new List<(int Id, string Name, int AssignedCount)>(relevantBoards.Count);
             foreach (var board in relevantBoards)
             {
                 var assignedToYou = await db.KanbanCards
                     .CountAsync(c => c.Column.BoardId == board.Id
                         && c.AssignedUserId == userId
                         && c.Column.ColumnStatus != ColumnStatus.Completed);
-                sb.AppendLine(CultureInfo.InvariantCulture, $"- **{board.Name}** (ID: {board.Id}): {assignedToYou} card(s) assigned to you");
+                boardEntries.Add((board.Id, board.Name, assignedToYou));
             }
-            sb.AppendLine();
+
+            boardEntries.Sort((a, b) => b.AssignedCount.CompareTo(a.AssignedCount));
+
+            AppendBoundedLines(
+                sb,
+                header: string.Create(CultureInfo.InvariantCulture, $"## Your Boards ({boardEntries.Count} with cards assigned to you)"),
+                items: boardEntries,
+                maxItems: MaxBoardsInContext,
+                sectionCharBudget: BoardsSectionCharBudget,
+                maxTotalChars: MaxContextChars,
+                formatLine: entry => string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"- **{SanitizeSingleLine(entry.Name, MaxLabelNameLength)}** (ID: {entry.Id}): {entry.AssignedCount} card(s) assigned to you"),
+                formatOmissionLine: omitted => string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"- ... and {omitted} more board(s) omitted to fit context budget."));
         }
 
         // ── Incomplete cards assigned to user, sorted by priority then due date ──
@@ -298,27 +333,35 @@ public class DailyReportBackgroundJob : IBackgroundJob
             .ThenBy(c => c.Title)
             .ToListAsync();
 
-        if (incompleteCards.Count > 0)
-        {
-            sb.AppendLine("## Incomplete Cards Assigned to You (sorted by priority)");
-            foreach (var card in incompleteCards)
+        var isSummary = reportType == DailyReportType.Summary;
+        var maxIncomplete = isSummary ? MaxSummaryIncompleteCards : MaxPlanIncompleteCards;
+        var incompleteBudget = isSummary ? SummaryIncompleteSectionCharBudget : PlanIncompleteSectionCharBudget;
+
+        AppendBoundedLines(
+            sb,
+            header: incompleteCards.Count > 0
+                ? string.Create(CultureInfo.InvariantCulture, $"## Incomplete Cards Assigned to You ({incompleteCards.Count} total, sorted by priority)")
+                : "## Incomplete Cards Assigned to You",
+            items: incompleteCards,
+            maxItems: maxIncomplete,
+            sectionCharBudget: incompleteBudget,
+            maxTotalChars: MaxContextChars,
+            formatLine: card =>
             {
                 var dueStr = card.DueDate.HasValue
-                    ? $" (Due: {card.DueDate:yyyy-MM-dd})"
+                    ? string.Create(CultureInfo.InvariantCulture, $" (Due: {card.DueDate:yyyy-MM-dd})")
                     : "";
                 var overdue = card.DueDate.HasValue && card.DueDate.Value < now.Date
                     ? " ⚠️ OVERDUE"
                     : "";
-                sb.AppendLine(CultureInfo.InvariantCulture, $"- [P{card.Priority}] \"{card.Title}\" in **{card.Column.Name}** on board **{card.Column.Board.Name}** (Category: {card.Category.Name}, ID: {card.CategoryId}){dueStr}{overdue}");
-            }
-            sb.AppendLine();
-        }
-        else
-        {
-            sb.AppendLine("## Incomplete Cards Assigned to You");
-            sb.AppendLine("(none)");
-            sb.AppendLine();
-        }
+                return string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, MaxCardTitleLength)}\" in **{SanitizeSingleLine(card.Column.Name, MaxLabelNameLength)}** on board **{SanitizeSingleLine(card.Column.Board.Name, MaxLabelNameLength)}** (Category: {SanitizeSingleLine(card.Category.Name, MaxLabelNameLength)}, ID: {card.CategoryId}){dueStr}{overdue}");
+            },
+            formatOmissionLine: omitted => string.Create(
+                CultureInfo.InvariantCulture,
+                $"- ... and {omitted} more incomplete card(s) omitted to fit context budget."),
+            emptyLine: "(none)");
 
         // ── Overdue highlights ──
         var overdueCards = incompleteCards
@@ -327,17 +370,30 @@ public class DailyReportBackgroundJob : IBackgroundJob
 
         if (overdueCards.Count > 0)
         {
-            sb.AppendLine("## ⚠️ Overdue Cards (past due date, needs immediate attention)");
-            foreach (var card in overdueCards)
-            {
-                var daysOverdue = (now.Date - card.DueDate!.Value.Date).Days;
-                sb.AppendLine(CultureInfo.InvariantCulture, $"- [P{card.Priority}] \"{card.Title}\" on board **{card.Column.Board.Name}** (Category: {card.Category.Name}, ID: {card.CategoryId}) — Due {card.DueDate:yyyy-MM-dd} ({daysOverdue} day(s) overdue!)");
-            }
-            sb.AppendLine();
+            var maxOverdue = isSummary ? MaxSummaryOverdueCards : MaxPlanOverdueCards;
+            var overdueBudget = isSummary ? SummaryOverdueSectionCharBudget : PlanOverdueSectionCharBudget;
+
+            AppendBoundedLines(
+                sb,
+                header: string.Create(CultureInfo.InvariantCulture, $"## ⚠️ Overdue Cards ({overdueCards.Count} total, past due date, needs immediate attention)"),
+                items: overdueCards,
+                maxItems: maxOverdue,
+                sectionCharBudget: overdueBudget,
+                maxTotalChars: MaxContextChars,
+                formatLine: card =>
+                {
+                    var daysOverdue = (now.Date - card.DueDate!.Value.Date).Days;
+                    return string.Create(
+                        CultureInfo.InvariantCulture,
+                        $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, MaxCardTitleLength)}\" on board **{SanitizeSingleLine(card.Column.Board.Name, MaxLabelNameLength)}** (Category: {SanitizeSingleLine(card.Category.Name, MaxLabelNameLength)}, ID: {card.CategoryId}) — Due {card.DueDate:yyyy-MM-dd} ({daysOverdue} day(s) overdue!)");
+                },
+                formatOmissionLine: omitted => string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"- ... and {omitted} more overdue card(s) omitted to fit context budget."));
         }
 
         // ── Summary: recently completed cards ──
-        if (reportType == DailyReportType.Summary)
+        if (isSummary)
         {
             var todayStart = now.Date;
             var completedToday = await db.KanbanCards
@@ -349,28 +405,43 @@ public class DailyReportBackgroundJob : IBackgroundJob
                 .OrderByDescending(c => c.ActualEndTime)
                 .ToListAsync();
 
-            if (completedToday.Count > 0)
-            {
-                sb.AppendLine("## Completed Today");
-                foreach (var card in completedToday)
-                {
-                    sb.AppendLine(CultureInfo.InvariantCulture, $"- [P{card.Priority}] \"{card.Title}\" in **{card.Column.Name}** on board **{card.Column.Board.Name}** (Category: {card.Category.Name}, ID: {card.CategoryId})");
-                }
-                sb.AppendLine();
-            }
-            else
-            {
-                sb.AppendLine("## Completed Today");
-                sb.AppendLine("(none)");
-                sb.AppendLine();
-            }
+            AppendBoundedLines(
+                sb,
+                header: completedToday.Count > 0
+                    ? string.Create(CultureInfo.InvariantCulture, $"## Completed Today ({completedToday.Count} total)")
+                    : "## Completed Today",
+                items: completedToday,
+                maxItems: MaxSummaryCompletedTodayCards,
+                sectionCharBudget: SummaryCompletedTodaySectionCharBudget,
+                maxTotalChars: MaxContextChars,
+                formatLine: card => string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, MaxCardTitleLength)}\" in **{SanitizeSingleLine(card.Column.Name, MaxLabelNameLength)}** on board **{SanitizeSingleLine(card.Column.Board.Name, MaxLabelNameLength)}** (Category: {SanitizeSingleLine(card.Category.Name, MaxLabelNameLength)}, ID: {card.CategoryId})"),
+                formatOmissionLine: omitted => string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"- ... and {omitted} more completed card(s) omitted to fit context budget."),
+                emptyLine: "(none)");
         }
 
-        sb.AppendLine("</context>");
+        sb.AppendLine(ClosingContextTag);
         return sb.ToString();
     }
 
-    private async Task GenerateAndSaveReport(
+    internal static string BuildPrompt(
+        string cardContext,
+        DailyReportType reportType,
+        DateTime chinaNow,
+        string language) => reportType == DailyReportType.Plan
+        ? cardContext +
+          string.Create(
+              CultureInfo.InvariantCulture,
+              $"\nGenerate a daily plan for {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). Analyze the user's boards and tasks above, then produce a structured plan essay in {language}.")
+        : cardContext +
+          string.Create(
+              CultureInfo.InvariantCulture,
+              $"\nGenerate a daily summary for {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). Review the data above to understand what the user completed and what remains, then produce a structured summary essay in {language}.");
+
+    internal async Task<bool> GenerateAndSaveReport(
         string userId, DailyReportType reportType, DateTime todayChina)
     {
         var subagent = reportType == DailyReportType.Plan
@@ -380,33 +451,33 @@ public class DailyReportBackgroundJob : IBackgroundJob
         var user = await _userManager.FindByIdAsync(userId);
         var language = GetLanguageName(user?.DailyReportLanguage ?? "en");
 
-        var chinaNow = DateTime.UtcNow + TimeSpan.FromHours(8);
+        var chinaNow = DateTime.UtcNow + ChinaOffset;
         var cardContext = await BuildCardContextAsync(_db, _userManager, userId, reportType);
-        var prompt = reportType == DailyReportType.Plan
-            ? cardContext +
-              $"\nGenerate a daily plan for {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). " +
-              $"Analyze the user's boards and tasks above, then produce a structured plan essay in {language}."
-            : cardContext +
-              $"\nGenerate a daily summary for {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). " +
-              $"Review the data above to understand what the user completed and what remains, then produce a structured summary essay in {language}.";
+        var prompt = BuildPrompt(cardContext, reportType, chinaNow, language);
 
         _logger.LogInformation(
             "Calling subagent {SubagentName} for user {UserId}",
             subagent.Name, userId);
 
-        string content;
+        SubagentExecutionResult result;
         try
         {
-            content = await subagent.ExecuteAsync(userId, prompt, CancellationToken.None);
+            result = await subagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex,
-                "Subagent {SubagentName} failed for user {UserId}",
+                "Subagent {SubagentName} threw an exception for user {UserId}; skipping report save",
                 subagent.Name, userId);
-            content = reportType == DailyReportType.Plan
-                ? "无法生成今日计划。请稍后再试。\n\n(Plan generation failed. Please try again later.)"
-                : "无法生成今日总结。请稍后再试。\n\n(Summary generation failed. Please try again later.)";
+            return false;
+        }
+
+        if (!result.Succeeded || string.IsNullOrWhiteSpace(result.Output))
+        {
+            _logger.LogWarning(
+                "Skipping saving {ReportType} for user {UserId} because subagent {SubagentName} failed: {Error}",
+                reportType, userId, subagent.Name, result.ErrorMessage ?? "Empty output.");
+            return false;
         }
 
         // Upsert: remove existing report for this user + date + type, then insert new one.
@@ -426,7 +497,7 @@ public class DailyReportBackgroundJob : IBackgroundJob
             Id = Guid.NewGuid(),
             UserId = userId,
             ReportType = reportType,
-            Content = content,
+            Content = result.Output,
             Date = todayChina,
             GeneratedAt = DateTime.UtcNow
         };
@@ -436,7 +507,91 @@ public class DailyReportBackgroundJob : IBackgroundJob
 
         _logger.LogInformation(
             "Saved {ReportType} for user {UserId}, content length={Length} chars",
-            reportType, userId, content.Length);
+            reportType, userId, result.Output.Length);
+        return true;
+    }
+
+    internal static void AppendBoundedLines<T>(
+        StringBuilder sb,
+        string header,
+        IReadOnlyList<T> items,
+        int maxItems,
+        int sectionCharBudget,
+        int maxTotalChars,
+        Func<T, string> formatLine,
+        Func<int, string> formatOmissionLine,
+        string? emptyLine = null)
+    {
+        var newlineLen = Environment.NewLine.Length;
+        var closingReserve = ClosingContextTag.Length + newlineLen;
+        var availableTotal = maxTotalChars - closingReserve - sb.Length;
+        if (availableTotal < header.Length + newlineLen)
+        {
+            return;
+        }
+
+        var effectiveBudget = Math.Min(sectionCharBudget, availableTotal);
+        var sectionStart = sb.Length;
+        sb.AppendLine(header);
+
+        if (items.Count == 0)
+        {
+            if (emptyLine != null && sb.Length - sectionStart + emptyLine.Length + newlineLen <= effectiveBudget)
+            {
+                sb.AppendLine(emptyLine);
+            }
+
+            if (sb.Length - sectionStart + newlineLen <= effectiveBudget)
+            {
+                sb.AppendLine();
+            }
+
+            return;
+        }
+
+        var included = 0;
+        var limit = Math.Min(items.Count, maxItems);
+        for (var i = 0; i < limit; i++)
+        {
+            var line = formatLine(items[i]);
+            var remainingAfterThis = items.Count - (i + 1);
+            var omissionReserve = remainingAfterThis > 0
+                ? formatOmissionLine(remainingAfterThis).Length + newlineLen
+                : 0;
+            var needed = line.Length + newlineLen + omissionReserve + newlineLen;
+
+            if (sb.Length - sectionStart + needed > effectiveBudget)
+            {
+                break;
+            }
+
+            sb.AppendLine(line);
+            included++;
+        }
+
+        var omitted = items.Count - included;
+        if (omitted > 0)
+        {
+            var omissionLine = formatOmissionLine(omitted);
+            if (sb.Length - sectionStart + omissionLine.Length + newlineLen <= effectiveBudget)
+            {
+                sb.AppendLine(omissionLine);
+            }
+        }
+
+        if (sb.Length - sectionStart + newlineLen <= effectiveBudget)
+        {
+            sb.AppendLine();
+        }
+    }
+
+    internal static string SanitizeSingleLine(string? value, int maxLen)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return "";
+        var normalized = value.Replace("\r", " ", StringComparison.Ordinal)
+            .Replace("\n", " ", StringComparison.Ordinal)
+            .Trim();
+        return normalized.Length <= maxLen ? normalized : normalized[..maxLen] + "…";
     }
 
     /// <summary>

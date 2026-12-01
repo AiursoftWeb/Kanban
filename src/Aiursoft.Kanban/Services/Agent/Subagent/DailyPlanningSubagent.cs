@@ -97,10 +97,10 @@ public class DailyPlanningSubagent : SubagentBase, ISingletonDependency
 
     public DailyPlanningSubagent(
         ToolRegistry toolRegistry,
-        ClaudeClient claudeClient,
+        IAgentModelClient modelClient,
         IServiceProvider rootServices,
         ILoggerFactory loggerFactory)
-        : base(toolRegistry, claudeClient, rootServices, loggerFactory)
+        : base(toolRegistry, modelClient, rootServices, loggerFactory)
     {
     }
 }

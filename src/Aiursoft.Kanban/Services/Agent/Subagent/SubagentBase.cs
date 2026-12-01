@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Text.Json;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
@@ -12,8 +13,10 @@ namespace Aiursoft.Kanban.Services.Agent.Subagent;
 /// </summary>
 public abstract class SubagentBase : ISubagent
 {
+    internal const int MaxToolResultChars = 8_000;
+
     private readonly ToolRegistry _toolRegistry;
-    private readonly ClaudeClient _claudeClient;
+    private readonly IAgentModelClient _modelClient;
     private readonly IServiceProvider _rootServices;
     private readonly ILogger _logger;
 
@@ -30,7 +33,7 @@ public abstract class SubagentBase : ISubagent
     protected abstract int MaxIterations { get; }
 
     /// <summary>
-    /// Optional concurrency limit. When not null, <see cref="ExecuteAsync"/> acquires this
+    /// Optional concurrency limit. When not null, <see cref="ExecuteWithResultAsync"/> acquires this
     /// semaphore before running. Shared by daily subagents to cap parallel LLM API calls.
     /// </summary>
     protected virtual SemaphoreSlim? ConcurrencyLimit => null;
@@ -41,18 +44,25 @@ public abstract class SubagentBase : ISubagent
 
     protected SubagentBase(
         ToolRegistry toolRegistry,
-        ClaudeClient claudeClient,
+        IAgentModelClient modelClient,
         IServiceProvider rootServices,
         ILoggerFactory loggerFactory)
     {
         _toolRegistry = toolRegistry;
-        _claudeClient = claudeClient;
+        _modelClient = modelClient;
         _rootServices = rootServices;
         _logger = loggerFactory.CreateLogger(GetType());
     }
 
     /// <inheritdoc />
     public async Task<string> ExecuteAsync(string userId, string input, CancellationToken ct)
+    {
+        var result = await ExecuteWithResultAsync(userId, input, ct);
+        return result.Output;
+    }
+
+    /// <inheritdoc />
+    public async Task<SubagentExecutionResult> ExecuteWithResultAsync(string userId, string input, CancellationToken ct)
     {
         var limit = ConcurrencyLimit;
         if (limit != null)
@@ -70,7 +80,7 @@ public abstract class SubagentBase : ISubagent
         return await ExecuteCoreAsync(userId, input, ct);
     }
 
-    private async Task<string> ExecuteCoreAsync(string userId, string input, CancellationToken ct)
+    private async Task<SubagentExecutionResult> ExecuteCoreAsync(string userId, string input, CancellationToken ct)
     {
         var totalStopwatch = Stopwatch.StartNew();
         var totalInputTokens = 0;
@@ -100,7 +110,7 @@ public abstract class SubagentBase : ISubagent
             ClaudeResponse response;
             try
             {
-                response = await _claudeClient.SendAsync(
+                response = await _modelClient.SendAsync(
                     SystemPrompt, messages, tools, ct, maxTokens: 2048);
             }
             catch (Exception ex)
@@ -108,7 +118,9 @@ public abstract class SubagentBase : ISubagent
                 _logger.LogError(ex,
                     "[Subagent:{Name}] LLM call FAILED at iteration {Iter}/{Max} after {Elapsed}ms",
                     Name, i + 1, MaxIterations, iterStopwatch.ElapsedMilliseconds);
-                return $"Subagent '{Name}' failed: {ex.Message}";
+                return SubagentExecutionResult.Failure(
+                    $"Subagent '{Name}' failed: {ex.Message}",
+                    ex.Message);
             }
 
             iterStopwatch.Stop();
@@ -174,7 +186,7 @@ public abstract class SubagentBase : ISubagent
                         toolResult = $"Error executing {tu.Name}: {ex.Message}";
                     }
 
-                    messages.Add(ClaudeMessage.ToolResult(tu.Id ?? "", toolResult));
+                    messages.Add(ClaudeMessage.ToolResult(tu.Id ?? "", TruncateToolResult(toolResult)));
                 }
 
                 continue;
@@ -192,12 +204,14 @@ public abstract class SubagentBase : ISubagent
                 _logger.LogInformation(
                     "[Subagent:{Name}] Output: {Output}",
                     Name, Truncate(finalText, 2000));
-                return finalText;
+                return SubagentExecutionResult.Success(finalText);
             }
 
             // Empty response without tool calls — shouldn't normally happen
             _logger.LogWarning("[Subagent:{Name}] Empty response at iteration {Iter}", Name, i + 1);
-            return $"Subagent '{Name}' returned an empty response.";
+            return SubagentExecutionResult.Failure(
+                $"Subagent '{Name}' returned an empty response.",
+                "LLM returned an empty response.");
         }
 
         // Max iterations reached — ask the LLM one final time using accumulated context
@@ -206,9 +220,10 @@ public abstract class SubagentBase : ISubagent
             Name, MaxIterations, totalInputTokens, totalOutputTokens);
 
         // Try to get one final summary without tools
+        string? finalError = null;
         try
         {
-            var finalResponse = await _claudeClient.SendAsync(
+            var finalResponse = await _modelClient.SendAsync(
                 SystemPrompt + "\n\nYou have reached the maximum number of steps. " +
                 "Summarize your findings and produce the best plan you can with the information you have.",
                 messages, tools: null, ct, maxTokens: 2048);
@@ -227,11 +242,12 @@ public abstract class SubagentBase : ISubagent
                 _logger.LogInformation(
                     "[Subagent:{Name}] Output: {Output}",
                     Name, Truncate(summary, 2000));
-                return summary;
+                return SubagentExecutionResult.Success(summary);
             }
         }
         catch (Exception ex)
         {
+            finalError = ex.Message;
             _logger.LogError(ex,
                 "[Subagent:{Name}] Final summary call FAILED after reaching max iterations", Name);
         }
@@ -240,7 +256,9 @@ public abstract class SubagentBase : ISubagent
         _logger.LogError(
             "[Subagent:{Name}] FAILED — no output after {Max} iterations and forced summary | Total {TotalMs}ms",
             Name, MaxIterations, totalStopwatch.ElapsedMilliseconds);
-        return $"Subagent '{Name}' reached the maximum number of steps without producing a complete plan.";
+        return SubagentExecutionResult.Failure(
+            $"Subagent '{Name}' reached the maximum number of steps without producing a complete plan.",
+            finalError ?? $"No output after {MaxIterations} iterations and forced summary.");
     }
 
     /// <summary>
@@ -313,7 +331,21 @@ public abstract class SubagentBase : ISubagent
         return textContent?.Text ?? result.ToString() ?? "Tool executed.";
     }
 
-    // ── Logging helpers ────────────────────────────────────────
+    // ── Helpers ─────────────────────────────────────────────
+
+    private static string TruncateToolResult(string value)
+    {
+        if (string.IsNullOrEmpty(value) || value.Length <= MaxToolResultChars)
+        {
+            return value;
+        }
+
+        var suffix = string.Create(
+            CultureInfo.InvariantCulture,
+            $"\n... [truncated from {value.Length} chars to fit context budget]");
+        var keep = Math.Max(0, MaxToolResultChars - suffix.Length);
+        return value[..keep] + suffix;
+    }
 
     /// <summary>Truncate a string for log display, adding "…" when cut.</summary>
     private static string Truncate(string value, int maxLen)

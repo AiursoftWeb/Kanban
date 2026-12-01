@@ -17,6 +17,16 @@ namespace Aiursoft.Kanban.Services.BackgroundJobs;
 /// </summary>
 public class WeeklyReportBackgroundJob : IBackgroundJob
 {
+    internal const int MaxContextChars = 10_000;
+    internal const int MaxCompletedCardsInContext = 60;
+    internal const int MaxCardTitleLength = 120;
+    internal const int MaxLabelNameLength = 80;
+    internal const int MaxCardDescriptionLength = 200;
+    internal const int CompactCardDescriptionLength = 80;
+    internal const int CompactDescriptionCardThreshold = 25;
+
+    private const string ClosingContextTag = "</context>";
+
     private readonly TemplateDbContext _db;
     private readonly UserManager<User> _userManager;
     private readonly WeeklyReportSubagent _weeklySubagent;
@@ -88,8 +98,10 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
 
             try
             {
-                await GenerateAndSaveReport(userId, weekStart);
-                processed++;
+                if (await GenerateAndSaveReport(userId, weekStart))
+                {
+                    processed++;
+                }
             }
             catch (Exception ex)
             {
@@ -200,7 +212,7 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
     }
 
     /// <summary>
-    /// Builds a context block with all cards completed by the user this week.
+    /// Builds a bounded context block with cards completed by the user this week.
     /// </summary>
     internal static async Task<string> BuildWeeklyCardContextAsync(
         TemplateDbContext db, string userId, DateTime weekStart)
@@ -224,67 +236,86 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
             .OrderByDescending(c => c.ActualEndTime)
             .ToListAsync();
 
-        if (completedCards.Count > 0)
-        {
-            sb.AppendLine("## Completed Cards This Week");
-            foreach (var card in completedCards)
-            {
-                var description = !string.IsNullOrWhiteSpace(card.Description)
-                    ? $" — {TruncateForContext(card.Description, 200)}"
-                    : "";
-                sb.AppendLine(CultureInfo.InvariantCulture, $"- \"{card.Title}\" on board **{card.Column.Board.Name}** (Category: {card.Category.Name}, ID: {card.CategoryId}; completed {card.ActualEndTime:yyyy-MM-dd}){description}");
-            }
-            sb.AppendLine();
-        }
-        else
-        {
-            sb.AppendLine("## Completed Cards This Week");
-            sb.AppendLine("(none)");
-            sb.AppendLine();
-        }
+        var descriptionLimit = completedCards.Count > CompactDescriptionCardThreshold
+            ? CompactCardDescriptionLength
+            : MaxCardDescriptionLength;
 
-        sb.AppendLine("</context>");
+        DailyReportBackgroundJob.AppendBoundedLines(
+            sb,
+            header: completedCards.Count > 0
+                ? string.Create(CultureInfo.InvariantCulture, $"## Completed Cards This Week ({completedCards.Count} total)")
+                : "## Completed Cards This Week",
+            items: completedCards,
+            maxItems: MaxCompletedCardsInContext,
+            sectionCharBudget: MaxContextChars,
+            maxTotalChars: MaxContextChars,
+            formatLine: card =>
+            {
+                var descriptionText = DailyReportBackgroundJob.SanitizeSingleLine(card.Description, descriptionLimit);
+                var description = !string.IsNullOrEmpty(descriptionText)
+                    ? $" — {descriptionText}"
+                    : "";
+                return string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"- \"{DailyReportBackgroundJob.SanitizeSingleLine(card.Title, MaxCardTitleLength)}\" on board **{DailyReportBackgroundJob.SanitizeSingleLine(card.Column.Board.Name, MaxLabelNameLength)}** (Category: {DailyReportBackgroundJob.SanitizeSingleLine(card.Category.Name, MaxLabelNameLength)}, ID: {card.CategoryId}; completed {card.ActualEndTime:yyyy-MM-dd}){description}");
+            },
+            formatOmissionLine: omitted => string.Create(
+                CultureInfo.InvariantCulture,
+                $"- ... and {omitted} more completed card(s) omitted to fit context budget."),
+            emptyLine: "(none)");
+
+        sb.AppendLine(ClosingContextTag);
         return sb.ToString();
     }
 
-    private static string TruncateForContext(string value, int maxLen)
-    {
-        if (string.IsNullOrEmpty(value)) return "";
-        return value.Length <= maxLen ? value : value[..maxLen] + "…";
-    }
+    internal static string BuildPrompt(
+        string cardContext,
+        DateTime weekStart,
+        DateTime chinaNow,
+        string language) =>
+        cardContext +
+        string.Create(
+            CultureInfo.InvariantCulture,
+            $"\nGenerate a weekly report for the week of {weekStart:yyyy-MM-dd} (Monday–Sunday, UTC+8). Current time: {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). Review the completed cards above and produce a concise bullet-point summary in {language}.");
 
-    private async Task GenerateAndSaveReport(string userId, DateTime weekStart)
+    internal async Task<bool> GenerateAndSaveReport(string userId, DateTime weekStart)
     {
         var user = await _userManager.FindByIdAsync(userId);
         var language = DailyReportBackgroundJob.GetLanguageName(user?.DailyReportLanguage ?? "en");
 
         var chinaNow = DateTime.UtcNow + ChinaOffset;
         var cardContext = await BuildWeeklyCardContextAsync(_db, userId, weekStart);
-        var prompt = cardContext +
-                     $"\nGenerate a weekly report for the week of {weekStart:yyyy-MM-dd} (Monday–Sunday, UTC+8). " +
-                     $"Current time: {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). " +
-                     $"Review the completed cards above and produce a concise bullet-point summary in {language}.";
+        var prompt = BuildPrompt(cardContext, weekStart, chinaNow, language);
 
         _logger.LogInformation(
             "Calling subagent WeeklyReport for user {UserId}", userId);
 
-        string content;
+        SubagentExecutionResult result;
         try
         {
-            content = await _weeklySubagent.ExecuteAsync(userId, prompt, CancellationToken.None);
+            result = await _weeklySubagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex,
-                "Subagent WeeklyReport failed for user {UserId}", userId);
-            content = "无法生成本周周报。请稍后再试。\n\n(Weekly report generation failed. Please try again later.)";
+                "Subagent WeeklyReport threw an exception for user {UserId}; skipping report save",
+                userId);
+            return false;
+        }
+
+        if (!result.Succeeded || string.IsNullOrWhiteSpace(result.Output))
+        {
+            _logger.LogWarning(
+                "Skipping saving weekly report for user {UserId} (week {WeekStart}) because subagent WeeklyReport failed: {Error}",
+                userId, weekStart.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), result.ErrorMessage ?? "Empty output.");
+            return false;
         }
 
         var report = new WeeklyReport
         {
             Id = Guid.NewGuid(),
             UserId = userId,
-            Content = content,
+            Content = result.Output,
             WeekStart = weekStart,
             GeneratedAt = DateTime.UtcNow
         };
@@ -294,6 +325,7 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
 
         _logger.LogInformation(
             "Saved weekly report for user {UserId}, week {WeekStart}, content length={Length} chars",
-            userId, weekStart.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), content.Length);
+            userId, weekStart.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), result.Output.Length);
+        return true;
     }
 }
