@@ -93,6 +93,9 @@
   <data name="Due:" xml:space="preserve">
     <value>Son Tarih:</value>
   </data>
+  <data name="Everything assigned to this user" xml:space="preserve">
+    <value>Bu kullanıcıya atanan her şey</value>
+  </data>
   <data name="Everything assigned to you" xml:space="preserve">
     <value>Sana atanan her şey</value>
   </data>
@@ -173,6 +176,12 @@
   </data>
   <data name="You are currently viewing tasks assigned to" xml:space="preserve">
     <value>Şu anda atanmış görevleri görüntülüyorsunuz</value>
+  </data>
+  <data name="{0} day overdue" xml:space="preserve">
+    <value>{0} gün gecikti</value>
+  </data>
+  <data name="{0} days overdue" xml:space="preserve">
+    <value>{0} gün gecikme</value>
   </data>
 
 </root>

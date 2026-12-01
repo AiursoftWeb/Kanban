@@ -21,6 +21,9 @@
       <data name="IP Address" xml:space="preserve">
     <value>IP-адреса</value>
   </data>
+  <data name="My Operation Logs" xml:space="preserve">
+    <value>Мої журнали операцій</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>Далі</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="Operation" xml:space="preserve">
     <value>Дія</value>
+  </data>
+  <data name="Operation Logs" xml:space="preserve">
+    <value>Журнал операцій</value>
   </data>
   <data name="Operation logging is not enabled." xml:space="preserve">
     <value>Реєстрацію операцій не ввімкнено.</value>

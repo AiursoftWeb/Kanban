@@ -93,6 +93,9 @@
   <data name="Due:" xml:space="preserve">
     <value>الموعد النهائي:</value>
   </data>
+  <data name="Everything assigned to this user" xml:space="preserve">
+    <value>كل شيء مُسند إلى هذا المستخدم</value>
+  </data>
   <data name="Everything assigned to you" xml:space="preserve">
     <value>كل ما تم تعيينه لك</value>
   </data>
@@ -173,6 +176,12 @@
   </data>
   <data name="You are currently viewing tasks assigned to" xml:space="preserve">
     <value>أنت تشاهد حاليًا المهام المخصصة لـ</value>
+  </data>
+  <data name="{0} day overdue" xml:space="preserve">
+    <value>متأخر {0} يوم</value>
+  </data>
+  <data name="{0} days overdue" xml:space="preserve">
+    <value>متأخر {0} أيام</value>
   </data>
 
 </root>

@@ -93,6 +93,9 @@
   <data name="Due:" xml:space="preserve">
     <value>Hạn:</value>
   </data>
+  <data name="Everything assigned to this user" xml:space="preserve">
+    <value>Mọi thứ được gán cho người dùng này</value>
+  </data>
   <data name="Everything assigned to you" xml:space="preserve">
     <value>Tất cả công việc được giao cho bạn</value>
   </data>
@@ -173,6 +176,12 @@
   </data>
   <data name="You are currently viewing tasks assigned to" xml:space="preserve">
     <value>Bạn hiện đang xem các nhiệm vụ được giao cho</value>
+  </data>
+  <data name="{0} day overdue" xml:space="preserve">
+    <value>Quá hạn {0} ngày</value>
+  </data>
+  <data name="{0} days overdue" xml:space="preserve">
+    <value>Quá hạn {0} ngày</value>
   </data>
 
 </root>

@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Notifikationer</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Åbn bræt</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Åbn kort</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>Du har &lt;strong&gt;{0}&lt;/strong&gt; ulæst notifikation.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>Du har &lt;strong&gt;{0}&lt;/strong&gt; ulæste notifikationer.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>Du har ingen ulæste notifikationer.</value>
   </data>

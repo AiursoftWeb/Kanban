@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>알림</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>보드 열기</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>카드 열기</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>&lt;strong&gt;{0}&lt;/strong&gt;개의 읽지 않은 알림이 있습니다.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>&lt;strong&gt;{0}&lt;/strong&gt;개의 읽지 않은 알림이 있습니다.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>확인하지 않은 알림이 없습니다.</value>
   </data>

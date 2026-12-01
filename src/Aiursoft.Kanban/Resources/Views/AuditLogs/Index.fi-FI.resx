@@ -21,6 +21,9 @@
       <data name="IP Address" xml:space="preserve">
     <value>IP-osoite</value>
   </data>
+  <data name="My Operation Logs" xml:space="preserve">
+    <value>Oma toimintaloikki</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>Seuraava</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="Operation" xml:space="preserve">
     <value>Toiminto</value>
+  </data>
+  <data name="Operation Logs" xml:space="preserve">
+    <value>Toimintalokit</value>
   </data>
   <data name="Operation logging is not enabled." xml:space="preserve">
     <value>Toimintalokitus ei ole käytössä.</value>

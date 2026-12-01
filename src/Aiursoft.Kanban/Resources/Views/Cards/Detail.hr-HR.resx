@@ -42,6 +42,9 @@
   <data name="Assignee" xml:space="preserve">
     <value>Dodijeljeno</value>
   </data>
+  <data name="Back to {0}" xml:space="preserve">
+    <value>Natrag na {0}</value>
+  </data>
   <data name="Board" xml:space="preserve">
     <value>Board</value>
   </data>
@@ -141,17 +144,26 @@
   <data name="Failed to upload pasted image." xml:space="preserve">
     <value>Prijenos zalijepljene slike nije uspio.</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Visoko</value>
+  </data>
   <data name="Invalid actual date or time." xml:space="preserve">
     <value>Neispravan stvarni datum ili vrijeme.</value>
   </data>
   <data name="Labels" xml:space="preserve">
     <value>Oznake</value>
   </data>
+  <data name="Low" xml:space="preserve">
+    <value>Nisko</value>
+  </data>
   <data name="Markdown view mode" xml:space="preserve">
     <value>Način prikaza Markdown</value>
   </data>
   <data name="Markdown, Mermaid and MathJax are all supported." xml:space="preserve">
     <value>Markdown, Mermaid i MathJax su svi podržani.</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Srednje</value>
   </data>
   <data name="Months" xml:space="preserve">
     <value>Mjeseci</value>
@@ -204,6 +216,9 @@
   <data name="Recurring task" xml:space="preserve">
     <value>Ponavljajući zadatak</value>
   </data>
+  <data name="Recurring task has been returned to {0}." xml:space="preserve">
+    <value>Ponavljajući zadatak vraćen je korisniku {0}.</value>
+  </data>
   <data name="Release to add images" xml:space="preserve">
     <value>Otpustite za dodavanje slika</value>
   </data>
@@ -240,6 +255,9 @@
   <data name="Server error" xml:space="preserve">
     <value>Greška servera</value>
   </data>
+  <data name="Subscribe" xml:space="preserve">
+    <value>Pretplati se</value>
+  </data>
   <data name="Subscribers" xml:space="preserve">
     <value>Pretplatnici</value>
   </data>
@@ -264,8 +282,14 @@
   <data name="Unassigned" xml:space="preserve">
     <value>Nedodijeljeno</value>
   </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Odjava</value>
+  </data>
   <data name="Uploading images..." xml:space="preserve">
     <value>Učitavanje slika...</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>Urgentno</value>
   </data>
   <data name="Use labels to cluster work across the board and the detail page." xml:space="preserve">
     <value>Koristite oznake za grupiranje posla na tabli i stranici s detaljima.</value>

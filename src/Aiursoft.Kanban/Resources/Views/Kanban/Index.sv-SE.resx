@@ -84,6 +84,9 @@
   <data name="Board Name" xml:space="preserve">
     <value>Tabellnamn</value>
   </data>
+  <data name="Board created by {0}" xml:space="preserve">
+    <value>Tavla skapad av {0}</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Avbryt</value>
   </data>
@@ -437,6 +440,9 @@
   </data>
   <data name="Recurring task" xml:space="preserve">
     <value>Återkommande uppgift</value>
+  </data>
+  <data name="Recurring task has been returned to {0}." xml:space="preserve">
+    <value>Återkommande uppgift har returnerats till {0}.</value>
   </data>
   <data name="Release to add images" xml:space="preserve">
     <value>släpp för att lägga till bilder</value>

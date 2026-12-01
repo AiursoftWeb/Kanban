@@ -57,6 +57,9 @@
   <data name="Not yet generated" xml:space="preserve">
     <value>لم يتم إنشاؤها بعد</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>الخطة</value>
+  </data>
   <data name="Preview" xml:space="preserve">
     <value>معاينة</value>
   </data>
@@ -65,6 +68,9 @@
   </data>
   <data name="Regenerate" xml:space="preserve">
     <value>إعادة إنشاء</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>الملخص</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>اليوم</value>

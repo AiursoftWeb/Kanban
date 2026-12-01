@@ -24,6 +24,12 @@
   <data name="Generated at" xml:space="preserve">
     <value>توليد في</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>خطة</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>ملخص</value>
+  </data>
   <data name="UTC+8" xml:space="preserve">
     <value>ت ع م+8</value>
   </data>

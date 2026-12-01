@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>通知</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>開啟看板</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>開啟卡片</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>您有 &lt;strong&gt;{0}&lt;/strong&gt; 則未讀通知。</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>您有 &lt;strong&gt;{0}&lt;/strong&gt; 則未讀通知。</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>您沒有未讀通知。</value>
   </data>

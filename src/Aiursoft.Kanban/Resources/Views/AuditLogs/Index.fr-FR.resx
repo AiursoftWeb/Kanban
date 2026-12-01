@@ -21,6 +21,9 @@
       <data name="IP Address" xml:space="preserve">
     <value>Adresse IP</value>
   </data>
+  <data name="My Operation Logs" xml:space="preserve">
+    <value>Mes journaux d&apos;activité</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>Suivant</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="Operation" xml:space="preserve">
     <value>Opération</value>
+  </data>
+  <data name="Operation Logs" xml:space="preserve">
+    <value>Journaux d&apos;opération</value>
   </data>
   <data name="Operation logging is not enabled." xml:space="preserve">
     <value>La journalisation des opérations n&apos;est pas activée.</value>

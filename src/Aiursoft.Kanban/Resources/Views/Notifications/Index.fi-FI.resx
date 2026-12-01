@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Ilmoitukset</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Avaa taulu</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Avaa kortti</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>Sinulla on &lt;strong&gt;{0}&lt;/strong&gt; lukematon ilmoitus.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>Sinulla on &lt;strong&gt;{0}&lt;/strong&gt; lukematonta ilmoitusta.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>Sinulla ei ole lukemattomia ilmoituksia.</value>
   </data>

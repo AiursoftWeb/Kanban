@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Meldingen</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Openen Board</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Kaart openen</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>U heeft &lt;strong&gt;{0}&lt;/strong&gt; ongelezen melding.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>Je hebt &lt;strong&gt;{0}&lt;/strong&gt; ongelezen meldingen.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>U heeft geen ongelezen meldingen.</value>
   </data>

@@ -24,6 +24,12 @@
   <data name="Generated at" xml:space="preserve">
     <value>생성 시각</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>계획</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>요약</value>
+  </data>
   <data name="UTC+8" xml:space="preserve">
     <value>UTC+8</value>
   </data>

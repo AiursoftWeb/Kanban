@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>通知</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>ボードを開く</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>カードを開く</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>未読の通知が&lt;strong&gt;{0}&lt;/strong&gt;件あります。</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>&lt;strong&gt;{0}&lt;/strong&gt;件の未読通知があります。</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>未読の通知はありません。</value>
   </data>

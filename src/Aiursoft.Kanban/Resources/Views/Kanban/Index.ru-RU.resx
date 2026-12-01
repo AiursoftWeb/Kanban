@@ -84,6 +84,9 @@
   <data name="Board Name" xml:space="preserve">
     <value>Имя доски</value>
   </data>
+  <data name="Board created by {0}" xml:space="preserve">
+    <value>Доска создана пользователем {0}</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>
@@ -437,6 +440,9 @@
   </data>
   <data name="Recurring task" xml:space="preserve">
     <value>Повторяющаяся задача</value>
+  </data>
+  <data name="Recurring task has been returned to {0}." xml:space="preserve">
+    <value>Повторяющаяся задача была возвращена {0}.</value>
   </data>
   <data name="Release to add images" xml:space="preserve">
     <value>Отпустите, чтобы добавить изображения</value>

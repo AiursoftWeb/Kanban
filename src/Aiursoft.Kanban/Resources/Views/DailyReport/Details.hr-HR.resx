@@ -24,5 +24,11 @@
   <data name="Generated at" xml:space="preserve">
     <value>Generirano u</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Sažetak</value>
+  </data>
 
 </root>

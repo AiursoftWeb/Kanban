@@ -84,6 +84,9 @@
   <data name="Board Name" xml:space="preserve">
     <value>Tên bảng</value>
   </data>
+  <data name="Board created by {0}" xml:space="preserve">
+    <value>Bảng được tạo bởi {0}</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Hủy bỏ</value>
   </data>
@@ -437,6 +440,9 @@
   </data>
   <data name="Recurring task" xml:space="preserve">
     <value>Tác vụ lặp lại</value>
+  </data>
+  <data name="Recurring task has been returned to {0}." xml:space="preserve">
+    <value>Nhiệm vụ định kỳ đã được trả lại cho {0}.</value>
   </data>
   <data name="Release to add images" xml:space="preserve">
     <value>Thả để thêm ảnh</value>

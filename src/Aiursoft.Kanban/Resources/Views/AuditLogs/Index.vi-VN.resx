@@ -21,6 +21,9 @@
       <data name="IP Address" xml:space="preserve">
     <value>Địa chỉ IP</value>
   </data>
+  <data name="My Operation Logs" xml:space="preserve">
+    <value>Nhật ký thao tác của tôi</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>Tiếp theo</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="Operation" xml:space="preserve">
     <value>Thao tác</value>
+  </data>
+  <data name="Operation Logs" xml:space="preserve">
+    <value>Nhật ký thao tác</value>
   </data>
   <data name="Operation logging is not enabled." xml:space="preserve">
     <value>Ghi nhật ký hoạt động chưa được kích hoạt.</value>

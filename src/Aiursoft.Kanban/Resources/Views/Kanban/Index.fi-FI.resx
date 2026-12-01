@@ -84,6 +84,9 @@
   <data name="Board Name" xml:space="preserve">
     <value>Laudan nimi</value>
   </data>
+  <data name="Board created by {0}" xml:space="preserve">
+    <value>Lauta luonut {0}</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Peruuta</value>
   </data>
@@ -437,6 +440,9 @@
   </data>
   <data name="Recurring task" xml:space="preserve">
     <value>Toistuva tehtävä</value>
+  </data>
+  <data name="Recurring task has been returned to {0}." xml:space="preserve">
+    <value>Toistuva tehtävä on palautettu kohteeseen {0}.</value>
   </data>
   <data name="Release to add images" xml:space="preserve">
     <value>Vapauta lisätäksesi kuvia</value>

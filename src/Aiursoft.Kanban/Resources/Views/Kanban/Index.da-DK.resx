@@ -84,6 +84,9 @@
   <data name="Board Name" xml:space="preserve">
     <value>Navn på opslagsbord</value>
   </data>
+  <data name="Board created by {0}" xml:space="preserve">
+    <value>Bræt oprettet af {0}</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Annuller</value>
   </data>
@@ -437,6 +440,9 @@
   </data>
   <data name="Recurring task" xml:space="preserve">
     <value>Gentaskning</value>
+  </data>
+  <data name="Recurring task has been returned to {0}." xml:space="preserve">
+    <value>Gentagende opgave er blevet returneret til {0}.</value>
   </data>
   <data name="Release to add images" xml:space="preserve">
     <value>Slip for at tilføje billeder</value>

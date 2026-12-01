@@ -93,6 +93,9 @@
   <data name="Due:" xml:space="preserve">
     <value>期限：</value>
   </data>
+  <data name="Everything assigned to this user" xml:space="preserve">
+    <value>このユーザーに割り当てられたすべてのタスク</value>
+  </data>
   <data name="Everything assigned to you" xml:space="preserve">
     <value>あなたに割り当てられたすべてのタスク</value>
   </data>
@@ -173,6 +176,12 @@
   </data>
   <data name="You are currently viewing tasks assigned to" xml:space="preserve">
     <value>現在表示しているのは、次のユーザーに割り当てられたタスクです。</value>
+  </data>
+  <data name="{0} day overdue" xml:space="preserve">
+    <value>{0}日超過</value>
+  </data>
+  <data name="{0} days overdue" xml:space="preserve">
+    <value>{0}日遅延</value>
   </data>
 
 </root>

@@ -21,6 +21,9 @@
       <data name="IP Address" xml:space="preserve">
     <value>ที่อยู่ IP</value>
   </data>
+  <data name="My Operation Logs" xml:space="preserve">
+    <value>บันทึกการทำงานของฉัน</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>ถัดไป</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="Operation" xml:space="preserve">
     <value>การดำเนินการ</value>
+  </data>
+  <data name="Operation Logs" xml:space="preserve">
+    <value>บันทึกการดำเนินการ</value>
   </data>
   <data name="Operation logging is not enabled." xml:space="preserve">
     <value>ระบบบันทึกการดำเนินการไม่ได้เปิดใช้งาน</value>

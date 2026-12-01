@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>الإشعارات</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>فتح اللوحة</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>فتح البطاقة</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>لديك &lt;strong&gt;{0}&lt;/strong&gt; إشعار غير مقروء.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>لديك &lt;strong&gt;{0}&lt;/strong&gt; إشعارات غير مقروءة.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>ليس لديك إشعارات غير مقروءة.</value>
   </data>

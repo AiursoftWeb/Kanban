@@ -21,6 +21,9 @@
       <data name="IP Address" xml:space="preserve">
     <value>IP Adresi</value>
   </data>
+  <data name="My Operation Logs" xml:space="preserve">
+    <value>Operasyon Günlüklerim</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>Sonraki</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="Operation" xml:space="preserve">
     <value>İşlem</value>
+  </data>
+  <data name="Operation Logs" xml:space="preserve">
+    <value>İşlem Kayıtları</value>
   </data>
   <data name="Operation logging is not enabled." xml:space="preserve">
     <value>İşlem kaydı etkinleştirilmedi.</value>

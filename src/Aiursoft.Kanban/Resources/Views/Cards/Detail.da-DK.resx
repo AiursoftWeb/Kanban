@@ -42,6 +42,9 @@
   <data name="Assignee" xml:space="preserve">
     <value>Assignee</value>
   </data>
+  <data name="Back to {0}" xml:space="preserve">
+    <value>Tilbage til {0}</value>
+  </data>
   <data name="Board" xml:space="preserve">
     <value>Board</value>
   </data>
@@ -144,11 +147,17 @@
   <data name="Failed to upload pasted image." xml:space="preserve">
     <value>Failed to upload pasted image.</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Høj</value>
+  </data>
   <data name="Invalid actual date or time." xml:space="preserve">
     <value>Ugyldig faktisk dato eller tidspunkt.</value>
   </data>
   <data name="Labels" xml:space="preserve">
     <value>Labels</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Lav</value>
   </data>
   <data name="Markdown view mode" xml:space="preserve">
     <value>Markdown-visningstilstand</value>
@@ -158,6 +167,9 @@
   </data>
   <data name="Markdown, Mermaid and MathJax are all supported." xml:space="preserve">
     <value>Markdown, Mermaid og MathJax understøttes alle.</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Mellem</value>
   </data>
   <data name="Months" xml:space="preserve">
     <value>Months</value>
@@ -255,6 +267,9 @@
   <data name="Start" xml:space="preserve">
     <value>Start</value>
   </data>
+  <data name="Subscribe" xml:space="preserve">
+    <value>Abonnér</value>
+  </data>
   <data name="Subscribers" xml:space="preserve">
     <value>Abonnenter</value>
   </data>
@@ -282,8 +297,14 @@
   <data name="Unassigned" xml:space="preserve">
     <value>Unassigned</value>
   </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>Afmeld</value>
+  </data>
   <data name="Uploading images..." xml:space="preserve">
     <value>Uploading images...</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>Hurtigt</value>
   </data>
   <data name="Use labels to cluster work across the board and the detail page." xml:space="preserve">
     <value>Use labels to group work across the board and the detail page.</value>

@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Notificações</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Abrir Quadro</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Abrir Cartão</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>Tem &lt;strong&gt;{0}&lt;/strong&gt; notificação não lida.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>Tem &lt;strong&gt;{0}&lt;/strong&gt; notificações não lidas.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>Não tem notificações não lidas.</value>
   </data>

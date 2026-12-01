@@ -147,6 +147,9 @@
   <data name="Search name or prefix..." xml:space="preserve">
     <value>Rechercher un nom ou un préfixe...</value>
   </data>
+  <data name="Showing {0}-{1} of {2}" xml:space="preserve">
+    <value>Affichage de {0} à {1} sur {2}</value>
+  </data>
   <data name="Sort API keys" xml:space="preserve">
     <value>Trier les clés API</value>
   </data>

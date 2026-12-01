@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Notifikasi</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Buka Papan</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Buka Kartu</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>Anda memiliki &lt;strong&gt;{0}&lt;/strong&gt; notifikasi yang belum dibaca.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>Anda memiliki &lt;strong&gt;{0}&lt;/strong&gt; notifikasi belum dibaca.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>Anda tidak memiliki pemberitahuan yang belum dibaca.</value>
   </data>

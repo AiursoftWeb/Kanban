@@ -18,7 +18,49 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name="All" xml:space="preserve">
+      <data name=" - actual end ascending." xml:space="preserve">
+    <value>- stvarni kraj uzlazno.</value>
+  </data>
+  <data name=" - actual end descending." xml:space="preserve">
+    <value>- stvarni kraj opadajuće.</value>
+  </data>
+  <data name=" - actual start ascending." xml:space="preserve">
+    <value>- stvarni početak uzlazno.</value>
+  </data>
+  <data name=" - actual start descending." xml:space="preserve">
+    <value>- stvarni početak opadajuće.</value>
+  </data>
+  <data name=" - newest first." xml:space="preserve">
+    <value>- najnovije prvo.</value>
+  </data>
+  <data name=" - oldest first." xml:space="preserve">
+    <value>- najstarije prvo.</value>
+  </data>
+  <data name=" - planned end ascending." xml:space="preserve">
+    <value>- planirani kraj uzlazno.</value>
+  </data>
+  <data name=" - planned end descending." xml:space="preserve">
+    <value>- planirani kraj opadajuće.</value>
+  </data>
+  <data name=" - planned start ascending." xml:space="preserve">
+    <value>- planirani početak uzlazno.</value>
+  </data>
+  <data name=" - planned start descending." xml:space="preserve">
+    <value>- planirani početak opadajuće.</value>
+  </data>
+  <data name=" - title A-Z." xml:space="preserve">
+    <value>- naslov A-Ž.</value>
+  </data>
+  <data name=" - title Z-A." xml:space="preserve">
+    <value>- naslov Z-A.</value>
+  </data>
+  <data name=" - urgency ascending." xml:space="preserve">
+    <value>- hitnost uzlazno.</value>
+  </data>
+  <data name=" - urgency descending." xml:space="preserve">
+    <value>- hitnost opadajuće.</value>
+  </data>
+  <data name="All" xml:space="preserve">
     <value>Sve</value>
   </data>
   <data name="Any" xml:space="preserve">
@@ -39,6 +81,12 @@
   <data name="Due:" xml:space="preserve">
     <value>Rok:</value>
   </data>
+  <data name="Everything assigned to this user" xml:space="preserve">
+    <value>Sve dodijeljeno ovom korisniku</value>
+  </data>
+  <data name="Everything assigned to you" xml:space="preserve">
+    <value>Sve što je dodijeljeno vama</value>
+  </data>
   <data name="In Progress" xml:space="preserve">
     <value>U tijeku</value>
   </data>
@@ -47,6 +95,9 @@
   </data>
   <data name="Label mode" xml:space="preserve">
     <value>Način oznaka</value>
+  </data>
+  <data name="My Tasks" xml:space="preserve">
+    <value>Moji zadaci</value>
   </data>
   <data name="No tasks found" xml:space="preserve">
     <value>Nema pronađenih zadataka</value>
@@ -69,8 +120,17 @@
   <data name="User" xml:space="preserve">
     <value>Korisnik</value>
   </data>
+  <data name="You" xml:space="preserve">
+    <value>Vi</value>
+  </data>
   <data name="You are currently viewing tasks assigned to" xml:space="preserve">
     <value>Trenutno pregledavate zadatke dodijeljene</value>
+  </data>
+  <data name="{0} day overdue" xml:space="preserve">
+    <value>{0} dan kasni</value>
+  </data>
+  <data name="{0} days overdue" xml:space="preserve">
+    <value>{0} dana zakašnjenja</value>
   </data>
 
 </root>

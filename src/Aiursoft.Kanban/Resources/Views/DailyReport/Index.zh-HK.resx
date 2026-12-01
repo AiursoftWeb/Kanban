@@ -57,6 +57,9 @@
   <data name="Not yet generated" xml:space="preserve">
     <value>尚未生成</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>計劃</value>
+  </data>
   <data name="Preview" xml:space="preserve">
     <value>預覽</value>
   </data>
@@ -65,6 +68,9 @@
   </data>
   <data name="Regenerate" xml:space="preserve">
     <value>重新生成</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>摘要</value>
   </data>
   <data name="Today" xml:space="preserve">
     <value>今日</value>

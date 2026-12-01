@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>Notificări</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>Deschide tabloul</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>Deschide card</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>Aveți &lt;strong&gt;{0}&lt;/strong&gt; notificare nescutită.</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>Aveți &lt;strong&gt;{0}&lt;/strong&gt; notificări necitite.</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>Nu aveți notificări nelimite.</value>
   </data>

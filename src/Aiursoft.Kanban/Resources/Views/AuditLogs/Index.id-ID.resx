@@ -21,6 +21,9 @@
       <data name="IP Address" xml:space="preserve">
     <value>Alamat IP</value>
   </data>
+  <data name="My Operation Logs" xml:space="preserve">
+    <value>Log Operasi Saya</value>
+  </data>
   <data name="Next" xml:space="preserve">
     <value>Berikutnya</value>
   </data>
@@ -29,6 +32,9 @@
   </data>
   <data name="Operation" xml:space="preserve">
     <value>Operasi</value>
+  </data>
+  <data name="Operation Logs" xml:space="preserve">
+    <value>Log Operasional</value>
   </data>
   <data name="Operation logging is not enabled." xml:space="preserve">
     <value>Pencatatan operasi tidak diaktifkan.</value>

@@ -24,6 +24,12 @@
   <data name="Generated at" xml:space="preserve">
     <value>生成于</value>
   </data>
+  <data name="Plan" xml:space="preserve">
+    <value>计划</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>摘要</value>
+  </data>
   <data name="UTC+8" xml:space="preserve">
     <value>（北京时间）</value>
   </data>

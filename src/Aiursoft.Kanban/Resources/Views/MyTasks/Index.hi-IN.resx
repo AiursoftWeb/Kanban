@@ -93,6 +93,9 @@
   <data name="Due:" xml:space="preserve">
     <value>नियत:</value>
   </data>
+  <data name="Everything assigned to this user" xml:space="preserve">
+    <value>इस उपयोगकर्ता को सौंपी गई सभी चीज़ें</value>
+  </data>
   <data name="Everything assigned to you" xml:space="preserve">
     <value>आपको सौंपी गई हर चीज</value>
   </data>
@@ -173,6 +176,12 @@
   </data>
   <data name="You are currently viewing tasks assigned to" xml:space="preserve">
     <value>आप वर्तमान में उस उपयोगकर्ता को सौंपे गए कार्यों को देख रहे हैं।</value>
+  </data>
+  <data name="{0} day overdue" xml:space="preserve">
+    <value>{0} दिन की देरी</value>
+  </data>
+  <data name="{0} days overdue" xml:space="preserve">
+    <value>{0} दिन विलंबित</value>
   </data>
 
 </root>

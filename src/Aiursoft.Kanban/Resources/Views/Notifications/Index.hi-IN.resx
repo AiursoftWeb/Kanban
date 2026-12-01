@@ -33,6 +33,18 @@
   <data name="Notifications" xml:space="preserve">
     <value>सूचनाएं</value>
   </data>
+  <data name="Open Board" xml:space="preserve">
+    <value>बोर्ड खोलें</value>
+  </data>
+  <data name="Open Card" xml:space="preserve">
+    <value>कार्ड खोलें</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notification." xml:space="preserve">
+    <value>आपके पास &lt;strong&gt;{0}&lt;/strong&gt; अपठित सूचना है।</value>
+  </data>
+  <data name="You have &lt;strong&gt;{0}&lt;/strong&gt; unread notifications." xml:space="preserve">
+    <value>आपके पास &lt;strong&gt;{0}&lt;/strong&gt; अनपठित सूचनाएं हैं।</value>
+  </data>
   <data name="You have no unread notifications." xml:space="preserve">
     <value>आपके पास कोई अनावांचित सूचना नहीं है।</value>
   </data>
