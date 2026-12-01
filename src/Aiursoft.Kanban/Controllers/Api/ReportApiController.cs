@@ -213,17 +213,18 @@ public sealed class ReportApiController(
             : summarySubagent;
         var user = await userManager.FindByIdAsync(userId);
         var language = DailyReportBackgroundJob.GetLanguageName(user?.DailyReportLanguage ?? "en");
-        var cardContext = await DailyReportBackgroundJob.BuildCardContextAsync(
-            db,
-            userManager,
-            userId,
-            reportType.Value);
-        var prompt = DailyReportBackgroundJob.BuildPrompt(cardContext, reportType.Value, chinaNow, language);
 
         SubagentExecutionResult result;
         try
         {
-            result = await subagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
+            result = await ReportGenerationRetryHelper.ExecuteWithContextShrinkAsync(
+                subagent,
+                userId,
+                DailyReportBackgroundJob.MaxContextChars,
+                (scale, maxChars) => DailyReportBackgroundJob.BuildCardContextWithBudgetAsync(
+                    db, userManager, userId, reportType.Value, scale, maxChars),
+                context => DailyReportBackgroundJob.BuildPrompt(context, reportType.Value, chinaNow, language),
+                logger);
         }
         catch (Exception ex)
         {
@@ -297,16 +298,18 @@ public sealed class ReportApiController(
 
         var user = await userManager.FindByIdAsync(userId);
         var language = DailyReportBackgroundJob.GetLanguageName(user?.DailyReportLanguage ?? "en");
-        var cardContext = await WeeklyReportBackgroundJob.BuildWeeklyCardContextAsync(
-            db,
-            userId,
-            weekStart);
-        var prompt = WeeklyReportBackgroundJob.BuildPrompt(cardContext, weekStart, chinaNow, language);
 
         SubagentExecutionResult result;
         try
         {
-            result = await weeklySubagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
+            result = await ReportGenerationRetryHelper.ExecuteWithContextShrinkAsync(
+                weeklySubagent,
+                userId,
+                WeeklyReportBackgroundJob.MaxContextChars,
+                (scale, maxChars) => WeeklyReportBackgroundJob.BuildWeeklyCardContextWithBudgetAsync(
+                    db, userId, weekStart, scale, maxChars),
+                context => WeeklyReportBackgroundJob.BuildPrompt(context, weekStart, chinaNow, language),
+                logger);
         }
         catch (Exception ex)
         {

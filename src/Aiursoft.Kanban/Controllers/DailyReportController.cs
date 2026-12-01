@@ -153,13 +153,16 @@ public class DailyReportController : Controller
         var user = await _userManager.FindByIdAsync(userId);
         var language = DailyReportBackgroundJob.GetLanguageName(user?.DailyReportLanguage ?? "en");
 
-        var cardContext = await DailyReportBackgroundJob.BuildCardContextAsync(_db, _userManager, userId, reportType);
-        var prompt = DailyReportBackgroundJob.BuildPrompt(cardContext, reportType, chinaNow, language);
-
         SubagentExecutionResult result;
         try
         {
-            result = await subagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
+            result = await ReportGenerationRetryHelper.ExecuteWithContextShrinkAsync(
+                subagent,
+                userId,
+                DailyReportBackgroundJob.MaxContextChars,
+                (scale, maxChars) => DailyReportBackgroundJob.BuildCardContextWithBudgetAsync(_db, _userManager, userId, reportType, scale, maxChars),
+                context => DailyReportBackgroundJob.BuildPrompt(context, reportType, chinaNow, language),
+                _logger);
         }
         catch (Exception ex)
         {

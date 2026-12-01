@@ -595,6 +595,90 @@ public class WeeklyReportTests : TestBase
             "WeeklyReport should NOT be exposed");
     }
 
+
+    [TestMethod]
+    public async Task WeeklyReportBackgroundJob_WhenContextOverflows_ShrinksBy80PercentAndRetriesUntilSuccess()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var userId = GetUserIdByEmail(email);
+        var weekStart = new DateTime(2026, 11, 30, 0, 0, 0, DateTimeKind.Utc);
+
+        using (var seedScope = Server!.Services.CreateScope())
+        {
+            var db = seedScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var board = new KanbanBoard { Name = "Adaptive Weekly Shrink Board", UserId = userId };
+            var doneCol = new KanbanColumn { Name = "Done", Order = 0, ColumnStatus = ColumnStatus.Completed, Board = board };
+            var category = new KanbanCategory { Name = "Release Engineering", Board = board };
+            db.KanbanBoards.Add(board);
+            db.KanbanColumns.Add(doneCol);
+            db.KanbanCategories.Add(category);
+
+            var longDesc = new string('d', 180);
+            for (var i = 0; i < 50; i++)
+            {
+                db.KanbanCards.Add(new KanbanCard
+                {
+                    Title = $"Weekly Deliverable #{i:D3} " + new string('t', 90),
+                    Description = $"Summary {i}: {longDesc}",
+                    Column = doneCol,
+                    Category = category,
+                    AssignedUserId = userId,
+                    ActualEndTime = weekStart.AddHours(i + 1)
+                });
+            }
+
+            await db.SaveChangesAsync();
+        }
+
+        using var scope = Server!.Services.CreateScope();
+        var jobDb = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var toolRegistry = scope.ServiceProvider.GetRequiredService<ToolRegistry>();
+        var loggerFactory = scope.ServiceProvider.GetRequiredService<ILoggerFactory>();
+
+        var seenPrompts = new List<string>();
+        var adaptiveClient = new InspectingAgentModelClient(messages =>
+        {
+            var prompt = messages[0].Content as string ?? "";
+            seenPrompts.Add(prompt);
+            if (prompt.Length > 4_800)
+            {
+                throw new ContextLengthExceededException(
+                    "Claude API returned 400: This model's maximum context length is 8192 tokens.");
+            }
+
+            return new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.TextBlock("* Recovered weekly report after 80% context shrinking.")]
+            };
+        });
+
+        var job = new WeeklyReportBackgroundJob(
+            jobDb,
+            userManager,
+            new WeeklyReportSubagent(toolRegistry, adaptiveClient, Server.Services, loggerFactory),
+            loggerFactory.CreateLogger<WeeklyReportBackgroundJob>());
+
+        Assert.IsTrue(await job.GenerateAndSaveReport(userId, weekStart));
+        Assert.IsGreaterThanOrEqualTo(3, seenPrompts.Count,
+            $"Expected multiple 80% shrink attempts before succeeding, got {seenPrompts.Count}.");
+
+        for (var i = 1; i < seenPrompts.Count; i++)
+        {
+            Assert.IsLessThan(seenPrompts[i - 1].Length, seenPrompts[i].Length,
+                $"Attempt {i + 1} prompt ({seenPrompts[i].Length}) should be shorter than attempt {i} ({seenPrompts[i - 1].Length}).");
+        }
+
+        var finalPrompt = seenPrompts[^1];
+        Assert.IsLessThanOrEqualTo(4_800, finalPrompt.Length);
+        StringAssert.Contains(finalPrompt, "## Completed Cards This Week (50 total)");
+        StringAssert.Contains(finalPrompt, "more completed card(s) omitted to fit context budget.");
+        StringAssert.Contains(finalPrompt, "</context>");
+
+        var saved = await jobDb.WeeklyReports.SingleAsync(r => r.UserId == userId && r.WeekStart == weekStart);
+        Assert.AreEqual("* Recovered weekly report after 80% context shrinking.", saved.Content);
+    }
+
     // ── Helpers ──────────────────────────────────────────
 
     private string GetCurrentUserId()
@@ -621,5 +705,16 @@ public class WeeklyReportTests : TestBase
             CancellationToken cancellationToken = default,
             int maxTokens = 4096) =>
             Task.FromResult(responder());
+    }
+
+    private sealed class InspectingAgentModelClient(Func<List<ClaudeMessage>, ClaudeResponse> responder) : IAgentModelClient
+    {
+        public Task<ClaudeResponse> SendAsync(
+            string systemPrompt,
+            List<ClaudeMessage> messages,
+            List<ClaudeTool>? tools,
+            CancellationToken cancellationToken = default,
+            int maxTokens = 4096) =>
+            Task.FromResult(responder(messages));
     }
 }

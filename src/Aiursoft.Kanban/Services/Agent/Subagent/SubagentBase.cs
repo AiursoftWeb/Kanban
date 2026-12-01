@@ -14,6 +14,9 @@ namespace Aiursoft.Kanban.Services.Agent.Subagent;
 public abstract class SubagentBase : ISubagent
 {
     internal const int MaxToolResultChars = 8_000;
+    internal const double ToolResultShrinkFactor = 0.8;
+    internal const int MaxToolContextCompactionRetries = 4;
+    internal const int MinCompactedToolResultChars = 200;
 
     private readonly ToolRegistry _toolRegistry;
     private readonly IAgentModelClient _modelClient;
@@ -85,6 +88,7 @@ public abstract class SubagentBase : ISubagent
         var totalStopwatch = Stopwatch.StartNew();
         var totalInputTokens = 0;
         var totalOutputTokens = 0;
+        var toolContextCompactionAttempts = 0;
 
         _logger.LogInformation(
             "[Subagent:{Name}] Started | InputLength={InputLen} chars | Tools=[{ToolList}] | MaxIterations={MaxIter}",
@@ -107,22 +111,22 @@ public abstract class SubagentBase : ISubagent
 
             _logger.LogDebug("[Subagent:{Name}] Iteration {Iter}/{Max} starting", Name, i + 1, MaxIterations);
 
-            ClaudeResponse response;
-            try
+            var sendOutcome = await SendWithToolContextCompactionAsync(
+                SystemPrompt,
+                messages,
+                tools,
+                maxTokens: 2048,
+                phase: string.Create(CultureInfo.InvariantCulture, $"iteration {i + 1}/{MaxIterations}"),
+                toolContextCompactionAttempts,
+                ct);
+            toolContextCompactionAttempts = sendOutcome.CompactionAttempts;
+
+            if (sendOutcome.FailureResult != null)
             {
-                response = await _modelClient.SendAsync(
-                    SystemPrompt, messages, tools, ct, maxTokens: 2048);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex,
-                    "[Subagent:{Name}] LLM call FAILED at iteration {Iter}/{Max} after {Elapsed}ms",
-                    Name, i + 1, MaxIterations, iterStopwatch.ElapsedMilliseconds);
-                return SubagentExecutionResult.Failure(
-                    $"Subagent '{Name}' failed: {ex.Message}",
-                    ex.Message);
+                return sendOutcome.FailureResult;
             }
 
+            var response = sendOutcome.Response!;
             iterStopwatch.Stop();
 
             // Track token usage for observability
@@ -220,36 +224,48 @@ public abstract class SubagentBase : ISubagent
             Name, MaxIterations, totalInputTokens, totalOutputTokens);
 
         // Try to get one final summary without tools
-        string? finalError = null;
-        try
+        var finalOutcome = await SendWithToolContextCompactionAsync(
+            SystemPrompt + "\n\nYou have reached the maximum number of steps. " +
+            "Summarize your findings and produce the best plan you can with the information you have.",
+            messages,
+            tools: null,
+            maxTokens: 2048,
+            phase: "final summary",
+            toolContextCompactionAttempts,
+            ct);
+
+        if (finalOutcome.FailureResult != null)
         {
-            var finalResponse = await _modelClient.SendAsync(
-                SystemPrompt + "\n\nYou have reached the maximum number of steps. " +
-                "Summarize your findings and produce the best plan you can with the information you have.",
-                messages, tools: null, ct, maxTokens: 2048);
-
-            totalInputTokens += finalResponse.Usage?.InputTokens ?? 0;
-            totalOutputTokens += finalResponse.Usage?.OutputTokens ?? 0;
-
-            var summary = finalResponse.GetText();
-            if (!string.IsNullOrWhiteSpace(summary))
+            if (finalOutcome.FailureResult.ContextLengthExceeded)
             {
-                totalStopwatch.Stop();
-                _logger.LogInformation(
-                    "[Subagent:{Name}] COMPLETED (forced summary) | Total iterations={Iter} | Total tokens: {InTok}+{OutTok} | Output={OutLen} chars | Total {TotalMs}ms",
-                    Name, MaxIterations, totalInputTokens, totalOutputTokens,
-                    summary.Length, totalStopwatch.ElapsedMilliseconds);
-                _logger.LogInformation(
-                    "[Subagent:{Name}] Output: {Output}",
-                    Name, Truncate(summary, 2000));
-                return SubagentExecutionResult.Success(summary);
+                return finalOutcome.FailureResult;
             }
+
+            totalStopwatch.Stop();
+            _logger.LogError(
+                "[Subagent:{Name}] FAILED — no output after {Max} iterations and forced summary | Total {TotalMs}ms",
+                Name, MaxIterations, totalStopwatch.ElapsedMilliseconds);
+            return SubagentExecutionResult.Failure(
+                $"Subagent '{Name}' reached the maximum number of steps without producing a complete plan.",
+                finalOutcome.FailureResult.ErrorMessage ?? $"No output after {MaxIterations} iterations and forced summary.");
         }
-        catch (Exception ex)
+
+        var finalResponse = finalOutcome.Response!;
+        totalInputTokens += finalResponse.Usage?.InputTokens ?? 0;
+        totalOutputTokens += finalResponse.Usage?.OutputTokens ?? 0;
+
+        var summary = finalResponse.GetText();
+        if (!string.IsNullOrWhiteSpace(summary))
         {
-            finalError = ex.Message;
-            _logger.LogError(ex,
-                "[Subagent:{Name}] Final summary call FAILED after reaching max iterations", Name);
+            totalStopwatch.Stop();
+            _logger.LogInformation(
+                "[Subagent:{Name}] COMPLETED (forced summary) | Total iterations={Iter} | Total tokens: {InTok}+{OutTok} | Output={OutLen} chars | Total {TotalMs}ms",
+                Name, MaxIterations, totalInputTokens, totalOutputTokens,
+                summary.Length, totalStopwatch.ElapsedMilliseconds);
+            _logger.LogInformation(
+                "[Subagent:{Name}] Output: {Output}",
+                Name, Truncate(summary, 2000));
+            return SubagentExecutionResult.Success(summary);
         }
 
         totalStopwatch.Stop();
@@ -258,7 +274,124 @@ public abstract class SubagentBase : ISubagent
             Name, MaxIterations, totalStopwatch.ElapsedMilliseconds);
         return SubagentExecutionResult.Failure(
             $"Subagent '{Name}' reached the maximum number of steps without producing a complete plan.",
-            finalError ?? $"No output after {MaxIterations} iterations and forced summary.");
+            $"No output after {MaxIterations} iterations and forced summary.");
+    }
+
+    private async Task<(ClaudeResponse? Response, SubagentExecutionResult? FailureResult, int CompactionAttempts)>
+        SendWithToolContextCompactionAsync(
+            string systemPrompt,
+            List<ClaudeMessage> messages,
+            List<ClaudeTool>? tools,
+            int maxTokens,
+            string phase,
+            int compactionAttempts,
+            CancellationToken ct)
+    {
+        while (true)
+        {
+            var stopwatch = Stopwatch.StartNew();
+            try
+            {
+                var response = await _modelClient.SendAsync(systemPrompt, messages, tools, ct, maxTokens);
+                return (response, null, compactionAttempts);
+            }
+            catch (Exception ex) when (IsContextLengthError(ex))
+            {
+                if (compactionAttempts < MaxToolContextCompactionRetries &&
+                    TryCompactMessagesForContextOverflow(messages))
+                {
+                    compactionAttempts++;
+                    _logger.LogWarning(
+                        "[Subagent:{Name}] Context length exceeded at {Phase} after {Elapsed}ms; compacted tool history (attempt {Attempt}/{MaxAttempts}) and retrying",
+                        Name, phase, stopwatch.ElapsedMilliseconds, compactionAttempts, MaxToolContextCompactionRetries);
+                    continue;
+                }
+
+                _logger.LogWarning(
+                    "[Subagent:{Name}] Context length exceeded at {Phase} after {Elapsed}ms (compactions={Compactions}): {Error}",
+                    Name, phase, stopwatch.ElapsedMilliseconds, compactionAttempts, ex.Message);
+                return (null, SubagentExecutionResult.Failure(
+                    $"Subagent '{Name}' failed: {ex.Message}",
+                    ex.Message,
+                    contextLengthExceeded: true), compactionAttempts);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex,
+                    "[Subagent:{Name}] LLM call FAILED at {Phase} after {Elapsed}ms",
+                    Name, phase, stopwatch.ElapsedMilliseconds);
+                return (null, SubagentExecutionResult.Failure(
+                    $"Subagent '{Name}' failed: {ex.Message}",
+                    ex.Message), compactionAttempts);
+            }
+        }
+    }
+
+    private static bool IsContextLengthError(Exception ex) =>
+        ex is ContextLengthExceededException ||
+        ContextLengthExceededException.IsContextLengthErrorMessage(ex.Message);
+
+    internal static bool TryCompactMessagesForContextOverflow(List<ClaudeMessage> messages)
+    {
+        if (messages.Count <= 1)
+        {
+            return false;
+        }
+
+        // First pass: shrink every tool_result block above the minimum length to 80% of its current length.
+        var shrunkAny = false;
+        for (var i = 1; i < messages.Count; i++)
+        {
+            if (messages[i].Content is not List<ClaudeContentBlock> blocks)
+            {
+                continue;
+            }
+
+            foreach (var block in blocks)
+            {
+                if (!string.Equals(block.Type, "tool_result", StringComparison.Ordinal) ||
+                    block.Content is not string text ||
+                    text.Length <= MinCompactedToolResultChars)
+                {
+                    continue;
+                }
+
+                var targetLen = Math.Max(MinCompactedToolResultChars, (int)Math.Floor(text.Length * ToolResultShrinkFactor));
+                if (targetLen >= text.Length)
+                {
+                    targetLen = text.Length - 1;
+                }
+
+                const string suffix = "\n... [compacted to fit context budget]";
+                var keep = Math.Max(0, targetLen - suffix.Length);
+                var compacted = keep > 0 ? text[..keep] + suffix : text[..targetLen];
+                if (compacted.Length < text.Length)
+                {
+                    block.Content = compacted;
+                    shrunkAny = true;
+                }
+            }
+        }
+
+        if (shrunkAny)
+        {
+            return true;
+        }
+
+        // Second pass: if tool results are already at floor and there are multiple tool turns, drop the oldest turn.
+        if (messages.Count > 3 && string.Equals(messages[1].Role, "assistant", StringComparison.Ordinal))
+        {
+            for (var i = 2; i < messages.Count; i++)
+            {
+                if (string.Equals(messages[i].Role, "assistant", StringComparison.Ordinal))
+                {
+                    messages.RemoveRange(1, i - 1);
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

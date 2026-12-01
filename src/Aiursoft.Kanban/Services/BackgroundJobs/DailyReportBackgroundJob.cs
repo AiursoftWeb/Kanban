@@ -244,9 +244,27 @@ public class DailyReportBackgroundJob : IBackgroundJob
     /// Injected into the subagent prompt so it doesn't need to spend iterations on
     /// tool calls to discover basic card data, while staying within model context limits.
     /// </summary>
-    internal static async Task<string> BuildCardContextAsync(
-        TemplateDbContext db, UserManager<User> userManager, string userId, DailyReportType reportType)
+    internal static Task<string> BuildCardContextAsync(
+        TemplateDbContext db, UserManager<User> userManager, string userId, DailyReportType reportType) =>
+        BuildCardContextWithBudgetAsync(db, userManager, userId, reportType, contextScale: 1.0, maxContextChars: MaxContextChars);
+
+    internal static async Task<string> BuildCardContextWithBudgetAsync(
+        TemplateDbContext db,
+        UserManager<User> userManager,
+        string userId,
+        DailyReportType reportType,
+        double contextScale,
+        int maxContextChars)
     {
+        var scale = Math.Clamp(contextScale, 0.25, 1.0);
+        var effectiveMaxChars = Math.Clamp(maxContextChars, ReportGenerationRetryHelper.MinContextChars, MaxContextChars);
+        var budgetRatio = Math.Min(scale, (double)effectiveMaxChars / MaxContextChars);
+
+        var maxBoards = ReportGenerationRetryHelper.ScaleLimit(MaxBoardsInContext, scale, 3);
+        var maxTitleLen = ReportGenerationRetryHelper.ScaleLimit(MaxCardTitleLength, scale, 32);
+        var maxLabelLen = ReportGenerationRetryHelper.ScaleLimit(MaxLabelNameLength, scale, 24);
+        var boardsBudget = ReportGenerationRetryHelper.ScaleLimit(BoardsSectionCharBudget, budgetRatio, 180);
+
         var sb = new StringBuilder();
         sb.AppendLine("<context>");
         sb.AppendLine("The following is the current state of the user's Kanban boards and assigned cards.");
@@ -309,12 +327,12 @@ public class DailyReportBackgroundJob : IBackgroundJob
                 sb,
                 header: string.Create(CultureInfo.InvariantCulture, $"## Your Boards ({boardEntries.Count} with cards assigned to you)"),
                 items: boardEntries,
-                maxItems: MaxBoardsInContext,
-                sectionCharBudget: BoardsSectionCharBudget,
-                maxTotalChars: MaxContextChars,
+                maxItems: maxBoards,
+                sectionCharBudget: boardsBudget,
+                maxTotalChars: effectiveMaxChars,
                 formatLine: entry => string.Create(
                     CultureInfo.InvariantCulture,
-                    $"- **{SanitizeSingleLine(entry.Name, MaxLabelNameLength)}** (ID: {entry.Id}): {entry.AssignedCount} card(s) assigned to you"),
+                    $"- **{SanitizeSingleLine(entry.Name, maxLabelLen)}** (ID: {entry.Id}): {entry.AssignedCount} card(s) assigned to you"),
                 formatOmissionLine: omitted => string.Create(
                     CultureInfo.InvariantCulture,
                     $"- ... and {omitted} more board(s) omitted to fit context budget."));
@@ -334,8 +352,10 @@ public class DailyReportBackgroundJob : IBackgroundJob
             .ToListAsync();
 
         var isSummary = reportType == DailyReportType.Summary;
-        var maxIncomplete = isSummary ? MaxSummaryIncompleteCards : MaxPlanIncompleteCards;
-        var incompleteBudget = isSummary ? SummaryIncompleteSectionCharBudget : PlanIncompleteSectionCharBudget;
+        var maxIncomplete = ReportGenerationRetryHelper.ScaleLimit(
+            isSummary ? MaxSummaryIncompleteCards : MaxPlanIncompleteCards, scale, 3);
+        var incompleteBudget = ReportGenerationRetryHelper.ScaleLimit(
+            isSummary ? SummaryIncompleteSectionCharBudget : PlanIncompleteSectionCharBudget, budgetRatio, 350);
 
         AppendBoundedLines(
             sb,
@@ -345,7 +365,7 @@ public class DailyReportBackgroundJob : IBackgroundJob
             items: incompleteCards,
             maxItems: maxIncomplete,
             sectionCharBudget: incompleteBudget,
-            maxTotalChars: MaxContextChars,
+            maxTotalChars: effectiveMaxChars,
             formatLine: card =>
             {
                 var dueStr = card.DueDate.HasValue
@@ -356,7 +376,7 @@ public class DailyReportBackgroundJob : IBackgroundJob
                     : "";
                 return string.Create(
                     CultureInfo.InvariantCulture,
-                    $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, MaxCardTitleLength)}\" in **{SanitizeSingleLine(card.Column.Name, MaxLabelNameLength)}** on board **{SanitizeSingleLine(card.Column.Board.Name, MaxLabelNameLength)}** (Category: {SanitizeSingleLine(card.Category.Name, MaxLabelNameLength)}, ID: {card.CategoryId}){dueStr}{overdue}");
+                    $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, maxTitleLen)}\" in **{SanitizeSingleLine(card.Column.Name, maxLabelLen)}** on board **{SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId}){dueStr}{overdue}");
             },
             formatOmissionLine: omitted => string.Create(
                 CultureInfo.InvariantCulture,
@@ -370,8 +390,10 @@ public class DailyReportBackgroundJob : IBackgroundJob
 
         if (overdueCards.Count > 0)
         {
-            var maxOverdue = isSummary ? MaxSummaryOverdueCards : MaxPlanOverdueCards;
-            var overdueBudget = isSummary ? SummaryOverdueSectionCharBudget : PlanOverdueSectionCharBudget;
+            var maxOverdue = ReportGenerationRetryHelper.ScaleLimit(
+                isSummary ? MaxSummaryOverdueCards : MaxPlanOverdueCards, scale, 2);
+            var overdueBudget = ReportGenerationRetryHelper.ScaleLimit(
+                isSummary ? SummaryOverdueSectionCharBudget : PlanOverdueSectionCharBudget, budgetRatio, 250);
 
             AppendBoundedLines(
                 sb,
@@ -379,13 +401,13 @@ public class DailyReportBackgroundJob : IBackgroundJob
                 items: overdueCards,
                 maxItems: maxOverdue,
                 sectionCharBudget: overdueBudget,
-                maxTotalChars: MaxContextChars,
+                maxTotalChars: effectiveMaxChars,
                 formatLine: card =>
                 {
                     var daysOverdue = (now.Date - card.DueDate!.Value.Date).Days;
                     return string.Create(
                         CultureInfo.InvariantCulture,
-                        $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, MaxCardTitleLength)}\" on board **{SanitizeSingleLine(card.Column.Board.Name, MaxLabelNameLength)}** (Category: {SanitizeSingleLine(card.Category.Name, MaxLabelNameLength)}, ID: {card.CategoryId}) — Due {card.DueDate:yyyy-MM-dd} ({daysOverdue} day(s) overdue!)");
+                        $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, maxTitleLen)}\" on board **{SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId}) — Due {card.DueDate:yyyy-MM-dd} ({daysOverdue} day(s) overdue!)");
                 },
                 formatOmissionLine: omitted => string.Create(
                     CultureInfo.InvariantCulture,
@@ -405,18 +427,23 @@ public class DailyReportBackgroundJob : IBackgroundJob
                 .OrderByDescending(c => c.ActualEndTime)
                 .ToListAsync();
 
+            var maxCompletedToday = ReportGenerationRetryHelper.ScaleLimit(
+                MaxSummaryCompletedTodayCards, scale, 2);
+            var completedTodayBudget = ReportGenerationRetryHelper.ScaleLimit(
+                SummaryCompletedTodaySectionCharBudget, budgetRatio, 250);
+
             AppendBoundedLines(
                 sb,
                 header: completedToday.Count > 0
                     ? string.Create(CultureInfo.InvariantCulture, $"## Completed Today ({completedToday.Count} total)")
                     : "## Completed Today",
                 items: completedToday,
-                maxItems: MaxSummaryCompletedTodayCards,
-                sectionCharBudget: SummaryCompletedTodaySectionCharBudget,
-                maxTotalChars: MaxContextChars,
+                maxItems: maxCompletedToday,
+                sectionCharBudget: completedTodayBudget,
+                maxTotalChars: effectiveMaxChars,
                 formatLine: card => string.Create(
                     CultureInfo.InvariantCulture,
-                    $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, MaxCardTitleLength)}\" in **{SanitizeSingleLine(card.Column.Name, MaxLabelNameLength)}** on board **{SanitizeSingleLine(card.Column.Board.Name, MaxLabelNameLength)}** (Category: {SanitizeSingleLine(card.Category.Name, MaxLabelNameLength)}, ID: {card.CategoryId})"),
+                    $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, maxTitleLen)}\" in **{SanitizeSingleLine(card.Column.Name, maxLabelLen)}** on board **{SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId})"),
                 formatOmissionLine: omitted => string.Create(
                     CultureInfo.InvariantCulture,
                     $"- ... and {omitted} more completed card(s) omitted to fit context budget."),
@@ -452,8 +479,6 @@ public class DailyReportBackgroundJob : IBackgroundJob
         var language = GetLanguageName(user?.DailyReportLanguage ?? "en");
 
         var chinaNow = DateTime.UtcNow + ChinaOffset;
-        var cardContext = await BuildCardContextAsync(_db, _userManager, userId, reportType);
-        var prompt = BuildPrompt(cardContext, reportType, chinaNow, language);
 
         _logger.LogInformation(
             "Calling subagent {SubagentName} for user {UserId}",
@@ -462,7 +487,13 @@ public class DailyReportBackgroundJob : IBackgroundJob
         SubagentExecutionResult result;
         try
         {
-            result = await subagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
+            result = await ReportGenerationRetryHelper.ExecuteWithContextShrinkAsync(
+                subagent,
+                userId,
+                MaxContextChars,
+                (scale, maxChars) => BuildCardContextWithBudgetAsync(_db, _userManager, userId, reportType, scale, maxChars),
+                context => BuildPrompt(context, reportType, chinaNow, language),
+                _logger);
         }
         catch (Exception ex)
         {

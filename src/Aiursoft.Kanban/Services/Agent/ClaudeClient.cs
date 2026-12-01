@@ -70,10 +70,20 @@ public class ClaudeClient : IAgentModelClient, ISingletonDependency
 
         if (!response.IsSuccessStatusCode)
         {
-            _logger.LogError("Claude API error ({StatusCode}): {Body}", (int)response.StatusCode, responseBody);
             var truncated = responseBody.Length > 500 ? responseBody[..500] + "..." : responseBody;
+            if (ContextLengthExceededException.IsContextLengthError((int)response.StatusCode, responseBody))
+            {
+                _logger.LogWarning("Claude API context length exceeded ({StatusCode}): {Body}", (int)response.StatusCode, responseBody);
+                throw new ContextLengthExceededException(
+                    $"Claude API returned {(int)response.StatusCode}: {truncated}",
+                    response.StatusCode);
+            }
+
+            _logger.LogError("Claude API error ({StatusCode}): {Body}", (int)response.StatusCode, responseBody);
             throw new HttpRequestException(
-                $"Claude API returned {(int)response.StatusCode}: {truncated}");
+                $"Claude API returned {(int)response.StatusCode}: {truncated}",
+                inner: null,
+                statusCode: response.StatusCode);
         }
 
         _logger.LogDebug("Claude response: {Json}", responseBody);
