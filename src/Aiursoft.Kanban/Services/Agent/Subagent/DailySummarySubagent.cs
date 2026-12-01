@@ -93,10 +93,10 @@ public class DailySummarySubagent : SubagentBase, ISingletonDependency
 
     public DailySummarySubagent(
         ToolRegistry toolRegistry,
-        ClaudeClient claudeClient,
+        IAgentModelClient modelClient,
         IServiceProvider rootServices,
         ILoggerFactory loggerFactory)
-        : base(toolRegistry, claudeClient, rootServices, loggerFactory)
+        : base(toolRegistry, modelClient, rootServices, loggerFactory)
     {
     }
 }

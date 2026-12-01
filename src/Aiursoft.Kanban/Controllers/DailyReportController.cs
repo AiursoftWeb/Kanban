@@ -24,6 +24,7 @@ public class DailyReportController : Controller
     private readonly DailySummarySubagent _summarySubagent;
     private readonly UserManager<User> _userManager;
     private readonly IAuthorizationService _authorizationService;
+    private readonly ILogger<DailyReportController> _logger;
 
     private const int PageSize = 10;
     private const int MaxDisplayItems = 100;
@@ -34,13 +35,15 @@ public class DailyReportController : Controller
         DailyPlanningSubagent planningSubagent,
         DailySummarySubagent summarySubagent,
         UserManager<User> userManager,
-        IAuthorizationService authorizationService)
+        IAuthorizationService authorizationService,
+        ILogger<DailyReportController> logger)
     {
         _db = db;
         _planningSubagent = planningSubagent;
         _summarySubagent = summarySubagent;
         _userManager = userManager;
         _authorizationService = authorizationService;
+        _logger = logger;
     }
 
     [RenderInNavBar(
@@ -143,7 +146,38 @@ public class DailyReportController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        // Remove existing report for today
+        var subagent = reportType == DailyReportType.Plan
+            ? (ISubagent)_planningSubagent
+            : _summarySubagent;
+
+        var user = await _userManager.FindByIdAsync(userId);
+        var language = DailyReportBackgroundJob.GetLanguageName(user?.DailyReportLanguage ?? "en");
+
+        var cardContext = await DailyReportBackgroundJob.BuildCardContextAsync(_db, _userManager, userId, reportType);
+        var prompt = DailyReportBackgroundJob.BuildPrompt(cardContext, reportType, chinaNow, language);
+
+        SubagentExecutionResult result;
+        try
+        {
+            result = await subagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex,
+                "Failed to regenerate {ReportType} for user {UserId}; keeping existing report intact",
+                reportType, userId);
+            return RedirectToAction(nameof(Index));
+        }
+
+        if (!result.Succeeded || string.IsNullOrWhiteSpace(result.Output))
+        {
+            _logger.LogWarning(
+                "Skipping saving regenerated {ReportType} for user {UserId} because subagent {SubagentName} failed: {Error}",
+                reportType, userId, subagent.Name, result.ErrorMessage ?? "Empty output.");
+            return RedirectToAction(nameof(Index));
+        }
+
+        // Remove existing report for today only after the new one succeeded
         var existing = await _db.DailyReports
             .Where(r => r.UserId == userId
                      && r.Date == todayChina
@@ -155,40 +189,12 @@ public class DailyReportController : Controller
             _db.DailyReports.RemoveRange(existing);
         }
 
-        var subagent = reportType == DailyReportType.Plan
-            ? (ISubagent)_planningSubagent
-            : _summarySubagent;
-
-        var user = await _userManager.FindByIdAsync(userId);
-        var language = DailyReportBackgroundJob.GetLanguageName(user?.DailyReportLanguage ?? "en");
-
-        var cardContext = await DailyReportBackgroundJob.BuildCardContextAsync(_db, _userManager, userId, reportType);
-        var prompt = reportType == DailyReportType.Plan
-            ? cardContext +
-              $"\nGenerate a daily plan for {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). " +
-              $"Analyze the data above, then produce a structured plan essay in {language}."
-            : cardContext +
-              $"\nGenerate a daily summary for {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). " +
-              $"Review the data above, then produce a structured summary essay in {language}.";
-
-        string content;
-        try
-        {
-            content = await subagent.ExecuteAsync(userId, prompt, CancellationToken.None);
-        }
-        catch
-        {
-            content = reportType == DailyReportType.Plan
-                ? "无法生成今日计划。请稍后再试。\n\n(Plan generation failed. Please try again later.)"
-                : "无法生成今日总结。请稍后再试。\n\n(Summary generation failed. Please try again later.)";
-        }
-
         var report = new DailyReport
         {
             Id = Guid.NewGuid(),
             UserId = userId,
             ReportType = reportType,
-            Content = content,
+            Content = result.Output,
             Date = todayChina,
             GeneratedAt = DateTime.UtcNow
         };

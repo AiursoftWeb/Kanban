@@ -4,6 +4,7 @@ using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Services.Agent;
 using Aiursoft.Kanban.Services.Agent.Subagent;
 using Aiursoft.Kanban.Services.BackgroundJobs;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.Kanban.Tests.IntegrationTests;
@@ -230,7 +231,7 @@ public class WeeklyReportTests : TestBase
 
         await LogoutAsync();
 
-        
+
 
         var response = await Http.GetAsync($"/WeeklyReport/Details/{reportId}");
         // Forbid() redirects to access-denied page with 302
@@ -415,6 +416,106 @@ public class WeeklyReportTests : TestBase
     }
 
     [TestMethod]
+    public async Task BuildWeeklyCardContextAsync_CapsLargeCompletedCardListsWithinBudget()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var userId = GetUserIdByEmail(email);
+        var weekStart = new DateTime(2026, 11, 30, 0, 0, 0, DateTimeKind.Utc);
+
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var board = new KanbanBoard { Name = "Weekly Heavy Board", UserId = userId };
+            db.KanbanBoards.Add(board);
+            await db.SaveChangesAsync();
+
+            var category = await db.KanbanCategories.SingleAsync(c => c.BoardId == board.Id && c.IsDefault);
+            var doneCol = new KanbanColumn { Name = "Done", BoardId = board.Id, ColumnStatus = ColumnStatus.Completed };
+            db.KanbanColumns.Add(doneCol);
+
+            var longDescription = "Line one\nLine two " + new string('d', 450);
+            for (var i = 0; i < 150; i++)
+            {
+                db.KanbanCards.Add(new KanbanCard
+                {
+                    Title = $"Weekly completed card #{i:D3} " + new string('t', 140),
+                    Description = longDescription,
+                    Column = doneCol,
+                    Category = category,
+                    AssignedUserId = userId,
+                    ActualEndTime = weekStart.AddHours(i + 1)
+                });
+            }
+
+            await db.SaveChangesAsync();
+        }
+
+        using (var readScope = Server!.Services.CreateScope())
+        {
+            var db = readScope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var weeklyContext = await WeeklyReportBackgroundJob.BuildWeeklyCardContextAsync(db, userId, weekStart);
+
+            Assert.IsLessThanOrEqualTo(WeeklyReportBackgroundJob.MaxContextChars, weeklyContext.Length,
+                $"Weekly context length ({weeklyContext.Length}) must not exceed {WeeklyReportBackgroundJob.MaxContextChars}.");
+            Assert.IsTrue(weeklyContext.TrimEnd().EndsWith("</context>", StringComparison.Ordinal));
+            StringAssert.Contains(weeklyContext, "## Completed Cards This Week (150 total)");
+            StringAssert.Contains(weeklyContext, "more completed card(s) omitted to fit context budget.");
+        }
+    }
+
+    [TestMethod]
+    public async Task WeeklyReportBackgroundJob_GenerateAndSaveReport_DoesNotPersistRaw400OnFailure()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var userId = GetUserIdByEmail(email);
+        var weekStart = new DateTime(2026, 11, 30, 0, 0, 0, DateTimeKind.Utc);
+
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var toolRegistry = Server.Services.GetRequiredService<ToolRegistry>();
+        var loggerFactory = Server.Services.GetRequiredService<ILoggerFactory>();
+
+        // 1. HTTP 400 error -> nothing persisted
+        var failingClient = new FakeAgentModelClient(() => throw new HttpRequestException(
+            "Claude API returned 400: {\"error\":{\"message\":\"This model's maximum context length is 16384 tokens.\"}}"));
+        var failingJob = new WeeklyReportBackgroundJob(
+            db,
+            userManager,
+            new WeeklyReportSubagent(toolRegistry, failingClient, Server.Services, loggerFactory),
+            loggerFactory.CreateLogger<WeeklyReportBackgroundJob>());
+
+        Assert.IsFalse(await failingJob.GenerateAndSaveReport(userId, weekStart));
+        Assert.AreEqual(0, await db.WeeklyReports.CountAsync(r => r.UserId == userId && r.WeekStart == weekStart));
+
+        // 2. Empty response -> nothing persisted
+        var emptyClient = new FakeAgentModelClient(() => new ClaudeResponse { Content = [] });
+        var emptyJob = new WeeklyReportBackgroundJob(
+            db,
+            userManager,
+            new WeeklyReportSubagent(toolRegistry, emptyClient, Server.Services, loggerFactory),
+            loggerFactory.CreateLogger<WeeklyReportBackgroundJob>());
+
+        Assert.IsFalse(await emptyJob.GenerateAndSaveReport(userId, weekStart));
+        Assert.AreEqual(0, await db.WeeklyReports.CountAsync(r => r.UserId == userId && r.WeekStart == weekStart));
+
+        // 3. Valid response -> report persisted
+        var okClient = new FakeAgentModelClient(() => new ClaudeResponse
+        {
+            Content = [ClaudeContentBlock.TextBlock("* Shipped bounded report prompts.")]
+        });
+        var okJob = new WeeklyReportBackgroundJob(
+            db,
+            userManager,
+            new WeeklyReportSubagent(toolRegistry, okClient, Server.Services, loggerFactory),
+            loggerFactory.CreateLogger<WeeklyReportBackgroundJob>());
+
+        Assert.IsTrue(await okJob.GenerateAndSaveReport(userId, weekStart));
+        var saved = await db.WeeklyReports.SingleAsync(r => r.UserId == userId && r.WeekStart == weekStart);
+        Assert.AreEqual("* Shipped bounded report prompts.", saved.Content);
+    }
+
+    [TestMethod]
     public void WeeklyReportBackgroundJob_GetCurrentWeekStart_ReturnsMonday()
     {
         // Test with known dates
@@ -502,5 +603,23 @@ public class WeeklyReportTests : TestBase
         var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
         var adminUser = db.Users.First(u => u.UserName == "admin");
         return adminUser.Id;
+    }
+
+    private string GetUserIdByEmail(string email)
+    {
+        using var scope = Server!.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        return db.Users.Single(u => u.Email == email).Id;
+    }
+
+    private sealed class FakeAgentModelClient(Func<ClaudeResponse> responder) : IAgentModelClient
+    {
+        public Task<ClaudeResponse> SendAsync(
+            string systemPrompt,
+            List<ClaudeMessage> messages,
+            List<ClaudeTool>? tools,
+            CancellationToken cancellationToken = default,
+            int maxTokens = 4096) =>
+            Task.FromResult(responder());
     }
 }

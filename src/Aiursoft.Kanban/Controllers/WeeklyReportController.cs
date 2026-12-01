@@ -23,6 +23,7 @@ public class WeeklyReportController : Controller
     private readonly WeeklyReportSubagent _weeklySubagent;
     private readonly UserManager<User> _userManager;
     private readonly IAuthorizationService _authorizationService;
+    private readonly ILogger<WeeklyReportController> _logger;
 
     private const int PageSize = 10;
     private const int MaxDisplayItems = 100;
@@ -32,12 +33,14 @@ public class WeeklyReportController : Controller
         TemplateDbContext db,
         WeeklyReportSubagent weeklySubagent,
         UserManager<User> userManager,
-        IAuthorizationService authorizationService)
+        IAuthorizationService authorizationService,
+        ILogger<WeeklyReportController> logger)
     {
         _db = db;
         _weeklySubagent = weeklySubagent;
         _userManager = userManager;
         _authorizationService = authorizationService;
+        _logger = logger;
     }
 
     [RenderInNavBar(
@@ -150,26 +153,34 @@ public class WeeklyReportController : Controller
         var language = DailyReportBackgroundJob.GetLanguageName(user?.DailyReportLanguage ?? "en");
 
         var cardContext = await WeeklyReportBackgroundJob.BuildWeeklyCardContextAsync(_db, userId, weekStart);
-        var prompt = cardContext +
-                     $"\nGenerate a weekly report for the week of {weekStart:yyyy-MM-dd} (Monday–Sunday, UTC+8). " +
-                     $"Current time: {chinaNow:yyyy-MM-dd HH:mm} (UTC+8). " +
-                     $"Review the completed cards above and produce a concise bullet-point summary in {language}.";
+        var prompt = WeeklyReportBackgroundJob.BuildPrompt(cardContext, weekStart, chinaNow, language);
 
-        string content;
+        SubagentExecutionResult result;
         try
         {
-            content = await _weeklySubagent.ExecuteAsync(userId, prompt, CancellationToken.None);
+            result = await _weeklySubagent.ExecuteWithResultAsync(userId, prompt, CancellationToken.None);
         }
-        catch
+        catch (Exception ex)
         {
-            content = "无法生成本周周报。请稍后再试。\n\n(Weekly report generation failed. Please try again later.)";
+            _logger.LogError(ex,
+                "Failed to generate weekly report for user {UserId}; skipping report save",
+                userId);
+            return RedirectToAction(nameof(Index));
+        }
+
+        if (!result.Succeeded || string.IsNullOrWhiteSpace(result.Output))
+        {
+            _logger.LogWarning(
+                "Skipping saving weekly report for user {UserId} because subagent WeeklyReport failed: {Error}",
+                userId, result.ErrorMessage ?? "Empty output.");
+            return RedirectToAction(nameof(Index));
         }
 
         var report = new WeeklyReport
         {
             Id = Guid.NewGuid(),
             UserId = userId,
-            Content = content,
+            Content = result.Output,
             WeekStart = weekStart
         };
 

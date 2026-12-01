@@ -13,8 +13,8 @@ public class TaskPlanningSubagent : SubagentBase, ISingletonDependency
     public override string Description =>
         "Break down a complex Kanban task into a concrete, implementable sequence of steps. " +
         "Use this when the user's request involves multiple actions, when you need to plan " +
-        "before executing, or when the user explicitly asks for a plan or strategy. " +
-        "Provide a detailed description of what the user wants to achieve.";
+        "before executing to ensure completeness, or when the user explicitly asks for a " +
+        "plan or strategy. Provide a detailed description of what the user wants to achieve.";
 
     protected override string SystemPrompt =>
         """
@@ -74,10 +74,10 @@ public class TaskPlanningSubagent : SubagentBase, ISingletonDependency
 
     public TaskPlanningSubagent(
         ToolRegistry toolRegistry,
-        ClaudeClient claudeClient,
+        IAgentModelClient modelClient,
         IServiceProvider rootServices,
         ILoggerFactory loggerFactory)
-        : base(toolRegistry, claudeClient, rootServices, loggerFactory)
+        : base(toolRegistry, modelClient, rootServices, loggerFactory)
     {
     }
 }
