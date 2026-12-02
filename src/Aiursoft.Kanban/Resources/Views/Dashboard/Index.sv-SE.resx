@@ -75,6 +75,9 @@
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>Levereras med fullt Docker-stöd för förenklad, konsekvent och pålitlig distribution.</value>
   </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Slutförd</value>
+  </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Omfattande dokumentation</value>
   </data>
@@ -105,6 +108,9 @@
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Enkelt växla mellan leverantörer som SQLite, MySQL, SQL Server och ett minnesbaserat databas för testning.</value>
   </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Redigerbar</value>
+  </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Skriv integrerationstester utan ansträngning med minnesdatabaser, temporära filsystem, inbyggd mockning och simulering av verkliga HTTP-begäranden.</value>
   </data>
@@ -126,6 +132,9 @@
   <data name="Hello World!" xml:space="preserve">
     <value>Hej Världen!</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Hög</value>
+  </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Innehåller omfattande dokumentation och praktiska exempel för att du snabbt ska komma igång.</value>
   </data>
@@ -134,6 +143,12 @@
   </data>
   <data name="Kanban Dashboard" xml:space="preserve">
     <value>Kanban-kontrollpanel</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Låg</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Medel</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Modeller valideras på både klient- och serversidan baserat på dataannotationer.</value>
@@ -165,6 +180,9 @@
   <data name="No due date" xml:space="preserve">
     <value>Inget förfallodatum</value>
   </data>
+  <data name="Not Started" xml:space="preserve">
+    <value>Inte påbörjad</value>
+  </data>
   <data name="Open boards" xml:space="preserve">
     <value>Öppna brädor</value>
   </data>
@@ -185,6 +203,9 @@
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC-auktorisering</value>
+  </data>
+  <data name="Read only" xml:space="preserve">
+    <value>Endast läsning</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Läs dokumentet</value>
@@ -236,6 +257,9 @@
   </data>
   <data name="Today&apos;s Summary" xml:space="preserve">
     <value>Dagens sammanfattning</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>Akut</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Välkommen</value>

@@ -75,6 +75,9 @@
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>पूर्ण Docker समर्थन के साथ आता है, जो सरल, सुसंगत और विश्वसनीय डेप्लॉयमेंट के लिए है।</value>
   </data>
+  <data name="Completed" xml:space="preserve">
+    <value>पूर्ण</value>
+  </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>विस्तृत दस्तावेज़ीकरण</value>
   </data>
@@ -105,6 +108,9 @@
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>SQLite, MySQL, SQL Server और परीक्षण के लिए एक इन-मेमोरी डेटाबेस जैसे प्रदाताओं के बीच आसानी से स्विच करें।</value>
   </data>
+  <data name="Editable" xml:space="preserve">
+    <value>संपादन योग्य</value>
+  </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>आसानी से इंटीग्रेशन टेस्ट लिखें, इन-मेमोरी डेटाबेस, अस्थायी फाइल सिस्टम, बिल्ट-इन मॉकिंग, और वास्तविक दुनिया के HTTP रिक्वेस्ट सिमुलेशन का उपयोग करके।</value>
   </data>
@@ -126,6 +132,9 @@
   <data name="Hello World!" xml:space="preserve">
     <value>नमस्ते दुनिया!</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>उच्च</value>
+  </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>विस्तृत दस्तावेज़ीकरण और व्यावहारिक उदाहरण शामिल हैं ताकि आप जल्दी से शुरुआत कर सकें।</value>
   </data>
@@ -134,6 +143,12 @@
   </data>
   <data name="Kanban Dashboard" xml:space="preserve">
     <value>कैनबन डैशबोर्ड</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>कम</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>मध्यम</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>मॉडल्स को डेटा एनोटेशन्स के आधार पर क्लाइंट और सर्वर दोनों तरफ वैधता के लिए जांचा जाता है।</value>
@@ -165,6 +180,9 @@
   <data name="No due date" xml:space="preserve">
     <value>कोई समाप्ति तिथि नहीं</value>
   </data>
+  <data name="Not Started" xml:space="preserve">
+    <value>अभी शुरू नहीं हुआ</value>
+  </data>
   <data name="Open boards" xml:space="preserve">
     <value>खुले बोर्ड</value>
   </data>
@@ -185,6 +203,9 @@
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>आरबीएसी प्राधिकरण</value>
+  </data>
+  <data name="Read only" xml:space="preserve">
+    <value>केवल पढ़ने के लिए</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>दस्तावेज़ पढ़ें</value>
@@ -236,6 +257,9 @@
   </data>
   <data name="Today&apos;s Summary" xml:space="preserve">
     <value>आज का सारांश</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>तुरंत</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>स्वागत है</value>

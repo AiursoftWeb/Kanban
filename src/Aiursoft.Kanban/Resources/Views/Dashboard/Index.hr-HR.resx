@@ -24,11 +24,17 @@
   <data name="Assigned tasks" xml:space="preserve">
     <value>Dijeljeni zadaci</value>
   </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Završeno</value>
+  </data>
   <data name="Create or manage boards" xml:space="preserve">
     <value>Izradite ili upravljajte pločama</value>
   </data>
   <data name="Due:" xml:space="preserve">
     <value>Rok:</value>
+  </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Uređivo</value>
   </data>
   <data name="Generated at:" xml:space="preserve">
     <value>Generirano u:</value>
@@ -36,8 +42,17 @@
   <data name="Get help reading and updating board state with the built-in assistant." xml:space="preserve">
     <value>Dobijte pomoć za čitanje i ažuriranje stanja ploče pomoću ugrađenog asistenta.</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Visoka</value>
+  </data>
   <data name="Kanban Dashboard" xml:space="preserve">
     <value>Kanban nadzorna ploča</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Niska</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Srednje</value>
   </data>
   <data name="My active tasks" xml:space="preserve">
     <value>Moje aktivne zadaće</value>
@@ -60,6 +75,9 @@
   <data name="No due date" xml:space="preserve">
     <value>Nema roka</value>
   </data>
+  <data name="Not Started" xml:space="preserve">
+    <value>Nije započeto</value>
+  </data>
   <data name="Open boards" xml:space="preserve">
     <value>Otvori daske</value>
   </data>
@@ -75,6 +93,9 @@
   <data name="Quick actions" xml:space="preserve">
     <value>Brzi postupci</value>
   </data>
+  <data name="Read only" xml:space="preserve">
+    <value>Samo za čitanje</value>
+  </data>
   <data name="Review shared boards" xml:space="preserve">
     <value>Pregledajte dijeljene daske</value>
   </data>
@@ -89,6 +110,9 @@
   </data>
   <data name="Today&apos;s Summary" xml:space="preserve">
     <value>Današni sažetak</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>Urgentno</value>
   </data>
   <data name="cards" xml:space="preserve">
     <value>kartice</value>

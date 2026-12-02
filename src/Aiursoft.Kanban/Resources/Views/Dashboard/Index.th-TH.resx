@@ -75,6 +75,9 @@
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>มาพร้อมการสนับสนุน Docker เต็มรูปแบบเพื่อให้การปรับใช้เป็นเรื่องง่าย สม่ำเสมอ และเชื่อถือได้</value>
   </data>
+  <data name="Completed" xml:space="preserve">
+    <value>เสร็จสิ้น</value>
+  </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>เอกสารประกอบที่ครอบคลุม</value>
   </data>
@@ -105,6 +108,9 @@
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>สลับระหว่างผู้ให้บริการอย่าง SQLite, MySQL, SQL Server และฐานข้อมูลในหน่วยความจำสำหรับการทดสอบได้อย่างง่ายดาย</value>
   </data>
+  <data name="Editable" xml:space="preserve">
+    <value>แก้ไขได้</value>
+  </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>เขียนการทดสอบการผสานรวมได้อย่างง่ายดาย โดยใช้ฐานข้อมูลในหน่วยความจำ ระบบไฟล์ชั่วคราว การจำลองแบบที่มีอยู่ในตัว และการจำลองการร้องขอ HTTP แบบจริงในโลกแห่งความเป็นจริง</value>
   </data>
@@ -126,6 +132,9 @@
   <data name="Hello World!" xml:space="preserve">
     <value>สวัสดีชาวโลก!</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>สูง</value>
+  </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>ประกอบด้วยเอกสารประกอบที่ครอบคลุมและตัวอย่างเชิงปฏิบัติเพื่อช่วยให้คุณเริ่มต้นได้อย่างรวดเร็ว</value>
   </data>
@@ -134,6 +143,12 @@
   </data>
   <data name="Kanban Dashboard" xml:space="preserve">
     <value>แดชบอร์ดคานบัน</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>ต่ำ</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>ปานกลาง</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>โมเดลจะได้รับการตรวจสอบความถูกต้องทั้งในด้านไคลเอนต์และเซิร์ฟเวอร์ตามการตั้งค่าข้อมูล</value>
@@ -165,6 +180,9 @@
   <data name="No due date" xml:space="preserve">
     <value>ไม่มีกำหนดส่ง</value>
   </data>
+  <data name="Not Started" xml:space="preserve">
+    <value>ยังไม่ได้เริ่ม</value>
+  </data>
   <data name="Open boards" xml:space="preserve">
     <value>เปิดกระดาน</value>
   </data>
@@ -185,6 +203,9 @@
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>การอนุญาตตามบทบาท RBAC</value>
+  </data>
+  <data name="Read only" xml:space="preserve">
+    <value>อ่านเท่านั้น</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>อ่านเอกสาร</value>
@@ -236,6 +257,9 @@
   </data>
   <data name="Today&apos;s Summary" xml:space="preserve">
     <value>สรุปวันนี้</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>เร่งด่วน</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>ยินดีต้อนรับ</value>

@@ -60,6 +60,18 @@
   <data name=" - urgency descending." xml:space="preserve">
     <value>- hitnost opadajuće.</value>
   </data>
+  <data name="Actual End (newest first)" xml:space="preserve">
+    <value>Stvarni kraj (najnovije prvo)</value>
+  </data>
+  <data name="Actual End (oldest first)" xml:space="preserve">
+    <value>Stvarni kraj (najstariji prvi)</value>
+  </data>
+  <data name="Actual Start (newest first)" xml:space="preserve">
+    <value>Stvarni početak (najnovije prvo)</value>
+  </data>
+  <data name="Actual Start (oldest first)" xml:space="preserve">
+    <value>Stvarni početak (najstariji prvi)</value>
+  </data>
   <data name="All" xml:space="preserve">
     <value>Sve</value>
   </data>
@@ -87,6 +99,9 @@
   <data name="Everything assigned to you" xml:space="preserve">
     <value>Sve što je dodijeljeno vama</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Visoko</value>
+  </data>
   <data name="In Progress" xml:space="preserve">
     <value>U tijeku</value>
   </data>
@@ -95,6 +110,12 @@
   </data>
   <data name="Label mode" xml:space="preserve">
     <value>Način oznaka</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Niska</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Srednja</value>
   </data>
   <data name="My Tasks" xml:space="preserve">
     <value>Moji zadaci</value>
@@ -105,8 +126,26 @@
   <data name="Not Started" xml:space="preserve">
     <value>Nije započeto</value>
   </data>
+  <data name="Planned End (newest first)" xml:space="preserve">
+    <value>Planirani završetak (najnovije prvo)</value>
+  </data>
+  <data name="Planned End (oldest first)" xml:space="preserve">
+    <value>Planirani kraj (najstariji prvi)</value>
+  </data>
+  <data name="Planned Start (newest first)" xml:space="preserve">
+    <value>Planirani početak (najnovije prvo)</value>
+  </data>
+  <data name="Planned Start (oldest first)" xml:space="preserve">
+    <value>Planirani početak (od najstarijih)</value>
+  </data>
   <data name="Planned start:" xml:space="preserve">
     <value>Planirani početak:</value>
+  </data>
+  <data name="Priority (high to low)" xml:space="preserve">
+    <value>Prioritet (od visokog do niskog)</value>
+  </data>
+  <data name="Priority (low to high)" xml:space="preserve">
+    <value>Prioritet (od niske do visoke)</value>
   </data>
   <data name="Return to my tasks" xml:space="preserve">
     <value>Vrati se na moje zadatke</value>
@@ -114,8 +153,17 @@
   <data name="Sort" xml:space="preserve">
     <value>Sortiranje</value>
   </data>
+  <data name="Title (A → Z)" xml:space="preserve">
+    <value>Naslov (A → Z)</value>
+  </data>
+  <data name="Title (Z → A)" xml:space="preserve">
+    <value>Naslov (Z → A)</value>
+  </data>
   <data name="Try switching the status tab or adjusting your label filters." xml:space="preserve">
     <value>Pokušajte promijeniti karticu statusa ili prilagoditi filtre oznaka.</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>Hitno</value>
   </data>
   <data name="User" xml:space="preserve">
     <value>Korisnik</value>

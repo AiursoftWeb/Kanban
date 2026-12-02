@@ -75,6 +75,9 @@
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>Oferece suporte completo ao Docker para implantações simplificadas, consistentes e confiáveis.</value>
   </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Concluído</value>
+  </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Documentação Abrangente</value>
   </data>
@@ -105,6 +108,9 @@
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Altere facilmente entre provedores como SQLite, MySQL, SQL Server e um banco de dados em memória para testes.</value>
   </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Editável</value>
+  </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Escreva testes de integração de forma fácil usando bancos de dados em memória, sistemas de arquivos temporários, mocking embutido e simulação de requisições HTTP do mundo real.</value>
   </data>
@@ -126,6 +132,9 @@
   <data name="Hello World!" xml:space="preserve">
     <value>Olá, Mundo!</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Alta</value>
+  </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Inclui documentação extensa e exemplos práticos para você começar rapidamente.</value>
   </data>
@@ -134,6 +143,12 @@
   </data>
   <data name="Kanban Dashboard" xml:space="preserve">
     <value>Painel Kanban</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Baixa</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Média</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Os modelos são validados nos lados cliente e servidor com base em anotações de dados.</value>
@@ -165,6 +180,9 @@
   <data name="No due date" xml:space="preserve">
     <value>Sem data de vencimento</value>
   </data>
+  <data name="Not Started" xml:space="preserve">
+    <value>Não iniciado</value>
+  </data>
   <data name="Open boards" xml:space="preserve">
     <value>Abrir quadros</value>
   </data>
@@ -185,6 +203,9 @@
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>Autorização RBAC</value>
+  </data>
+  <data name="Read only" xml:space="preserve">
+    <value>Somente leitura</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Ler a documentação</value>
@@ -236,6 +257,9 @@
   </data>
   <data name="Today&apos;s Summary" xml:space="preserve">
     <value>Resumo de Hoje</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>Urgente</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Bem-vindo</value>
