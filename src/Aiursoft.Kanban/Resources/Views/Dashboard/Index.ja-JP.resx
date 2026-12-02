@@ -75,6 +75,9 @@
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>完全なDockerサポートにより、簡素化された一貫性のある信頼性の高いデプロイを実現します。</value>
   </data>
+  <data name="Completed" xml:space="preserve">
+    <value>完了</value>
+  </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>包括的なドキュメント</value>
   </data>
@@ -105,6 +108,9 @@
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>SQLite、MySQL、SQL Server、およびテスト用のインメモリデータベースなどのプロバイダーを簡単に切り替えられます。</value>
   </data>
+  <data name="Editable" xml:space="preserve">
+    <value>編集可能</value>
+  </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>メモリ内データベース、一時ファイルシステム、組み込みモック、そして現実世界のHTTPリクエストシミュレーションを使用して、ストレスフリーで統合テストを記述できます。</value>
   </data>
@@ -126,6 +132,9 @@
   <data name="Hello World!" xml:space="preserve">
     <value>こんにちは、世界！</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>高</value>
+  </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>豊富なドキュメントと実用的なサンプルが含まれており、素早く使い始めることができます。</value>
   </data>
@@ -134,6 +143,12 @@
   </data>
   <data name="Kanban Dashboard" xml:space="preserve">
     <value>カンバン ダッシュボード</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>中</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>モデルはデータ注釈に基づいて、クライアントおよびサーバーの両方で検証されます。</value>
@@ -165,6 +180,9 @@
   <data name="No due date" xml:space="preserve">
     <value>期限なし</value>
   </data>
+  <data name="Not Started" xml:space="preserve">
+    <value>未着手</value>
+  </data>
   <data name="Open boards" xml:space="preserve">
     <value>ボードを開く</value>
   </data>
@@ -185,6 +203,9 @@
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>RBAC認可</value>
+  </data>
+  <data name="Read only" xml:space="preserve">
+    <value>読み取り専用</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>ドキュメントを読む</value>
@@ -236,6 +257,9 @@
   </data>
   <data name="Today&apos;s Summary" xml:space="preserve">
     <value>今日のサマリー</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>緊急</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>ようこそ</value>

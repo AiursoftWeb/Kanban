@@ -75,6 +75,9 @@
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>Đi kèm với hỗ trợ Docker đầy đủ để triển khai đơn giản, nhất quán và đáng tin cậy.</value>
   </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Hoàn thành</value>
+  </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Tài liệu Toàn diện</value>
   </data>
@@ -105,6 +108,9 @@
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Dễ dàng chuyển đổi giữa các nhà cung cấp như SQLite, MySQL, SQL Server và cơ sở dữ liệu trong bộ nhớ để kiểm thử.</value>
   </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Có thể chỉnh sửa</value>
+  </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Viết thử nghiệm tích hợp một cách dễ dàng bằng cách sử dụng cơ sở dữ liệu trong bộ nhớ, hệ thống tệp tạm thời, mô phỏng tích hợp sẵn và mô phỏng yêu cầu HTTP thực tế.</value>
   </data>
@@ -126,6 +132,9 @@
   <data name="Hello World!" xml:space="preserve">
     <value>Xin chào Thế giới!</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Cao</value>
+  </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Bao gồm tài liệu phong phú và các ví dụ thực tế để giúp bạn bắt đầu nhanh chóng.</value>
   </data>
@@ -134,6 +143,12 @@
   </data>
   <data name="Kanban Dashboard" xml:space="preserve">
     <value>Bảng điều khiển Kanban</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Thấp</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Trung bình</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Các mô hình được xác thực ở cả phía client và phía server dựa trên các chú thích dữ liệu.</value>
@@ -165,6 +180,9 @@
   <data name="No due date" xml:space="preserve">
     <value>Không có hạn chót</value>
   </data>
+  <data name="Not Started" xml:space="preserve">
+    <value>Chưa bắt đầu</value>
+  </data>
   <data name="Open boards" xml:space="preserve">
     <value>Mở bảng</value>
   </data>
@@ -185,6 +203,9 @@
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>Ủy quyền RBAC</value>
+  </data>
+  <data name="Read only" xml:space="preserve">
+    <value>Chỉ đọc</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Đọc tài liệu</value>
@@ -236,6 +257,9 @@
   </data>
   <data name="Today&apos;s Summary" xml:space="preserve">
     <value>Tóm tắt hôm nay</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>Khẩn cấp</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Chào mừng</value>

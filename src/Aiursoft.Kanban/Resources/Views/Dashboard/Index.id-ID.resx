@@ -75,6 +75,9 @@
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>Dilengkapi dengan dukungan Docker penuh untuk penyebaran yang disederhanakan, konsisten, dan andal.</value>
   </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Dokumentasi Komprehensif</value>
   </data>
@@ -105,6 +108,9 @@
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Dengan mudah beralih di antara penyedia seperti SQLite, MySQL, SQL Server, dan basis data dalam memori untuk pengujian.</value>
   </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Dapat diedit</value>
+  </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Tulis uji integrasi dengan mudah menggunakan basis data dalam memori, sistem file sementara, mocking bawaan, dan simulasi permintaan HTTP dunia nyata.</value>
   </data>
@@ -126,6 +132,9 @@
   <data name="Hello World!" xml:space="preserve">
     <value>Halo Dunia!</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Tinggi</value>
+  </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Mencakup dokumentasi yang luas dan contoh-contoh praktis untuk memudahkan Anda memulai dengan cepat.</value>
   </data>
@@ -134,6 +143,12 @@
   </data>
   <data name="Kanban Dashboard" xml:space="preserve">
     <value>Dasbor Kanban</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Rendah</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Sedang</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Model divalidasi di sisi klien dan server berdasarkan anotasi data.</value>
@@ -165,6 +180,9 @@
   <data name="No due date" xml:space="preserve">
     <value>Tidak ada tanggal jatuh tempo</value>
   </data>
+  <data name="Not Started" xml:space="preserve">
+    <value>Belum Dimulai</value>
+  </data>
   <data name="Open boards" xml:space="preserve">
     <value>Buka papan</value>
   </data>
@@ -185,6 +203,9 @@
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>Otorisasi RBAC</value>
+  </data>
+  <data name="Read only" xml:space="preserve">
+    <value>Hanya baca</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Baca dokumen</value>
@@ -236,6 +257,9 @@
   </data>
   <data name="Today&apos;s Summary" xml:space="preserve">
     <value>Ringkasan Hari Ini</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>Mendesak</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Selamat datang</value>

@@ -75,6 +75,9 @@
   <data name="Comes with full Docker support for simplified, consistent, and reliable deployments." xml:space="preserve">
     <value>Oferă suport complet pentru Docker pentru implementări simplificate, consistente și fiabile.</value>
   </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Completat</value>
+  </data>
   <data name="Comprehensive Documentation" xml:space="preserve">
     <value>Documentație Cuprinzătoare</value>
   </data>
@@ -105,6 +108,9 @@
   <data name="Easily switch between providers like SQLite, MySQL, SQL Server, and an in-memory database for testing." xml:space="preserve">
     <value>Comută cu ușurință între furnizori precum SQLite, MySQL, SQL Server și o bază de date în memorie pentru testare.</value>
   </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Editabil</value>
+  </data>
   <data name="Effortlessly write integration tests using in-memory databases, temporary file systems, built-in mocking, and real-world HTTP request simulation." xml:space="preserve">
     <value>Scrieți ușor teste de integrare folosind baze de date în memorie, sisteme de fișiere temporare, mocking integrat și simulare a cererilor HTTP din lumea reală.</value>
   </data>
@@ -126,6 +132,9 @@
   <data name="Hello World!" xml:space="preserve">
     <value>Salut Lume!</value>
   </data>
+  <data name="High" xml:space="preserve">
+    <value>Ridicat</value>
+  </data>
   <data name="Includes extensive documentation and practical examples to get you started quickly." xml:space="preserve">
     <value>Include documentație extinsă și exemple practice pentru a te pune rapid pe drum.</value>
   </data>
@@ -134,6 +143,12 @@
   </data>
   <data name="Kanban Dashboard" xml:space="preserve">
     <value>Panou Kanban</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Scăzut</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>Mediu</value>
   </data>
   <data name="Models are validated on both client and server sides based on data annotations." xml:space="preserve">
     <value>Modelele sunt validate pe ambele părți, client și server, pe baza anotărilor de date.</value>
@@ -165,6 +180,9 @@
   <data name="No due date" xml:space="preserve">
     <value>Fără termen limită</value>
   </data>
+  <data name="Not Started" xml:space="preserve">
+    <value>Nu a început</value>
+  </data>
   <data name="Open boards" xml:space="preserve">
     <value>Tabelo deschise</value>
   </data>
@@ -185,6 +203,9 @@
   </data>
   <data name="RBAC Authorization" xml:space="preserve">
     <value>Autorizare RBAC</value>
+  </data>
+  <data name="Read only" xml:space="preserve">
+    <value>Doar citire</value>
   </data>
   <data name="Read the document" xml:space="preserve">
     <value>Citește documentația</value>
@@ -236,6 +257,9 @@
   </data>
   <data name="Today&apos;s Summary" xml:space="preserve">
     <value>Sinteza zilei de astăzi</value>
+  </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>Urgent</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>Bun venit</value>
