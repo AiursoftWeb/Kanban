@@ -58,6 +58,18 @@
         };
     }
 
+    string PriorityText(Priority priority)
+    {
+        return priority switch
+        {
+            Priority.Urgent => Localizer["Urgent"].Value,
+            Priority.High => Localizer["High"].Value,
+            Priority.Medium => Localizer["Medium"].Value,
+            Priority.Low => Localizer["Low"].Value,
+            _ => priority.ToString()
+        };
+    }
+
     string StatusText(ColumnStatus status)
     {
         return status switch
@@ -245,29 +257,29 @@
                 @{
                     var sortOptions = new (string Value, string Label)[]
                     {
-                        ("planned-end-desc", "Planned End (newest first)"),
-                        ("planned-end-asc", "Planned End (oldest first)"),
-                        ("planned-start-desc", "Planned Start (newest first)"),
-                        ("planned-start-asc", "Planned Start (oldest first)"),
-                        ("actual-end-desc", "Actual End (newest first)"),
-                        ("actual-end-asc", "Actual End (oldest first)"),
-                        ("actual-start-desc", "Actual Start (newest first)"),
-                        ("actual-start-asc", "Actual Start (oldest first)"),
-                        ("priority-asc", "Priority (low to high)"),
-                        ("priority-desc", "Priority (high to low)"),
-                        ("title-desc", "Title (Z → A)"),
-                        ("title-asc", "Title (A → Z)"),
+                        ("planned-end-desc", Localizer["Planned End (newest first)"].Value),
+                        ("planned-end-asc", Localizer["Planned End (oldest first)"].Value),
+                        ("planned-start-desc", Localizer["Planned Start (newest first)"].Value),
+                        ("planned-start-asc", Localizer["Planned Start (oldest first)"].Value),
+                        ("actual-end-desc", Localizer["Actual End (newest first)"].Value),
+                        ("actual-end-asc", Localizer["Actual End (oldest first)"].Value),
+                        ("actual-start-desc", Localizer["Actual Start (newest first)"].Value),
+                        ("actual-start-asc", Localizer["Actual Start (oldest first)"].Value),
+                        ("priority-asc", Localizer["Priority (low to high)"].Value),
+                        ("priority-desc", Localizer["Priority (high to low)"].Value),
+                        ("title-desc", Localizer["Title (Z → A)"].Value),
+                        ("title-asc", Localizer["Title (A → Z)"].Value),
                     };
                 }
                 @foreach (var opt in sortOptions)
                 {
                     if (Model.SelectedSort == opt.Value)
                     {
-                        <option value="@BuildUrl(sort: opt.Value)" selected>@Localizer[opt.Label]</option>
+                        <option value="@BuildUrl(sort: opt.Value)" selected>@opt.Label</option>
                     }
                     else
                     {
-                        <option value="@BuildUrl(sort: opt.Value)">@Localizer[opt.Label]</option>
+                        <option value="@BuildUrl(sort: opt.Value)">@opt.Label</option>
                     }
                 }
             </select>
@@ -336,9 +348,9 @@ else
                             <div class="task-meta-row mb-2">
                                 @if (card.Priority != Priority.None)
                                 {
-                                    <span class="priority-badge @PriorityClass(card.Priority)">@Localizer[card.Priority.ToString()]</span>
+                                    <span class="priority-badge @PriorityClass(card.Priority)">@PriorityText(card.Priority)</span>
                                 }
-                                <span class="badge bg-secondary-subtle text-secondary-emphasis">@Localizer[StatusText(card.Column.ColumnStatus)]</span>
+                                <span class="badge bg-secondary-subtle text-secondary-emphasis">@StatusText(card.Column.ColumnStatus)</span>
                             </div>
                             <div class="task-title">@card.Title</div>
                             @if (!string.IsNullOrWhiteSpace(card.Description))
