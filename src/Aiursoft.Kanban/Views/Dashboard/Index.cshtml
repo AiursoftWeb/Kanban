@@ -14,13 +14,25 @@
         };
     }
 
+    string PriorityText(Priority priority)
+    {
+        return priority switch
+        {
+            Priority.Urgent => Localizer["Urgent"].Value,
+            Priority.High => Localizer["High"].Value,
+            Priority.Medium => Localizer["Medium"].Value,
+            Priority.Low => Localizer["Low"].Value,
+            _ => priority.ToString()
+        };
+    }
+
     string StatusText(ColumnStatus status)
     {
         return status switch
         {
-            ColumnStatus.NotStarted => "Not Started",
-            ColumnStatus.InProgress => "In Progress",
-            ColumnStatus.Completed => "Completed",
+            ColumnStatus.NotStarted => Localizer["Not Started"].Value,
+            ColumnStatus.InProgress => Localizer["In Progress"].Value,
+            ColumnStatus.Completed => Localizer["Completed"].Value,
             _ => status.ToString()
         };
     }
@@ -29,8 +41,8 @@
     {
         return permission switch
         {
-            SharePermission.Editable => "Editable",
-            SharePermission.ReadOnly => "Read only",
+            SharePermission.Editable => Localizer["Editable"].Value,
+            SharePermission.ReadOnly => Localizer["Read only"].Value,
             _ => string.Empty
         };
     }
@@ -259,9 +271,9 @@
                                     <div class="dashboard-meta mb-2">
                                         @if (card.Priority != Priority.None)
                                         {
-                                            <span class="priority-badge @PriorityClass(card.Priority)">@card.Priority</span>
+                                            <span class="priority-badge @PriorityClass(card.Priority)">@PriorityText(card.Priority)</span>
                                         }
-                                        <span class="badge bg-secondary-subtle text-secondary-emphasis">@Localizer[StatusText(card.Column.ColumnStatus)]</span>
+                                        <span class="badge bg-secondary-subtle text-secondary-emphasis">@StatusText(card.Column.ColumnStatus)</span>
                                     </div>
                                     <div class="fw-bold">@card.Title</div>
                                     <div class="text-muted small">@card.Column.Board.Name / @card.Column.Name</div>
@@ -381,7 +393,7 @@
                         <a asp-controller="Kanban" asp-action="Index" asp-route-boardId="@board.BoardId" class="dashboard-board p-3">
                             <div class="d-flex justify-content-between gap-3 mb-3">
                                 <div class="fw-bold text-truncate">@board.Name</div>
-                                <span class="badge bg-info-subtle text-info-emphasis">@Localizer[PermissionText(board.Permission)]</span>
+                                <span class="badge bg-info-subtle text-info-emphasis">@PermissionText(board.Permission)</span>
                             </div>
                             <div class="dashboard-meta text-muted small">
                                 <span>@board.TotalCards @Localizer["cards"]</span>
