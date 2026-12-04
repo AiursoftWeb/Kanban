@@ -17,6 +17,11 @@
     "monaco-editor": "0.58.0-dev-20261103",
     "sortablejs": "^1.15.7"
   },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "^3.5.1"
+    }
+  },
   "devDependencies": {
     "@types/sortablejs": "^1.15.9",
     "typescript": "^5.9.3",
