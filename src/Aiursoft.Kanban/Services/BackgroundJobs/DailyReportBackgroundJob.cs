@@ -376,7 +376,7 @@ public class DailyReportBackgroundJob : IBackgroundJob
                     : "";
                 return string.Create(
                     CultureInfo.InvariantCulture,
-                    $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, maxTitleLen)}\" in **{SanitizeSingleLine(card.Column.Name, maxLabelLen)}** on board **{SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId}){dueStr}{overdue}");
+                    $"- [Card #{card.Id}] [P{card.Priority}] \"{SanitizeSingleLine(card.Title, maxTitleLen)}\" in **{SanitizeSingleLine(card.Column.Name, maxLabelLen)}** on board **{SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId}){dueStr}{overdue}");
             },
             formatOmissionLine: omitted => string.Create(
                 CultureInfo.InvariantCulture,
@@ -407,7 +407,7 @@ public class DailyReportBackgroundJob : IBackgroundJob
                     var daysOverdue = (now.Date - card.DueDate!.Value.Date).Days;
                     return string.Create(
                         CultureInfo.InvariantCulture,
-                        $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, maxTitleLen)}\" on board **{SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId}) — Due {card.DueDate:yyyy-MM-dd} ({daysOverdue} day(s) overdue!)");
+                        $"- [Card #{card.Id}] [P{card.Priority}] \"{SanitizeSingleLine(card.Title, maxTitleLen)}\" on board **{SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId}) — Due {card.DueDate:yyyy-MM-dd} ({daysOverdue} day(s) overdue!)");
                 },
                 formatOmissionLine: omitted => string.Create(
                     CultureInfo.InvariantCulture,
@@ -443,7 +443,7 @@ public class DailyReportBackgroundJob : IBackgroundJob
                 maxTotalChars: effectiveMaxChars,
                 formatLine: card => string.Create(
                     CultureInfo.InvariantCulture,
-                    $"- [P{card.Priority}] \"{SanitizeSingleLine(card.Title, maxTitleLen)}\" in **{SanitizeSingleLine(card.Column.Name, maxLabelLen)}** on board **{SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId})"),
+                    $"- [Card #{card.Id}] [P{card.Priority}] \"{SanitizeSingleLine(card.Title, maxTitleLen)}\" in **{SanitizeSingleLine(card.Column.Name, maxLabelLen)}** on board **{SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId})"),
                 formatOmissionLine: omitted => string.Create(
                     CultureInfo.InvariantCulture,
                     $"- ... and {omitted} more completed card(s) omitted to fit context budget."),

@@ -18,6 +18,11 @@ public abstract class SubagentBase : ISubagent
     internal const int MaxToolContextCompactionRetries = 4;
     internal const int MinCompactedToolResultChars = 200;
 
+    internal const string ForcedSummaryUserInstruction =
+        "You have reached the maximum number of tool steps and tools are now disabled. " +
+        "Do NOT call any tools or emit <tool_call> tags. " +
+        "Using only the context and tool results already gathered above, write the complete final response in plain text now.";
+
     private readonly ToolRegistry _toolRegistry;
     private readonly IAgentModelClient _modelClient;
     private readonly IServiceProvider _rootServices;
@@ -140,8 +145,10 @@ public abstract class SubagentBase : ISubagent
                 Name, i + 1, MaxIterations, iterInputTokens, iterOutputTokens,
                 iterStopwatch.ElapsedMilliseconds, response.StopReason);
 
-            var toolUses = response.GetToolUses();
-            if (toolUses.Count > 0)
+            var validToolUses = response.GetToolUses()
+                .Where(tu => !string.IsNullOrEmpty(tu.Name))
+                .ToList();
+            if (validToolUses.Count > 0)
             {
                 var thoughtText = response.GetText();
                 if (!string.IsNullOrWhiteSpace(thoughtText))
@@ -150,25 +157,27 @@ public abstract class SubagentBase : ISubagent
                         Name, Truncate(thoughtText, 300));
                 }
 
-                // Append assistant message with tool_call blocks
+                // Append assistant message with tool_call blocks and execute all tools in a single user turn
                 var assistantBlocks = new List<ClaudeContentBlock>();
                 if (!string.IsNullOrWhiteSpace(thoughtText))
                     assistantBlocks.Add(ClaudeContentBlock.TextBlock(thoughtText));
 
-                foreach (var tu in toolUses)
+                var toolCalls = new List<(string Id, ClaudeContentBlock ToolUse)>(validToolUses.Count);
+                foreach (var tu in validToolUses)
                 {
+                    var toolCallId = string.IsNullOrEmpty(tu.Id) ? Guid.NewGuid().ToString() : tu.Id;
+                    toolCalls.Add((toolCallId, tu));
                     assistantBlocks.Add(ClaudeContentBlock.ToolUse(
-                        tu.Id ?? Guid.NewGuid().ToString(),
-                        tu.Name ?? "",
+                        toolCallId,
+                        tu.Name!,
                         tu.Input ?? new Dictionary<string, object?>()));
                 }
                 messages.Add(ClaudeMessage.Assistant(assistantBlocks, response.ReasoningContent));
 
                 // Execute each tool synchronously (no advice — subagents only use read tools)
-                foreach (var tu in toolUses)
+                var toolResultBlocks = new List<ClaudeContentBlock>(toolCalls.Count);
+                foreach (var (toolCallId, tu) in toolCalls)
                 {
-                    if (string.IsNullOrEmpty(tu.Name)) continue;
-
                     var toolStopwatch = Stopwatch.StartNew();
                     string toolResult;
                     try
@@ -190,9 +199,10 @@ public abstract class SubagentBase : ISubagent
                         toolResult = $"Error executing {tu.Name}: {ex.Message}";
                     }
 
-                    messages.Add(ClaudeMessage.ToolResult(tu.Id ?? "", TruncateToolResult(toolResult)));
+                    toolResultBlocks.Add(ClaudeContentBlock.ToolResultBlock(toolCallId, TruncateToolResult(toolResult)));
                 }
 
+                messages.Add(ClaudeMessage.ToolResults(toolResultBlocks));
                 continue;
             }
 
@@ -223,16 +233,20 @@ public abstract class SubagentBase : ISubagent
             "[Subagent:{Name}] MAX ITERATIONS ({Max}) reached | Total tokens so far: {InTok}+{OutTok}",
             Name, MaxIterations, totalInputTokens, totalOutputTokens);
 
+        AppendTrailingUserInstruction(messages, ForcedSummaryUserInstruction);
+
+        var finalSystemPrompt = SystemPrompt + "\n\n" + ForcedSummaryUserInstruction;
+
         // Try to get one final summary without tools
         var finalOutcome = await SendWithToolContextCompactionAsync(
-            SystemPrompt + "\n\nYou have reached the maximum number of steps. " +
-            "Summarize your findings and produce the best plan you can with the information you have.",
+            finalSystemPrompt,
             messages,
             tools: null,
             maxTokens: 2048,
             phase: "final summary",
             toolContextCompactionAttempts,
             ct);
+        toolContextCompactionAttempts = finalOutcome.CompactionAttempts;
 
         if (finalOutcome.FailureResult != null)
         {
@@ -255,6 +269,59 @@ public abstract class SubagentBase : ISubagent
         totalOutputTokens += finalResponse.Usage?.OutputTokens ?? 0;
 
         var summary = finalResponse.GetText();
+        if (string.IsNullOrWhiteSpace(summary))
+        {
+            var strayToolUses = finalResponse.GetToolUses()
+                .Where(tu => !string.IsNullOrEmpty(tu.Name))
+                .ToList();
+            if (strayToolUses.Count > 0)
+            {
+                _logger.LogWarning(
+                    "[Subagent:{Name}] Forced summary returned {Count} tool_use block(s) with empty text; running plain-text recovery",
+                    Name, strayToolUses.Count);
+
+                var strayAssistantBlocks = new List<ClaudeContentBlock>(strayToolUses.Count);
+                var disabledResultBlocks = new List<ClaudeContentBlock>(strayToolUses.Count + 1);
+                foreach (var tu in strayToolUses)
+                {
+                    var strayId = string.IsNullOrEmpty(tu.Id) ? Guid.NewGuid().ToString() : tu.Id;
+                    strayAssistantBlocks.Add(ClaudeContentBlock.ToolUse(
+                        strayId,
+                        tu.Name!,
+                        tu.Input ?? new Dictionary<string, object?>()));
+                    disabledResultBlocks.Add(ClaudeContentBlock.ToolResultBlock(
+                        strayId,
+                        "Tool execution is disabled because the maximum step limit has been reached. Do not call any tools."));
+                }
+
+                disabledResultBlocks.Add(ClaudeContentBlock.TextBlock(
+                    "Tools are disabled. Write your final response in plain text immediately."));
+
+                messages.Add(ClaudeMessage.Assistant(strayAssistantBlocks, finalResponse.ReasoningContent));
+                messages.Add(ClaudeMessage.ToolResults(disabledResultBlocks));
+
+                var recoveryOutcome = await SendWithToolContextCompactionAsync(
+                    finalSystemPrompt,
+                    messages,
+                    tools: null,
+                    maxTokens: 2048,
+                    phase: "final summary recovery",
+                    toolContextCompactionAttempts,
+                    ct);
+                if (recoveryOutcome.FailureResult?.ContextLengthExceeded == true)
+                {
+                    return recoveryOutcome.FailureResult;
+                }
+
+                if (recoveryOutcome.Response != null)
+                {
+                    totalInputTokens += recoveryOutcome.Response.Usage?.InputTokens ?? 0;
+                    totalOutputTokens += recoveryOutcome.Response.Usage?.OutputTokens ?? 0;
+                    summary = recoveryOutcome.Response.GetText();
+                }
+            }
+        }
+
         if (!string.IsNullOrWhiteSpace(summary))
         {
             totalStopwatch.Stop();
@@ -275,6 +342,29 @@ public abstract class SubagentBase : ISubagent
         return SubagentExecutionResult.Failure(
             $"Subagent '{Name}' reached the maximum number of steps without producing a complete plan.",
             $"No output after {MaxIterations} iterations and forced summary.");
+    }
+
+    private static void AppendTrailingUserInstruction(List<ClaudeMessage> messages, string instruction)
+    {
+        if (messages.Count > 0 &&
+            string.Equals(messages[^1].Role, "user", StringComparison.Ordinal))
+        {
+            if (messages[^1].Content is List<ClaudeContentBlock> blocks)
+            {
+                blocks.Add(ClaudeContentBlock.TextBlock(instruction));
+                return;
+            }
+
+            if (messages[^1].Content is string existingText)
+            {
+                messages[^1].Content = string.IsNullOrEmpty(existingText)
+                    ? instruction
+                    : existingText + "\n\n" + instruction;
+                return;
+            }
+        }
+
+        messages.Add(ClaudeMessage.User(instruction));
     }
 
     private async Task<(ClaudeResponse? Response, SubagentExecutionResult? FailureResult, int CompactionAttempts)>

@@ -272,7 +272,7 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
                     : "";
                 return string.Create(
                     CultureInfo.InvariantCulture,
-                    $"- \"{DailyReportBackgroundJob.SanitizeSingleLine(card.Title, maxTitleLen)}\" on board **{DailyReportBackgroundJob.SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {DailyReportBackgroundJob.SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId}; completed {card.ActualEndTime:yyyy-MM-dd}){description}");
+                    $"- [Card #{card.Id}] \"{DailyReportBackgroundJob.SanitizeSingleLine(card.Title, maxTitleLen)}\" on board **{DailyReportBackgroundJob.SanitizeSingleLine(card.Column.Board.Name, maxLabelLen)}** (Category: {DailyReportBackgroundJob.SanitizeSingleLine(card.Category.Name, maxLabelLen)}, ID: {card.CategoryId}; completed {card.ActualEndTime:yyyy-MM-dd}){description}");
             },
             formatOmissionLine: omitted => string.Create(
                 CultureInfo.InvariantCulture,
