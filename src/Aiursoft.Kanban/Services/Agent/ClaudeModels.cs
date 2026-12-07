@@ -44,18 +44,13 @@ public class ClaudeMessage
         ReasoningContent = reasoningContent
     };
 
-    public static ClaudeMessage ToolResult(string toolUseId, string result) => new()
+    public static ClaudeMessage ToolResult(string toolUseId, string result) =>
+        ToolResults([ClaudeContentBlock.ToolResultBlock(toolUseId, result)]);
+
+    public static ClaudeMessage ToolResults(List<ClaudeContentBlock> blocks) => new()
     {
         Role = "user",
-        Content = new List<ClaudeContentBlock>
-        {
-            new()
-            {
-                Type = "tool_result",
-                ToolUseId = toolUseId,
-                Content = result
-            }
-        }
+        Content = blocks
     };
 }
 
@@ -96,6 +91,13 @@ public class ClaudeContentBlock
         Id = id,
         Name = name,
         Input = input
+    };
+
+    public static ClaudeContentBlock ToolResultBlock(string toolUseId, string result) => new()
+    {
+        Type = "tool_result",
+        ToolUseId = toolUseId,
+        Content = result
     };
 }
 

@@ -28,7 +28,7 @@ public class DailyPlanningSubagent : SubagentBase, ISingletonDependency
         GetOverdueCards, or GetCardsByPriority to discover basic information.
 
         Use tools ONLY when you need additional details:
-        - GetCardById: to inspect a specific card's full details
+        - GetCardById: to inspect a specific card's full details using its [Card #<id>] number (do NOT pass the Category ID, and inspect at most a few top-priority cards if truly needed)
         - GetCardsInColumn / GetColumns: to understand column structure
         - FilterCards: for custom queries beyond the provided context
         - GetCardsByDateRange: for historical context if needed
