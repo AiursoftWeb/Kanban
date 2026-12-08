@@ -29,6 +29,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Aiursoft.Canon.ScheduledTasks" Version="10.0.19" />
+    <PackageReference Include="Aiursoft.Canon.ServiceTaskQueue" Version="10.0.21" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Aiursoft.Kanban.InMemory\Aiursoft.Kanban.InMemory.csproj" />
