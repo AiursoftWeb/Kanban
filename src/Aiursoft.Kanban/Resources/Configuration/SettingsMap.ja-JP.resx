@@ -51,11 +51,17 @@
   <data name="Auto Set Planned Start Time" xml:space="preserve">
     <value>自動設定計画開始時刻</value>
   </data>
+  <data name="Background Task AI Model" xml:space="preserve">
+    <value>バックグラウンドタスク用AIモデル</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>ブランド ホーム URL</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>ブランド名</value>
+  </data>
+  <data name="Chat AI Model" xml:space="preserve">
+    <value>チャットAIモデル</value>
   </data>
   <data name="Due Date Advance Days" xml:space="preserve">
     <value>期限日進捗日数</value>
@@ -107,6 +113,12 @@
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>中国本土ユーザー向けのICPライセンス番号。空欄のままにすると非表示になります。</value>
+  </data>
+  <data name="The LLM model name used for Kanban background tasks (daily planning, daily summary, and weekly report generation), e.g. aiursoft-localization:latest. Leave empty to fall back to the Chat AI Model above." xml:space="preserve">
+    <value>Kanbanのバックグラウンドタスク（日次計画、日次サマリー、週次レポート生成）に使用するLLMモデル名です。例: aiursoft-localization:latest。空欄の場合は、上記のチャットAIモデルにフォールバックします。</value>
+  </data>
+  <data name="The LLM model name used for direct user chat with the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
+    <value>Kanban AIエージェントとの直接チャットに使用するLLMモデル名です。例: aiursoft-instruct:latest、claude-sonnet-4-5、deepseek-chat。上記のAnthropic APIエンドポイントで利用可能である必要があります。</value>
   </data>
   <data name="The LLM model name used for the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
     <value>Kanban AIエージェントで使用するLLMモデル名（例：aiursoft-instruct:latest、claude-sonnet-4-5、deepseek-chatなど）。上記のAnthropic APIエンドポイントで利用可能である必要があります。</value>

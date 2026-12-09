@@ -51,11 +51,17 @@
   <data name="Auto Set Planned Start Time" xml:space="preserve">
     <value>Autoindstil planlagt starttidspunkt</value>
   </data>
+  <data name="Background Task AI Model" xml:space="preserve">
+    <value>Baggrundsupgave AI-model</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>Brand Home URL</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Varenavn</value>
+  </data>
+  <data name="Chat AI Model" xml:space="preserve">
+    <value>Chat AI-model</value>
   </data>
   <data name="Due Date Advance Days" xml:space="preserve">
     <value>Frist forudage</value>
@@ -107,6 +113,12 @@
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>ICP-licensenr. for brugere i Kina. Lad stå tomt for at skjule.</value>
+  </data>
+  <data name="The LLM model name used for Kanban background tasks (daily planning, daily summary, and weekly report generation), e.g. aiursoft-localization:latest. Leave empty to fall back to the Chat AI Model above." xml:space="preserve">
+    <value>LLM-modelnavnet, der bruges til Kanban-baggrundsupgaver (daglig planlægning, daglig opsummering og generering af ugerapport), f.eks. aiursoft-localization:latest. Lad feltet være tomt for at bruge Chat AI-modellet ovenfor i stedet.</value>
+  </data>
+  <data name="The LLM model name used for direct user chat with the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
+    <value>Navnet på det LLM-model, der bruges til direkte brugersamtale med Kanban AI-agenten, f.eks. aiursoft-instruct:latest, claude-sonnet-4-5 eller deepseek-chat. Skal være tilgængelig på Anthropic API Endpoint ovenfor.</value>
   </data>
   <data name="The LLM model name used for the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
     <value>Navnet på LLM-modellen, der bruges til Kanban AI-agenten, f.eks. aiursoft-instruct:latest, claude-sonnet-4-5 eller deepseek-chat. Skal være tilgængelig ved Anthropic API-endepunktet ovenfor.</value>

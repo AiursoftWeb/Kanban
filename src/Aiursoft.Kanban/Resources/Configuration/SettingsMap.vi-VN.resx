@@ -51,11 +51,17 @@
   <data name="Auto Set Planned Start Time" xml:space="preserve">
     <value>Tự động đặt thời gian bắt đầu dự kiến</value>
   </data>
+  <data name="Background Task AI Model" xml:space="preserve">
+    <value>Mô hình AI cho tác vụ nền</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL trang chủ thương hiệu</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Tên thương hiệu</value>
+  </data>
+  <data name="Chat AI Model" xml:space="preserve">
+    <value>Mô hình AI trò chuyện</value>
   </data>
   <data name="Due Date Advance Days" xml:space="preserve">
     <value>Số ngày trước hạn chót</value>
@@ -107,6 +113,12 @@
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Số giấy phép ICP cho người dùng tại Trung Quốc đại lục. Để trống để ẩn.</value>
+  </data>
+  <data name="The LLM model name used for Kanban background tasks (daily planning, daily summary, and weekly report generation), e.g. aiursoft-localization:latest. Leave empty to fall back to the Chat AI Model above." xml:space="preserve">
+    <value>Tên mô hình LLM được sử dụng cho các tác vụ nền của Kanban (lập kế hoạch hàng ngày, tóm tắt hàng ngày và tạo báo cáo hàng tuần), ví dụ: aiursoft-localization:latest. Để trống để sử dụng Mô hình AI Chat ở trên.</value>
+  </data>
+  <data name="The LLM model name used for direct user chat with the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
+    <value>Tên mô hình LLM được sử dụng để trò chuyện trực tiếp với người dùng thông qua tác nhân AI Kanban, ví dụ: aiursoft-instruct:latest, claude-sonnet-4-5 hoặc deepseek-chat. Phải khả dụng tại Điểm cuối API Anthropic ở trên.</value>
   </data>
   <data name="The LLM model name used for the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
     <value>Tên mô hình LLM được sử dụng cho tác nhân AI Kanban, ví dụ: aiursoft-instruct:latest, claude-sonnet-4-5 hoặc deepseek-chat. Phải khả dụng tại Điểm cuối API Anthropic ở trên.</value>

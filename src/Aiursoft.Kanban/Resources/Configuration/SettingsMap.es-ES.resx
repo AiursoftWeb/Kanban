@@ -51,11 +51,17 @@
   <data name="Auto Set Planned Start Time" xml:space="preserve">
     <value>Establecer automáticamente la hora de inicio planificada</value>
   </data>
+  <data name="Background Task AI Model" xml:space="preserve">
+    <value>Modelo de IA para tareas en segundo plano</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>URL de inicio de la marca</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Nombre de marca</value>
+  </data>
+  <data name="Chat AI Model" xml:space="preserve">
+    <value>Modelo de IA de chat</value>
   </data>
   <data name="Due Date Advance Days" xml:space="preserve">
     <value>Días de antelación para la fecha de vencimiento</value>
@@ -107,6 +113,12 @@
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>El número de licencia ICP para usuarios de la región principal de China. Deje en blanco para ocultarlo.</value>
+  </data>
+  <data name="The LLM model name used for Kanban background tasks (daily planning, daily summary, and weekly report generation), e.g. aiursoft-localization:latest. Leave empty to fall back to the Chat AI Model above." xml:space="preserve">
+    <value>Nombre del modelo LLM utilizado para las tareas en segundo plano de Kanban (planificación diaria, resumen diario y generación de informes semanales), p. ej. aiursoft-localization:latest. Déjelo vacío para usar el modelo de IA de chat anterior.</value>
+  </data>
+  <data name="The LLM model name used for direct user chat with the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
+    <value>Nombre del modelo de LLM utilizado para el chat directo del usuario con el agente de IA de Kanban, p. ej., aiursoft-instruct:latest, claude-sonnet-4-5 o deepseek-chat. Debe estar disponible en el punto final de la API de Anthropic indicado anteriormente.</value>
   </data>
   <data name="The LLM model name used for the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
     <value>El nombre del modelo LLM utilizado para el agente de IA Kanban, por ejemplo, aiursoft-instruct:latest, claude-sonnet-4-5 o deepseek-chat. Debe estar disponible en el punto de conexión de la API de Anthropic indicado anteriormente.</value>
