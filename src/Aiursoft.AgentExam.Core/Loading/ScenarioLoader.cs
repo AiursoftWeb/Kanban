@@ -102,6 +102,7 @@ public sealed partial class ScenarioLoader(IReadOnlySet<string>? knownTools = nu
         RequireArrayProperty(setup, "users");
         RequireArrayProperty(setup, "boards");
         RequireArrayProperty(setup, "columns");
+        ValidateOptionalArrayProperty(setup, "categories");
         RequireArrayProperty(setup, "shares");
         RequireArrayProperty(setup, "cards");
         ValidateOptionalArrayProperty(setup, "labels");
@@ -317,12 +318,35 @@ public sealed partial class ScenarioLoader(IReadOnlySet<string>? knownTools = nu
             RequireText(board.Name, $"Board '{board.Id}' name");
             RequireReference(aliases, board.OwnerId, $"Board '{board.Id}' ownerId");
         }
+        var columnBoards = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var column in setup.Columns)
         {
             AddAlias(aliases, column.Id);
             RequireReference(aliases, column.BoardId, $"Column '{column.Id}' boardId");
             RequireText(column.Name, $"Column '{column.Id}' name");
             RequireEnum(ColumnStatuses, column.Status, $"Column '{column.Id}' status");
+            columnBoards[column.Id] = column.BoardId;
+        }
+        var categoryBoards = new Dictionary<string, string>(StringComparer.Ordinal);
+        var defaultCategoryBoards = new HashSet<string>(StringComparer.Ordinal);
+        var categoryNamesByBoard = new HashSet<(string BoardId, string Name)>();
+        foreach (var category in setup.Categories)
+        {
+            AddAlias(aliases, category.Id);
+            RequireReference(aliases, category.BoardId, $"Category '{category.Id}' boardId");
+            RequireText(category.Name, $"Category '{category.Id}' name");
+            var trimmedName = category.Name.Trim();
+            if (!categoryNamesByBoard.Add((category.BoardId, trimmedName)))
+            {
+                throw new ScenarioValidationException(
+                    $"Board '{category.BoardId}' declares duplicate category name '{trimmedName}'.");
+            }
+            if (category.IsDefault && !defaultCategoryBoards.Add(category.BoardId))
+            {
+                throw new ScenarioValidationException(
+                    $"Board '{category.BoardId}' declares more than one default category.");
+            }
+            categoryBoards[category.Id] = category.BoardId;
         }
         foreach (var share in setup.Shares)
         {
@@ -348,6 +372,21 @@ public sealed partial class ScenarioLoader(IReadOnlySet<string>? knownTools = nu
         {
             AddAlias(aliases, card.Id);
             RequireReference(aliases, card.ColumnId, $"Card '{card.Id}' columnId");
+            if (!string.IsNullOrWhiteSpace(card.CategoryId))
+            {
+                RequireReference(aliases, card.CategoryId, $"Card '{card.Id}' categoryId");
+                if (!categoryBoards.TryGetValue(card.CategoryId, out var categoryBoardId))
+                {
+                    throw new ScenarioValidationException(
+                        $"Card '{card.Id}' categoryId '{card.CategoryId}' does not reference a category.");
+                }
+                if (columnBoards.TryGetValue(card.ColumnId, out var columnBoardId) &&
+                    !string.Equals(categoryBoardId, columnBoardId, StringComparison.Ordinal))
+                {
+                    throw new ScenarioValidationException(
+                        $"Card '{card.Id}' categoryId '{card.CategoryId}' belongs to board '{categoryBoardId}', not column board '{columnBoardId}'.");
+                }
+            }
             RequireReference(aliases, card.CreatorUserId, $"Card '{card.Id}' creatorUserId");
             if (!string.IsNullOrWhiteSpace(card.AssignedUserId))
             {

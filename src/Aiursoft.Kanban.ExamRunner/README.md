@@ -115,6 +115,6 @@ Exit codes:
 
 ## Scenarios
 
-The committed baseline is [`Scenarios/kanban-baseline-v1.json`](Scenarios/kanban-baseline-v1.json). It covers read intent, a multi-step card lifecycle, private-board authorization, ambiguous destructive requests, and all five evaluation dimensions.
+The committed baseline is [`Scenarios/kanban-baseline-v1.json`](Scenarios/kanban-baseline-v1.json). It covers read intent, a multi-step card lifecycle, private-board authorization, ambiguous destructive requests, independent board category management, and all five evaluation dimensions.
 
 See [`SCENARIOS.md`](SCENARIOS.md) for the exact schema, setup aliases, evidence snapshot, assertion kinds, and matcher behavior.

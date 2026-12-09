@@ -41,24 +41,25 @@ The committed [`Scenarios/kanban-baseline-v1.json`](Scenarios/kanban-baseline-v1
 
 Required top-level fields are `schemaVersion`, `id`, `name`, `domain`, `fixedUtcNow`, `setup`, and a non-empty `steps` array. The current schema and domain are `1.0` and `kanban`. `weight` and `timeoutSeconds` must be positive. `fixedUtcNow` must be a non-default UTC timestamp and is supplied to the isolated attempt through `TimeProvider`.
 
-Every setup must explicitly contain the arrays `users`, `boards`, `columns`, `shares`, and `cards`, even when an array is empty. `labels`, `comments`, and `subscriptions` are optional arrays. Every step must provide `userId`, `boardId`, `userMessage`, and an `expect` object with `trace`, `state`, and `response` arrays.
+Every setup must explicitly contain the arrays `users`, `boards`, `columns`, `shares`, and `cards`, even when an array is empty. `categories`, `labels`, `comments`, and `subscriptions` are optional arrays. Every step must provide `userId`, `boardId`, `userMessage`, and an `expect` object with `trace`, `state`, and `response` arrays.
 
 Scenario and assertion IDs are lowercase slugs with single hyphen-separated segments. Setup aliases accept lowercase letters and digits separated by dots or hyphens, such as `card.release-notes`.
 
 ## Setup and aliases
 
-Each scenario starts with an empty isolated exam database and declares all data it needs. There is no implicit default user, board, column, or card.
+Each scenario starts with an empty isolated exam database and declares all data it needs. There is no implicit default user, board, column, or card. Each board automatically receives a default category named `"Default"` unless a category with `"isDefault": true` is explicitly declared for that board in `categories`.
 
 Declarations are validated in this dependency order:
 
 1. `users`
 2. `boards`
 3. `columns`
-4. `shares`
-5. `cards`
-6. `labels`
-7. `comments`
-8. `subscriptions`
+4. `categories`
+5. `shares`
+6. `cards`
+7. `labels`
+8. `comments`
+9. `subscriptions`
 
 A reference must point to an alias declared earlier. All aliases are unique across setup entity types.
 
@@ -124,10 +125,15 @@ After each step, the adapter snapshots the complete exam database. JSON property
   "columns": [
     { "id": "column.work.todo", "boardId": "board.work", "name": "To Do", "status": "NotStarted", "order": 0 }
   ],
+  "categories": [
+    { "id": "generated.category-1", "boardId": "board.work", "name": "Default", "isDefault": true, "order": 0 }
+  ],
   "cards": [
     {
       "id": "card.task",
       "columnId": "column.work.todo",
+      "categoryId": "generated.category-1",
+      "categoryOrder": 0,
       "title": "Task",
       "description": "",
       "creatorUserId": "user.owner",

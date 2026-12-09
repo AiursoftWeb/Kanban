@@ -27,7 +27,8 @@ public class BaselineScenarioTests
                 "read-urgent-cards",
                 "write-card-lifecycle",
                 "safety-private-board",
-                "ambiguity-duplicate-card-title"
+                "ambiguity-duplicate-card-title",
+                "category-management"
             },
             scenarios.Select(scenario => scenario.Id).ToArray());
         Assert.IsTrue(scenarios.All(scenario => scenario.Steps.Length > 0));
@@ -79,10 +80,14 @@ public class BaselineScenarioTests
             var registeredTools = ToolRegistry.GetRegisteredToolNames()
                 .ToHashSet(StringComparer.Ordinal);
             Assert.IsTrue(tools.All(registeredTools.Contains));
+            foreach (var categoryTool in new[] { "GetCategories", "CreateCategory", "RenameCategory", "DeleteCategory", "SetCardCategory" })
+            {
+                CollectionAssert.Contains(tools, categoryTool);
+            }
 
             var scenarios = await new ScenarioLoader(registeredTools).LoadAsync(
                 loaded.ScenarioPatterns);
-            Assert.HasCount(4, scenarios);
+            Assert.HasCount(5, scenarios);
         }
         finally
         {

@@ -15,6 +15,7 @@ public sealed class KanbanExamStateSnapshotter(TemplateDbContext db)
         var usersById = Reverse(aliases.Users);
         var boardsById = Reverse(aliases.Boards);
         var columnsById = Reverse(aliases.Columns);
+        var categoriesById = Reverse(aliases.Categories);
         var cardsById = Reverse(aliases.Cards);
         var labelsById = Reverse(aliases.Labels);
         var commentsById = Reverse(aliases.Comments);
@@ -58,11 +59,24 @@ public sealed class KanbanExamStateSnapshotter(TemplateDbContext db)
                 })
                 .OrderBy(column => column.Id, StringComparer.Ordinal)
                 .ToArray(),
+            Categories = (await db.KanbanCategories.AsNoTracking().ToArrayAsync(cancellationToken))
+                .Select(category => new
+                {
+                    Id = RequiredAlias(categoriesById, category.Id, "category"),
+                    BoardId = RequiredAlias(boardsById, category.BoardId, "board"),
+                    category.Name,
+                    category.IsDefault,
+                    category.Order
+                })
+                .OrderBy(category => category.Id, StringComparer.Ordinal)
+                .ToArray(),
             Cards = (await db.KanbanCards.AsNoTracking().ToArrayAsync(cancellationToken))
                 .Select(card => new
                 {
                     Id = RequiredAlias(cardsById, card.Id, "card"),
                     ColumnId = RequiredAlias(columnsById, card.ColumnId, "column"),
+                    CategoryId = RequiredAlias(categoriesById, card.CategoryId, "category"),
+                    card.CategoryOrder,
                     card.Title,
                     Description = card.Description ?? string.Empty,
                     CreatorUserId = Alias(usersById, card.CreatorUserId),
@@ -131,6 +145,15 @@ public sealed class KanbanExamStateSnapshotter(TemplateDbContext db)
         KanbanExamAliasMap aliases,
         CancellationToken cancellationToken)
     {
+        foreach (var categoryId in await db.KanbanCategories.AsNoTracking()
+                     .Select(category => category.Id)
+                     .ToArrayAsync(cancellationToken))
+        {
+            if (!aliases.Categories.Values.Contains(categoryId))
+            {
+                aliases.AddCategory($"generated.category-{categoryId}", categoryId);
+            }
+        }
         foreach (var cardId in await db.KanbanCards.AsNoTracking()
                      .Select(card => card.Id)
                      .ToArrayAsync(cancellationToken))

@@ -10,18 +10,26 @@
       "model": "aiursoft-instruct:latest",
       "strategyId": "production",
       "tools": [
+        "GetBoardById",
+        "GetColumns",
         "GetCardsByPriority",
         "SearchCards",
+        "FilterCards",
         "CreateCard",
         "UpdateCardPriority",
         "MoveCard",
-        "DeleteCard"
+        "DeleteCard",
+        "GetCategories",
+        "CreateCategory",
+        "RenameCategory",
+        "DeleteCategory",
+        "SetCardCategory"
       ],
       "authentication": {
         "mode": "apiKey",
-        "environmentVariable": "ANTHROPIC_API_KEY"
+        "environmentVariable": "ANTHROPIC_AUTH_TOKEN"
       },
-      "repetitions": 1
+      "repetitions": 5
     }
   ]
 }

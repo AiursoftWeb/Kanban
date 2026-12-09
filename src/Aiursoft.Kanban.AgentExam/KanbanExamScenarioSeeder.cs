@@ -1,6 +1,7 @@
 using Aiursoft.AgentExam.Core.Models;
 using Aiursoft.Kanban.Entities;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.Kanban.AgentExam;
 
@@ -24,6 +25,7 @@ public sealed class KanbanExamScenarioSeeder(
             await SeedUsersAndRoles(setup, aliases);
             await SeedBoards(setup, aliases, cancellationToken);
             await SeedColumns(setup, aliases, cancellationToken);
+            await SeedCategories(setup, aliases, cancellationToken);
             await SeedShares(setup, aliases, cancellationToken);
             await SeedCards(setup, aliases, cancellationToken);
             await SeedLabels(setup, aliases, cancellationToken);
@@ -121,6 +123,39 @@ public sealed class KanbanExamScenarioSeeder(
         }
     }
 
+    private async Task SeedCategories(
+        ExamSetup setup,
+        KanbanExamAliasMap aliases,
+        CancellationToken cancellationToken)
+    {
+        foreach (var setupCategory in setup.Categories)
+        {
+            var boardId = aliases.GetBoard(setupCategory.BoardId);
+            if (setupCategory.IsDefault)
+            {
+                var defaultCategory = await db.KanbanCategories.SingleAsync(
+                    c => c.BoardId == boardId && c.IsDefault,
+                    cancellationToken);
+                defaultCategory.Name = setupCategory.Name.Trim();
+                defaultCategory.Order = setupCategory.Order;
+                await db.SaveChangesAsync(cancellationToken);
+                aliases.AddCategory(setupCategory.Id, defaultCategory.Id);
+                continue;
+            }
+
+            var category = new KanbanCategory
+            {
+                Name = setupCategory.Name.Trim(),
+                BoardId = boardId,
+                IsDefault = false,
+                Order = setupCategory.Order
+            };
+            db.KanbanCategories.Add(category);
+            await db.SaveChangesAsync(cancellationToken);
+            aliases.AddCategory(setupCategory.Id, category.Id);
+        }
+    }
+
     private async Task SeedShares(
         ExamSetup setup,
         KanbanExamAliasMap aliases,
@@ -169,6 +204,7 @@ public sealed class KanbanExamScenarioSeeder(
                 Title = setupCard.Title,
                 Description = setupCard.Description,
                 ColumnId = aliases.GetColumn(setupCard.ColumnId),
+                CategoryId = setupCard.CategoryId == null ? 0 : aliases.GetCategory(setupCard.CategoryId),
                 CreatorUserId = aliases.GetUser(setupCard.CreatorUserId),
                 AssignedUserId = setupCard.AssignedUserId == null
                     ? null

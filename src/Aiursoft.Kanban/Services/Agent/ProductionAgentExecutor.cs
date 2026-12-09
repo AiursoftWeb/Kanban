@@ -510,6 +510,10 @@ public class ProductionAgentExecutor(
             "DeleteColumn" => "Delete Column",
             "UpdateColumnStatus" => "Update Column Status",
             "MoveColumn" => "Move Column",
+            "CreateCategory" => "Create Category",
+            "RenameCategory" => "Rename Category",
+            "DeleteCategory" => "Delete Category",
+            "SetCardCategory" => "Set Card Category",
             "CreateCard" => "Create Card",
             "MoveCard" => "Move Card",
             "UpdateCardDetails" => "Update Card Details",
@@ -532,6 +536,7 @@ public class ProductionAgentExecutor(
             {
                 "columnId" => "Column",
                 "targetColumnId" => "Target Column",
+                "categoryId" => "Category",
                 "boardId" => "Board",
                 "cardId" => "Card",
                 "assignedUserId" => "Assignee",
@@ -582,8 +587,9 @@ public class ProductionAgentExecutor(
         var relevantTools = new HashSet<string>
         {
             "MoveCard", "UpdateCardDetails", "AssignCard", "UpdateCardPriority",
-            "DeleteCard", "AddLabel", "RemoveLabel",
+            "DeleteCard", "AddLabel", "RemoveLabel", "SetCardCategory",
             "MoveColumn", "RenameColumn", "DeleteColumn", "UpdateColumnStatus",
+            "CreateCategory", "RenameCategory", "DeleteCategory",
             "RenameBoard", "DeleteBoard",
             "BatchMoveCards"
         };
@@ -677,6 +683,19 @@ public class ProductionAgentExecutor(
                 if (label != null)
                 {
                     parts.Add($"Label \"{label.Name}\"");
+                }
+            }
+        }
+
+        // Resolve categoryId
+        if (args.TryGetValue("categoryId", out var catIdObj) && catIdObj != null)
+        {
+            if (int.TryParse(catIdObj.ToString(), out var catId) && catId > 0)
+            {
+                var category = await db.KanbanCategories.FindAsync(catId);
+                if (category != null)
+                {
+                    parts.Add($"Category \"{category.Name}\"");
                 }
             }
         }

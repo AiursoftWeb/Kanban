@@ -46,6 +46,23 @@ public class CategoryContextTests : TestBase
         Assert.AreEqual("Custom prompt", conversation.Messages[0].Content);
         var reminder = conversation.Messages.Single(m => m.Content != null && m.Content.Contains("Categories are distinct"));
         StringAssert.Contains(reminder.Content!, "Every card must have a category belonging to the same board");
+        StringAssert.Contains(reminder.Content!, "GetCategories");
+        StringAssert.Contains(reminder.Content!, "SetCardCategory");
+
+        // Verify system prompt {userContext} includes columns and categories for accessible current board
+        var defaultPromptConv = await (Task<AgentConversation>)create.Invoke(agent, [userId, boardId, "hello", null, null])!;
+        var systemContent = defaultPromptConv.Messages[0].Content!;
+        StringAssert.Contains(systemContent, "Columns in current board:");
+        StringAssert.Contains(systemContent, "\"Active\" (NotStarted)");
+        StringAssert.Contains(systemContent, "\"Done\" (Completed)");
+        StringAssert.Contains(systemContent, "Categories in current board:");
+        StringAssert.Contains(systemContent, $"#{categoryId} \"Context category\" (Default)");
+
+        // Verify inaccessible board context is not leaked into system prompt
+        var otherUserConv = await (Task<AgentConversation>)create.Invoke(agent, ["non-existent-user", boardId, "hello", null, null])!;
+        Assert.IsFalse(otherUserConv.Messages[0].Content!.Contains("Context board", StringComparison.Ordinal));
+        Assert.IsFalse(otherUserConv.Messages[0].Content!.Contains("Context category", StringComparison.Ordinal));
+
         var recent = conversation.Messages.Single(m => m.Content != null && m.Content.Contains("Recently active cards"));
         var assigned = conversation.Messages.Single(m => m.Content != null && m.Content.Contains("Cards assigned to you"));
         foreach (var message in new[] { recent.Content!, assigned.Content! })

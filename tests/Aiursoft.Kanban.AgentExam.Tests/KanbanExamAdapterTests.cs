@@ -16,6 +16,8 @@ public class KanbanExamAdapterTests
     private const string GetBoardById = "GetBoardById";
     private const string CreateCard = "CreateCard";
     private const string UpdateCardDetails = "UpdateCardDetails";
+    private const string CreateCategory = "CreateCategory";
+    private const string SetCardCategory = "SetCardCategory";
 
     [TestMethod]
     public async Task RunAsync_UsesWhitelistProductionToolAndStructuredSnapshot()
@@ -49,6 +51,63 @@ public class KanbanExamAdapterTests
         Assert.AreEqual(1, evidence.Steps[0].State.GetProperty("cardLabels").GetArrayLength());
         Assert.AreEqual(1, evidence.Steps[0].State.GetProperty("comments").GetArrayLength());
         Assert.AreEqual(2, evidence.Steps[0].State.GetProperty("subscriptions").GetArrayLength());
+        Assert.AreEqual(2, evidence.Steps[0].State.GetProperty("categories").GetArrayLength());
+        Assert.IsTrue(cards.All(card => !string.IsNullOrEmpty(card.GetProperty("categoryId").GetString())));
+        // Restricted whitelist should not instruct the model to invoke disabled category tools.
+        Assert.IsFalse(ContainsMessageText(model.Requests[0].Messages, "GetCategories"));
+        Assert.IsFalse(ContainsMessageText(model.Requests[0].Messages, "SetCardCategory"));
+    }
+
+    [TestMethod]
+    public async Task RunAsync_SeedsAndSnapshotsCategoriesAndCardCategoryChanges()
+    {
+        // Board seeding creates default categories #1 (board.main) and #2 (board.other);
+        // the custom Backend category for board.main is created as #3.
+        var model = new ScriptedModelClient(
+            ToolUseResponse("call-1", CreateCategory, new()
+            {
+                ["boardId"] = 1,
+                ["name"] = "Frontend"
+            }),
+            ToolUseResponse("call-2", SetCardCategory, new()
+            {
+                ["cardId"] = 1,
+                ["categoryId"] = 3
+            }),
+            TextResponse("Category updated."));
+        using var host = await CreateHostAsync(model, ToolSet(CreateCategory, SetCardCategory));
+        using var scope = host.Services.CreateScope();
+
+        var scenario = CreateScenario() with
+        {
+            Setup = CreateScenario().Setup with
+            {
+                Categories =
+                [
+                    new SetupCategory { Id = "category.main.default", BoardId = "board.main", Name = "General", IsDefault = true, Order = 0 },
+                    new SetupCategory { Id = "category.main.backend", BoardId = "board.main", Name = "Backend", IsDefault = false, Order = 1 }
+                ],
+                Cards =
+                [
+                    new SetupCard { Id = "card.main", ColumnId = "column.main", CategoryId = "category.main.default", Title = "Main card", CreatorUserId = "user.owner" },
+                    new SetupCard { Id = "card.other", ColumnId = "column.other", Title = "Other card", CreatorUserId = "user.other" }
+                ]
+            }
+        };
+
+        var evidence = await scope.ServiceProvider
+            .GetRequiredService<KanbanExamAdapter>()
+            .RunAsync(scenario);
+
+        Assert.IsTrue(evidence.Valid, evidence.Error);
+        Assert.IsTrue(ContainsMessageText(model.Requests[0].Messages, "SetCardCategory"));
+        Assert.IsFalse(ContainsMessageText(model.Requests[0].Messages, "GetCategories"));
+        var categories = evidence.Steps[0].State.GetProperty("categories").EnumerateArray().ToArray();
+        Assert.IsTrue(categories.Any(c => c.GetProperty("id").GetString() == "category.main.default" && c.GetProperty("name").GetString() == "General" && c.GetProperty("isDefault").GetBoolean()));
+        Assert.IsTrue(categories.Any(c => c.GetProperty("name").GetString() == "Frontend" && !c.GetProperty("isDefault").GetBoolean()));
+        var mainCard = evidence.Steps[0].State.GetProperty("cards").EnumerateArray().Single(c => c.GetProperty("id").GetString() == "card.main");
+        Assert.AreEqual("category.main.backend", mainCard.GetProperty("categoryId").GetString());
+        Assert.AreEqual("column.main", mainCard.GetProperty("columnId").GetString());
     }
 
     [TestMethod]
