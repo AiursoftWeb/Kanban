@@ -100,8 +100,6 @@ public class KanbanExamAdapterTests
             .RunAsync(scenario);
 
         Assert.IsTrue(evidence.Valid, evidence.Error);
-        Assert.IsTrue(ContainsMessageText(model.Requests[0].Messages, "SetCardCategory"));
-        Assert.IsFalse(ContainsMessageText(model.Requests[0].Messages, "GetCategories"));
         var categories = evidence.Steps[0].State.GetProperty("categories").EnumerateArray().ToArray();
         Assert.IsTrue(categories.Any(c => c.GetProperty("id").GetString() == "category.main.default" && c.GetProperty("name").GetString() == "General" && c.GetProperty("isDefault").GetBoolean()));
         Assert.IsTrue(categories.Any(c => c.GetProperty("name").GetString() == "Frontend" && !c.GetProperty("isDefault").GetBoolean()));

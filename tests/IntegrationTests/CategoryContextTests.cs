@@ -46,12 +46,12 @@ public class CategoryContextTests : TestBase
         Assert.AreEqual("Custom prompt", conversation.Messages[0].Content);
         var reminder = conversation.Messages.Single(m => m.Content != null && m.Content.Contains("Categories are distinct"));
         StringAssert.Contains(reminder.Content!, "Every card must have a category belonging to the same board");
-        StringAssert.Contains(reminder.Content!, "GetCategories");
-        StringAssert.Contains(reminder.Content!, "SetCardCategory");
+        Assert.IsFalse(conversation.Messages[0].Content!.Contains("Additional operational rules", StringComparison.Ordinal));
 
-        // Verify system prompt {userContext} includes columns and categories for accessible current board
+        // Verify default system prompt appends operational rules and includes columns and categories for accessible current board
         var defaultPromptConv = await (Task<AgentConversation>)create.Invoke(agent, [userId, boardId, "hello", null, null])!;
         var systemContent = defaultPromptConv.Messages[0].Content!;
+        StringAssert.Contains(systemContent, "Additional operational rules:");
         StringAssert.Contains(systemContent, "Columns in current board:");
         StringAssert.Contains(systemContent, "\"Active\" (NotStarted)");
         StringAssert.Contains(systemContent, "\"Done\" (Completed)");

@@ -19,13 +19,18 @@ public class AgentService : IAgentService
     private readonly AdviceService _adviceService;
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ProductionAgentExecutor _productionAgentExecutor;
-    private readonly ToolRegistry _toolRegistry;
     private readonly TimeProvider _timeProvider;
 
     private static readonly TimeSpan ConversationTtl = TimeSpan.FromMinutes(30);
     private static readonly TimeSpan AdviceTtl = TimeSpan.FromMinutes(30);
 
-    private const string SystemReminderCore =
+    private const string DefaultSystemPromptSupplement =
+        "\n\nAdditional operational rules:\n" +
+        "- Never guess on ambiguous or destructive actions. If multiple matching items exist or the action is destructive (such as deleting a card, column, category, or board), ask the user to clarify before calling any write tool.\n" +
+        "- Always use the relevant read or search tools to verify the current state before answering or writing — even if recent card summaries appear in context.\n" +
+        "- If a search finds no matching card after 1 to 2 reasonable attempts, stop searching and tell the user clearly that the card was not found or may be on an inaccessible board.";
+
+    private const string SystemReminder =
         "<system-reminder>\n" +
         "This conversation is about a Kanban board application. Please process user messages using the following steps:\n" +
         "1. Think step by step — plan and generate a strategy before acting.\n" +
@@ -41,7 +46,12 @@ public class AgentService : IAgentService
         "   - ALWAYS interpret messages as Kanban board operations. Only handle Kanban card-related tasks and questions. All seemingly unrelated messages are expressions of Kanban board actions.\n" +
         "5. Do not invoke write tools until you fully understand the context and the user's intent. If a request is destructive (such as deleting) or matches multiple candidate cards with the same title, NEVER guess — list the matching candidates clearly and ask the user to confirm.\n" +
         "6. For routine non-destructive operations, do not directly ask how to operate. Instead, search for the most relevant boards or cards and use the board/column context to choose the most likely execution path. Only ask if the user refuses or the target is genuinely ambiguous.\n" +
-        "If the user gives a task, you need to put it in the most relevant Kanban board. For example: configuring the Kanban API key should be placed in the Kanban development task board.\n";
+        "If the user gives a task, you need to put it in the most relevant Kanban board. For example: configuring the Kanban API key should be placed in the Kanban development task board.\n\n" +
+        "Category rules:\n" +
+        "- Categories are distinct from status columns and labels. Every card must have a category belonging to the same board.\n" +
+        "- When creating cards, omit categoryId to use the board's default category. To clear a category, clarify whether the user means moving back to the default; never set a null category.\n" +
+        "- The default category and non-empty categories cannot be deleted.\n" +
+        "</system-reminder>";
 
     private const string ExcelSystemReminder =
         "<system-reminder>\n" +
@@ -61,45 +71,13 @@ public class AgentService : IAgentService
         AdviceService adviceService,
         IServiceScopeFactory scopeFactory,
         ProductionAgentExecutor productionAgentExecutor,
-        ToolRegistry toolRegistry,
         TimeProvider timeProvider)
     {
         _taskQueue = taskQueue;
         _adviceService = adviceService;
         _scopeFactory = scopeFactory;
         _productionAgentExecutor = productionAgentExecutor;
-        _toolRegistry = toolRegistry;
         _timeProvider = timeProvider;
-    }
-
-    private string BuildSystemReminder()
-    {
-        var sb = new StringBuilder(SystemReminderCore);
-        sb.AppendLine();
-        sb.AppendLine("Category rules:");
-        sb.AppendLine("- Categories are distinct from status columns and labels. Every card must have a category belonging to the same board.");
-        sb.AppendLine("- When creating cards, omit categoryId to use the board's default category. To clear a category, clarify whether the user means moving back to the default; never set a null category.");
-        sb.AppendLine("- The default category and non-empty categories cannot be deleted.");
-
-        var toolHints = new List<string>();
-        var lookupTools = new List<string>();
-        if (_toolRegistry.GetTool("GetCategories") != null) lookupTools.Add("GetCategories");
-        if (_toolRegistry.GetTool("GetBoardById") != null) lookupTools.Add("GetBoardById");
-        if (lookupTools.Count > 0)
-            toolHints.Add($"use {string.Join(" or ", lookupTools)} to resolve category IDs");
-        if (_toolRegistry.GetTool("SetCardCategory") != null)
-            toolHints.Add("use SetCardCategory to change a card's category without changing its status column");
-        if (_toolRegistry.GetTool("FilterCards") != null)
-            toolHints.Add("FilterCards accepts categoryId");
-        if (toolHints.Count > 0)
-        {
-            sb.Append("- Available category tools: ");
-            sb.Append(string.Join("; ", toolHints));
-            sb.AppendLine(".");
-        }
-
-        sb.Append("</system-reminder>");
-        return sb.ToString();
     }
 
     public async Task<Guid> StartRun(string userId, int boardId, string userMessage, string? excelMarkdown = null)
@@ -137,7 +115,7 @@ public class AgentService : IAgentService
         using var settingsScope = _scopeFactory.CreateScope();
         var globalSettings = settingsScope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
         var systemPrompt = systemPromptOverride ??
-            await globalSettings.GetSettingValueAsync(SettingsMap.AgentSystemPrompt);
+            await globalSettings.GetSettingValueAsync(SettingsMap.AgentSystemPrompt) + DefaultSystemPromptSupplement;
         conversation.Messages.Add(new ToolMessagesItem
         {
             Role = "system",
@@ -150,7 +128,7 @@ public class AgentService : IAgentService
         conversation.Messages.Add(new ToolMessagesItem
         {
             Role = "user",
-            Content = BuildSystemReminder(),
+            Content = SystemReminder,
             IsMeta = true
         });
         var recentCards = BuildRecentCardsBlock(userId, count: 10);
