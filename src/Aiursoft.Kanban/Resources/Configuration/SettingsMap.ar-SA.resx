@@ -51,11 +51,17 @@
   <data name="Auto Set Planned Start Time" xml:space="preserve">
     <value>تعيين وقت البدء المخطط تلقائيًا</value>
   </data>
+  <data name="Background Task AI Model" xml:space="preserve">
+    <value>نموذج الذكاء الاصطناعي للمهام في الخلفية</value>
+  </data>
   <data name="Brand Home URL" xml:space="preserve">
     <value>عنوان URL الصفحة الرئيسية للعلامة التجارية</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>اسم العلامة التجارية</value>
+  </data>
+  <data name="Chat AI Model" xml:space="preserve">
+    <value>نموذج الذكاء الاصطناعي للمحادثة</value>
   </data>
   <data name="Due Date Advance Days" xml:space="preserve">
     <value>أيام الاستحقاق المسبقة</value>
@@ -107,6 +113,12 @@
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>رقم ترخيص ICP للمستخدمين في الصين القارية. اتركه فارغًا لإخفائه.</value>
+  </data>
+  <data name="The LLM model name used for Kanban background tasks (daily planning, daily summary, and weekly report generation), e.g. aiursoft-localization:latest. Leave empty to fall back to the Chat AI Model above." xml:space="preserve">
+    <value>اسم نموذج LLM المستخدم لمهام Kanban في الخلفية (التخطيط اليومي، الملخص اليومي، وتوليد التقرير الأسبوعي)، مثل aiursoft-localization:latest. اتركه فارغًا للعودة إلى نموذج Chat AI Model أعلاه.</value>
+  </data>
+  <data name="The LLM model name used for direct user chat with the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
+    <value>اسم نموذج LLM المستخدم للدردشة المباشرة مع المستخدم مع وكيل Kanban AI، على سبيل المثال aiursoft-instruct:latest أو claude-sonnet-4-5 أو deepseek-chat. يجب أن يكون متاحًا في نقطة نهاية Anthropic API المذكورة أعلاه.</value>
   </data>
   <data name="The LLM model name used for the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
     <value>اسم نموذج الذكاء الاصطناعي الكبير المستخدم في وكيل كانبان للذكاء الاصطناعي، على سبيل المثال aiursoft-instruct:latest أو claude-sonnet-4-5 أو deepseek-chat. يجب أن يكون متاحًا في نقطة نهاية واجهة برمجة تطبيقات Anthropic المذكورة أعلاه.</value>
