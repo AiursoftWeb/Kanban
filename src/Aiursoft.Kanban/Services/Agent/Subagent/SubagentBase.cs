@@ -41,6 +41,13 @@ public abstract class SubagentBase : ISubagent
     protected abstract int MaxIterations { get; }
 
     /// <summary>
+    /// Selects which configured LLM model profile this subagent uses.
+    /// Interactive subagents inherit <see cref="AgentModelProfile.Chat"/>, while background
+    /// report subagents override this to <see cref="AgentModelProfile.Background"/>.
+    /// </summary>
+    protected virtual AgentModelProfile ModelProfile => AgentModelProfile.Chat;
+
+    /// <summary>
     /// Optional concurrency limit. When not null, <see cref="ExecuteWithResultAsync"/> acquires this
     /// semaphore before running. Shared by daily subagents to cap parallel LLM API calls.
     /// </summary>
@@ -382,7 +389,7 @@ public abstract class SubagentBase : ISubagent
             var stopwatch = Stopwatch.StartNew();
             try
             {
-                var response = await _modelClient.SendAsync(systemPrompt, messages, tools, ct, maxTokens);
+                var response = await _modelClient.SendAsync(systemPrompt, messages, tools, ct, maxTokens, ModelProfile);
                 return (response, null, compactionAttempts);
             }
             catch (Exception ex) when (IsContextLengthError(ex))

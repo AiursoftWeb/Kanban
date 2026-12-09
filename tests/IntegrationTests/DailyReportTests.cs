@@ -822,7 +822,8 @@ public class DailyReportTests : TestBase
             List<ClaudeMessage> messages,
             List<ClaudeTool>? tools,
             CancellationToken cancellationToken = default,
-            int maxTokens = 4096) =>
+            int maxTokens = 4096,
+            AgentModelProfile modelProfile = AgentModelProfile.Chat) =>
             Task.FromResult(responder());
     }
 
@@ -833,7 +834,8 @@ public class DailyReportTests : TestBase
             List<ClaudeMessage> messages,
             List<ClaudeTool>? tools,
             CancellationToken cancellationToken = default,
-            int maxTokens = 4096) =>
+            int maxTokens = 4096,
+            AgentModelProfile modelProfile = AgentModelProfile.Chat) =>
             Task.FromResult(responder(messages));
     }
 }

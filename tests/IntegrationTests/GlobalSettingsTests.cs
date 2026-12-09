@@ -1,9 +1,12 @@
 using System.Globalization;
 using System.Net;
+using System.Text;
+using System.Text.Json;
 using Aiursoft.DbTools;
 using Aiursoft.Kanban.Configuration;
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Services;
+using Aiursoft.Kanban.Services.Agent;
 using Aiursoft.Kanban.Services.FileStorage;
 using Microsoft.EntityFrameworkCore;
 using static Aiursoft.WebTools.Extends;
@@ -207,6 +210,8 @@ public class GlobalSettingsTests : TestBase
         var settingsHtml = await settingsResponse.Content.ReadAsStringAsync();
         Assert.Contains("Global Settings", settingsHtml);
         Assert.Contains(SettingsMap.AllowUserAdjustNickname, settingsHtml);
+        Assert.Contains(SettingsMap.AnthropicModel, settingsHtml);
+        Assert.Contains(SettingsMap.AnthropicBackgroundModel, settingsHtml);
         Assert.Contains(SettingsMap.AutoSetDueDate, settingsHtml);
         Assert.Contains(SettingsMap.DueDateAdvanceDays, settingsHtml);
 
@@ -383,6 +388,113 @@ public class GlobalSettingsTests : TestBase
         finally
         {
             Environment.SetEnvironmentVariable($"GlobalSettings__{SettingsMap.BrandName}", null);
+        }
+    }
+
+    [TestMethod]
+    public async Task AnthropicModelSettings_ResolveChatAndBackgroundWithFallback()
+    {
+        using var scope = Server!.Services.CreateScope();
+        var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+        var configuration = scope.ServiceProvider.GetRequiredService<IConfiguration>();
+        var cache = scope.ServiceProvider.GetRequiredService<Microsoft.Extensions.Caching.Memory.IMemoryCache>();
+
+        try
+        {
+            // Defaults: Chat uses aiursoft-instruct:latest, Background falls back to Chat when empty
+            Assert.AreEqual("aiursoft-instruct:latest", await settings.GetAnthropicModelAsync());
+            Assert.AreEqual("aiursoft-instruct:latest", await settings.GetAnthropicModelAsync(AgentModelProfile.Background));
+
+            // Whitespace background model still falls back to Chat model
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicBackgroundModel, "   ");
+            Assert.AreEqual("aiursoft-instruct:latest", await settings.GetAnthropicModelAsync(AgentModelProfile.Background));
+
+            // Explicit separate chat and background models (trimmed)
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicModel, " aiursoft-instruct:latest ");
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicBackgroundModel, " aiursoft-localization:latest ");
+            Assert.AreEqual("aiursoft-instruct:latest", await settings.GetAnthropicModelAsync());
+            Assert.AreEqual("aiursoft-localization:latest", await settings.GetAnthropicModelAsync(AgentModelProfile.Background));
+
+            // Configuration override for background model takes precedence
+            configuration[$"GlobalSettings:{SettingsMap.AnthropicBackgroundModel}"] = "override-bg-model:latest";
+            cache.Remove($"global-setting-{SettingsMap.AnthropicBackgroundModel}");
+            Assert.AreEqual("override-bg-model:latest", await settings.GetAnthropicModelAsync(AgentModelProfile.Background));
+            Assert.AreEqual("aiursoft-instruct:latest", await settings.GetAnthropicModelAsync());
+        }
+        finally
+        {
+            configuration[$"GlobalSettings:{SettingsMap.AnthropicBackgroundModel}"] = null;
+            cache.Remove($"global-setting-{SettingsMap.AnthropicBackgroundModel}");
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicModel, "aiursoft-instruct:latest");
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicBackgroundModel, "");
+        }
+    }
+
+    [TestMethod]
+    public async Task ClaudeClient_SendsConfiguredModelPerProfileAndFallsBackWhenBackgroundEmpty()
+    {
+        using var scope = Server!.Services.CreateScope();
+        var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+        var scopeFactory = Server.Services.GetRequiredService<IServiceScopeFactory>();
+        var logger = Server.Services.GetRequiredService<ILogger<ClaudeClient>>();
+
+        var capturedModels = new List<string>();
+        using var handler = new RecordingAnthropicHttpMessageHandler(body =>
+        {
+            using var doc = JsonDocument.Parse(body);
+            capturedModels.Add(doc.RootElement.GetProperty("model").GetString() ?? string.Empty);
+        });
+        using var httpClient = new HttpClient(handler);
+        var claudeClient = new ClaudeClient(scopeFactory, logger, httpClient);
+
+        try
+        {
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicChatEndpoint, "https://ollama.example.test/v1/messages");
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicModel, "aiursoft-instruct:latest");
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicBackgroundModel, "");
+
+            await claudeClient.SendAsync("sys", [ClaudeMessage.User("hello")], tools: null);
+            await claudeClient.SendAsync("sys", [ClaudeMessage.User("daily")], tools: null, modelProfile: AgentModelProfile.Background);
+
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicBackgroundModel, "aiursoft-localization:latest");
+
+            await claudeClient.SendAsync("sys", [ClaudeMessage.User("hello again")], tools: null);
+            await claudeClient.SendAsync("sys", [ClaudeMessage.User("weekly")], tools: null, modelProfile: AgentModelProfile.Background);
+
+            CollectionAssert.AreEqual(
+                new[]
+                {
+                    "aiursoft-instruct:latest",
+                    "aiursoft-instruct:latest",
+                    "aiursoft-instruct:latest",
+                    "aiursoft-localization:latest"
+                },
+                capturedModels);
+        }
+        finally
+        {
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicChatEndpoint, "");
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicModel, "aiursoft-instruct:latest");
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicBackgroundModel, "");
+        }
+    }
+
+    private sealed class RecordingAnthropicHttpMessageHandler(Action<string> onRequestBody) : HttpMessageHandler
+    {
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var body = request.Content == null
+                ? string.Empty
+                : await request.Content.ReadAsStringAsync(cancellationToken);
+            onRequestBody(body);
+
+            return new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(
+                    """{"id":"msg_test","type":"message","role":"assistant","stop_reason":"end_turn","content":[{"type":"text","text":"ok"}]}""",
+                    Encoding.UTF8,
+                    "application/json")
+            };
         }
     }
 }

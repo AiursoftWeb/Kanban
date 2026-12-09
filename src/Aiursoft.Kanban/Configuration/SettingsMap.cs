@@ -14,6 +14,7 @@ public class SettingsMap
     public const string DummyChoice = "DummyChoice";
     public const string AnthropicChatEndpoint = "AnthropicChatEndpoint";
     public const string AnthropicModel = "AnthropicModel";
+    public const string AnthropicBackgroundModel = "AnthropicBackgroundModel";
     public const string AnthropicApiToken = "AnthropicApiToken";
     public const string AgentSystemPrompt = "AgentSystemPrompt";
     public const string AutoSetDueDate = "AutoSetDueDate";
@@ -107,7 +108,7 @@ public class SettingsMap
                 { "B", "Option B" }
             }
         },
-        // ── AI: Anthropic Agent (4 settings) ──────────────────────────────────────
+        // ── AI: Anthropic Agent (5 settings) ──────────────────────────────────────
         new GlobalSettingDefinition
         {
             Key = AnthropicChatEndpoint,
@@ -119,10 +120,18 @@ public class SettingsMap
         new GlobalSettingDefinition
         {
             Key = AnthropicModel,
-            Name = Localizer["AI Model"],
-            Description = Localizer["The LLM model name used for the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above."],
+            Name = Localizer["Chat AI Model"],
+            Description = Localizer["The LLM model name used for direct user chat with the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above."],
             Type = SettingType.Text,
             DefaultValue = "aiursoft-instruct:latest"
+        },
+        new GlobalSettingDefinition
+        {
+            Key = AnthropicBackgroundModel,
+            Name = Localizer["Background Task AI Model"],
+            Description = Localizer["The LLM model name used for Kanban background tasks (daily planning, daily summary, and weekly report generation), e.g. aiursoft-localization:latest. Leave empty to fall back to the Chat AI Model above."],
+            Type = SettingType.Text,
+            DefaultValue = ""
         },
         new GlobalSettingDefinition
         {

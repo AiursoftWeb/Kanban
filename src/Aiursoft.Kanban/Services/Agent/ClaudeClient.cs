@@ -18,10 +18,15 @@ public class ClaudeClient : IAgentModelClient, ISingletonDependency
     };
 
     public ClaudeClient(IServiceScopeFactory scopeFactory, ILogger<ClaudeClient> logger)
+        : this(scopeFactory, logger, new HttpClient { Timeout = TimeSpan.FromMinutes(3) })
+    {
+    }
+
+    internal ClaudeClient(IServiceScopeFactory scopeFactory, ILogger<ClaudeClient> logger, HttpClient httpClient)
     {
         _scopeFactory = scopeFactory;
         _logger = logger;
-        _http = new HttpClient { Timeout = TimeSpan.FromMinutes(3) };
+        _http = httpClient;
     }
 
     public async Task<ClaudeResponse> SendAsync(
@@ -29,13 +34,14 @@ public class ClaudeClient : IAgentModelClient, ISingletonDependency
         List<ClaudeMessage> messages,
         List<ClaudeTool>? tools,
         CancellationToken ct = default,
-        int maxTokens = 4096)
+        int maxTokens = 4096,
+        AgentModelProfile modelProfile = AgentModelProfile.Chat)
     {
         // Resolve per-call so settings changes take effect without restart
         using var scope = _scopeFactory.CreateScope();
         var globalSettings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
         var endpoint = await globalSettings.GetSettingValueAsync(SettingsMap.AnthropicChatEndpoint);
-        var model = await globalSettings.GetSettingValueAsync(SettingsMap.AnthropicModel);
+        var model = await globalSettings.GetAnthropicModelAsync(modelProfile);
         var token = await globalSettings.GetSettingValueAsync(SettingsMap.AnthropicApiToken);
 
         if (string.IsNullOrWhiteSpace(endpoint))
@@ -53,7 +59,7 @@ public class ClaudeClient : IAgentModelClient, ISingletonDependency
         };
 
         var json = JsonSerializer.Serialize(request, JsonOptions);
-        _logger.LogDebug("Claude request: {Json}", json);
+        _logger.LogDebug("Claude request ({ModelProfile}): {Json}", modelProfile, json);
 
         var httpRequest = new HttpRequestMessage(HttpMethod.Post, endpoint)
         {
