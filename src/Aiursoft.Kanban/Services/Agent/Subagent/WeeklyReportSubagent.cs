@@ -75,6 +75,8 @@ public class WeeklyReportSubagent : SubagentBase, ISingletonDependency
 
     protected override int MaxIterations => 6;
 
+    protected override AgentModelProfile ModelProfile => AgentModelProfile.Background;
+
     protected override SemaphoreSlim ConcurrencyLimit => DailySubagentSemaphore;
 
     public WeeklyReportSubagent(

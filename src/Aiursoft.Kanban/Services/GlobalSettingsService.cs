@@ -3,6 +3,7 @@ using Aiursoft.Scanner.Abstractions;
 using Aiursoft.Kanban.Configuration;
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Models;
+using Aiursoft.Kanban.Services.Agent;
 using Aiursoft.Kanban.Services.FileStorage;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
@@ -79,6 +80,21 @@ public class GlobalSettingsService(
         var model = await GetSettingValueAsync(SettingsMap.EmbeddingModel);
 
         return enableAiSearch && !string.IsNullOrWhiteSpace(instance) && !string.IsNullOrWhiteSpace(model);
+    }
+
+    public async Task<string> GetAnthropicModelAsync(AgentModelProfile profile = AgentModelProfile.Chat)
+    {
+        if (profile == AgentModelProfile.Background)
+        {
+            var backgroundModel = await GetSettingValueAsync(SettingsMap.AnthropicBackgroundModel);
+            if (!string.IsNullOrWhiteSpace(backgroundModel))
+            {
+                return backgroundModel.Trim();
+            }
+        }
+
+        var chatModel = await GetSettingValueAsync(SettingsMap.AnthropicModel);
+        return chatModel.Trim();
     }
 
     public async Task<string> GetEmbeddingEndpointAsync()

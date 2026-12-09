@@ -253,15 +253,58 @@ public class SubagentForcedSummaryTests : TestBase
         protected override int MaxIterations => 2;
     }
 
+    [TestMethod]
+    public async Task Subagents_SelectChatProfileForInteractiveAndBackgroundProfileForReports()
+    {
+        var (email, _) = await RegisterAndLoginAsync();
+        var userId = GetUserIdByEmail(email);
+
+        using var scope = Server!.Services.CreateScope();
+        var toolRegistry = scope.ServiceProvider.GetRequiredService<ToolRegistry>();
+        var loggerFactory = scope.ServiceProvider.GetRequiredService<ILoggerFactory>();
+
+        var client = new FullInspectingModelClient((_, _, _) => new ClaudeResponse
+        {
+            StopReason = "end_turn",
+            Content = [ClaudeContentBlock.TextBlock("Done.")]
+        });
+
+        var taskPlanning = new TaskPlanningSubagent(toolRegistry, client, Server.Services, loggerFactory);
+        var dailyPlanning = new DailyPlanningSubagent(toolRegistry, client, Server.Services, loggerFactory);
+        var dailySummary = new DailySummarySubagent(toolRegistry, client, Server.Services, loggerFactory);
+        var weeklyReport = new WeeklyReportSubagent(toolRegistry, client, Server.Services, loggerFactory);
+
+        Assert.IsTrue((await taskPlanning.ExecuteWithResultAsync(userId, "Plan task.", CancellationToken.None)).Succeeded);
+        Assert.IsTrue((await dailyPlanning.ExecuteWithResultAsync(userId, "Plan day.", CancellationToken.None)).Succeeded);
+        Assert.IsTrue((await dailySummary.ExecuteWithResultAsync(userId, "Summarize day.", CancellationToken.None)).Succeeded);
+        Assert.IsTrue((await weeklyReport.ExecuteWithResultAsync(userId, "Summarize week.", CancellationToken.None)).Succeeded);
+
+        CollectionAssert.AreEqual(
+            new[]
+            {
+                AgentModelProfile.Chat,
+                AgentModelProfile.Background,
+                AgentModelProfile.Background,
+                AgentModelProfile.Background
+            },
+            client.ObservedProfiles);
+    }
+
     private sealed class FullInspectingModelClient(
         Func<string, List<ClaudeMessage>, List<ClaudeTool>?, ClaudeResponse> responder) : IAgentModelClient
     {
+        public List<AgentModelProfile> ObservedProfiles { get; } = [];
+
         public Task<ClaudeResponse> SendAsync(
             string systemPrompt,
             List<ClaudeMessage> messages,
             List<ClaudeTool>? tools,
             CancellationToken cancellationToken = default,
-            int maxTokens = 4096) =>
-            Task.FromResult(responder(systemPrompt, messages, tools));
+            int maxTokens = 4096,
+            AgentModelProfile modelProfile = AgentModelProfile.Chat)
+        {
+            ObservedProfiles.Add(modelProfile);
+            return Task.FromResult(responder(systemPrompt, messages, tools));
+        }
     }
 }

@@ -301,7 +301,8 @@ public class KanbanExamAdapterTests
             List<ClaudeMessage> messages,
             List<ClaudeTool>? tools,
             CancellationToken cancellationToken = default,
-            int maxTokens = 4096)
+            int maxTokens = 4096,
+            AgentModelProfile modelProfile = AgentModelProfile.Chat)
         {
             Requests.Add(new ModelRequest(messages, tools ?? []));
             cancellationToken.ThrowIfCancellationRequested();

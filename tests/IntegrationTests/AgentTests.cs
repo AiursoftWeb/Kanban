@@ -271,7 +271,8 @@ public class AgentTests : TestBase
 
     private sealed record AgentModelRequest(
         List<ClaudeMessage> Messages,
-        List<ClaudeTool> Tools);
+        List<ClaudeTool> Tools,
+        AgentModelProfile ModelProfile);
 
     private sealed class ScriptedAgentModelClient(params object[] scriptedResults) : IAgentModelClient
     {
@@ -285,11 +286,13 @@ public class AgentTests : TestBase
             List<ClaudeMessage> messages,
             List<ClaudeTool>? tools,
             CancellationToken cancellationToken = default,
-            int maxTokens = 4096)
+            int maxTokens = 4096,
+            AgentModelProfile modelProfile = AgentModelProfile.Chat)
         {
             Requests.Add(new AgentModelRequest(
                 messages,
-                tools ?? []));
+                tools ?? [],
+                modelProfile));
             CancellationTokens.Add(cancellationToken);
 
             if (_scriptedResults.Count == 0)
@@ -401,6 +404,7 @@ public class AgentTests : TestBase
         Assert.AreEqual("Direct completed", result.Conversation.Messages.Last().Content);
         Assert.AreEqual(fixedTime.UtcDateTime, result.Conversation.LastActivity);
         Assert.AreEqual(0, result.ToolTraces.Count);
+        Assert.AreEqual(AgentModelProfile.Chat, modelClient.Requests.Single().ModelProfile);
         Assert.IsNull(service.GetConversation(result.Conversation.Id),
             "Direct execution must not add conversations to the Web conversation store.");
     }

@@ -42,7 +42,8 @@ public sealed class CandidateModelClient : IAgentModelClient, IDisposable
         List<ClaudeMessage> messages,
         List<ClaudeTool>? tools,
         CancellationToken cancellationToken = default,
-        int maxTokens = 4096)
+        int maxTokens = 4096,
+        AgentModelProfile modelProfile = AgentModelProfile.Chat)
     {
         var body = JsonSerializer.Serialize(new ClaudeRequest
         {
