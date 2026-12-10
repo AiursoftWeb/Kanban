@@ -100,7 +100,7 @@ public static class GitMetadataResolver
             var output = process.StandardOutput.ReadToEnd();
             if (!process.WaitForExit(2000))
             {
-                try { process.Kill(entireProcessTree: true); } catch { }
+                process.Kill(entireProcessTree: true);
                 return null;
             }
             return process.ExitCode == 0 ? output.Trim() : null;
