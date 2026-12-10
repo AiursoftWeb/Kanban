@@ -219,14 +219,18 @@ public class ExamOrchestratorTests
                 new AssertionEvaluator(),
                 writer,
                 _ => new HttpClient(handler, false),
-                new TestTimeProvider(DateTimeOffset.Parse("2026-08-26T11:52:30Z", CultureInfo.InvariantCulture)))
+                new TestTimeProvider(DateTimeOffset.Parse("2026-08-26T11:52:30Z", CultureInfo.InvariantCulture)),
+                () => new GitMetadata("1808a74acb2705f23913884ae548dc7953e65fce", "master", true))
                 .RunAsync(loaded);
 
             var run = writer.Reports.Single().Candidates.Single();
             Assert.AreEqual(0, result.ExitCode);
             Assert.AreEqual(
-                Path.Combine(output, "2026-08-26-115230"),
+                Path.Combine(output, "2026-08-26-115230-1808a74-dirty"),
                 result.OutputDirectory);
+            Assert.AreEqual("1808a74acb2705f23913884ae548dc7953e65fce", writer.Reports.Single().Git?.Commit);
+            Assert.AreEqual("master", writer.Summary?.Git?.Branch);
+            Assert.AreEqual(true, writer.Summary?.Git?.Dirty);
             Assert.AreEqual(
                 Path.Combine(result.OutputDirectory, "candidate-one", "repetition-1"),
                 writer.ReportDirectories.Single());
@@ -274,7 +278,8 @@ public class ExamOrchestratorTests
                 new AssertionEvaluator(),
                 writer,
                 _ => new HttpClient(handler, false),
-                new TestTimeProvider(DateTimeOffset.Parse("2026-08-26T11:52:30Z", CultureInfo.InvariantCulture)))
+                new TestTimeProvider(DateTimeOffset.Parse("2026-08-26T11:52:30Z", CultureInfo.InvariantCulture)),
+                () => null)
                 .RunAsync(Loaded(output, candidate, null));
 
             Assert.AreEqual(
@@ -310,13 +315,15 @@ public class ExamOrchestratorTests
                 new AssertionEvaluator(),
                 new RecordingWriter(),
                 _ => new HttpClient(new FailureHandler()),
-                timeProvider);
+                timeProvider,
+                () => null);
             var second = new ExamOrchestrator(
                 new FakeScenarioLoader([scenario]),
                 new AssertionEvaluator(),
                 new RecordingWriter(),
                 _ => new HttpClient(new FailureHandler()),
-                timeProvider);
+                timeProvider,
+                () => null);
 
             var results = await Task.WhenAll(
                 first.RunAsync(loaded),
@@ -378,6 +385,8 @@ public class ExamOrchestratorTests
             Assert.IsNotNull(writer.Summary);
             Assert.AreEqual(2, writer.Summary.Candidates.Single().IncompleteRuns);
             Assert.AreEqual(4, writer.Summary.Candidates.Single().InvalidScenarios);
+            Assert.IsNotNull(writer.Summary.Git);
+            Assert.IsGreaterThanOrEqualTo(7, writer.Summary.Git.Commit.Length);
         }
         finally
         {

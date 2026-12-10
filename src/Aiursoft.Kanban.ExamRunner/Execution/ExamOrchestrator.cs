@@ -24,7 +24,8 @@ public sealed class ExamOrchestrator(
     IAssertionEvaluator? evaluator = null,
     IReportWriter? reportWriter = null,
     Func<LoadedCandidate, HttpClient?>? httpClientFactory = null,
-    TimeProvider? timeProvider = null)
+    TimeProvider? timeProvider = null,
+    Func<GitMetadata?>? gitMetadataProvider = null)
 {
     private readonly IScenarioLoader scenarioLoader = scenarioLoader ?? new ScenarioLoader(
         ToolRegistry.GetRegisteredToolNames().ToHashSet(StringComparer.Ordinal));
@@ -33,6 +34,8 @@ public sealed class ExamOrchestrator(
     private readonly Func<LoadedCandidate, HttpClient?> httpClientFactory =
         httpClientFactory ?? (_ => null);
     private readonly TimeProvider timeProvider = timeProvider ?? TimeProvider.System;
+    private readonly Func<GitMetadata?> gitMetadataProvider =
+        gitMetadataProvider ?? GitMetadataResolver.Resolve;
 
     public async Task<ExamExecutionResult> RunAsync(
         LoadedExamConfiguration loaded,
@@ -56,7 +59,8 @@ public sealed class ExamOrchestrator(
             }
         }
         var startedAt = timeProvider.GetUtcNow();
-        var outputDirectory = ReserveRunDirectory(loaded.OutputDirectory, startedAt);
+        var gitMetadata = gitMetadataProvider();
+        var outputDirectory = ReserveRunDirectory(loaded.OutputDirectory, startedAt, gitMetadata);
         var allRuns = new List<CandidateReport>();
 
         foreach (var loadedCandidate in loaded.Candidates)
@@ -94,7 +98,7 @@ public sealed class ExamOrchestrator(
                     candidate.Id,
                     $"repetition-{repetition}");
                 await reportWriter.WriteAsync(
-                    new ExamReport("1.0", startedAt, scenarioHash, [report]),
+                    new ExamReport("1.0", startedAt, scenarioHash, [report], gitMetadata),
                     runDirectory,
                     cancellationToken);
             }
@@ -104,7 +108,8 @@ public sealed class ExamOrchestrator(
             "1.0",
             startedAt,
             scenarioHash,
-            loaded.Candidates.Select(candidate => BuildSummary(candidate, allRuns)).ToArray());
+            loaded.Candidates.Select(candidate => BuildSummary(candidate, allRuns)).ToArray(),
+            gitMetadata);
         await reportWriter.WriteSummaryAsync(summary, outputDirectory, cancellationToken);
         var failed = summary.Candidates.Any(candidate =>
             candidate.IncompleteRuns > 0 ||
@@ -114,12 +119,15 @@ public sealed class ExamOrchestrator(
 
     private static string ReserveRunDirectory(
         string outputRoot,
-        DateTimeOffset startedAt)
+        DateTimeOffset startedAt,
+        GitMetadata? gitMetadata)
     {
         Directory.CreateDirectory(outputRoot);
         var timestamp = startedAt.UtcDateTime.ToString(
             "yyyy-MM-dd-HHmmss",
             CultureInfo.InvariantCulture);
+        var gitSuffix = GitMetadataResolver.FormatDirectorySuffix(gitMetadata);
+        var baseDirectoryName = gitSuffix != null ? $"{timestamp}-{gitSuffix}" : timestamp;
         var temporaryDirectory = ExamValidation.ResolveContainedPath(
             outputRoot,
             $".run-{Guid.NewGuid():N}");
@@ -129,8 +137,8 @@ public sealed class ExamOrchestrator(
             for (var suffix = 0; ; suffix++)
             {
                 var directoryName = suffix == 0
-                    ? timestamp
-                    : $"{timestamp}-{suffix:00}";
+                    ? baseDirectoryName
+                    : $"{baseDirectoryName}-{suffix:00}";
                 var runDirectory = ExamValidation.ResolveContainedPath(
                     outputRoot,
                     directoryName);

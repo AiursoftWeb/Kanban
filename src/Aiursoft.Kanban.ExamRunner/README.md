@@ -95,13 +95,13 @@ The prompt body is not serialized into a report; reports contain its SHA-256 has
 Each invocation reserves a UTC timestamped directory and writes:
 
 ```text
-<output>/<yyyy-MM-dd-HHmmss[-NN]>/<candidate-id>/repetition-N/report.json
-<output>/<yyyy-MM-dd-HHmmss[-NN]>/<candidate-id>/repetition-N/report.html
-<output>/<yyyy-MM-dd-HHmmss[-NN]>/summary.json
-<output>/<yyyy-MM-dd-HHmmss[-NN]>/summary.html
+<output>/<yyyy-MM-dd-HHmmss[-<short-sha>][-dirty][-NN]>/<candidate-id>/repetition-N/report.json
+<output>/<yyyy-MM-dd-HHmmss[-<short-sha>][-dirty][-NN]>/<candidate-id>/repetition-N/report.html
+<output>/<yyyy-MM-dd-HHmmss[-<short-sha>][-dirty][-NN]>/summary.json
+<output>/<yyyy-MM-dd-HHmmss[-<short-sha>][-dirty][-NN]>/summary.html
 ```
 
-The timestamp uses UTC. If another current or historical run already owns the same second, the Runner adds `-01`, `-02`, and so on rather than overwriting it. `outputDirectory` remains the configuration-relative report root, while the CLI prints the concrete directory reserved for the current invocation.
+The timestamp uses UTC, followed by the 7-character Git commit SHA (and `-dirty` when the working tree has uncommitted changes) when Git metadata is available. Full Git commit, branch, and dirty status are also recorded in `report.json`, `summary.json`, and the HTML headers. If another current or historical run already owns the same directory name, the Runner adds `-01`, `-02`, and so on rather than overwriting it. `outputDirectory` remains the configuration-relative report root, while the CLI prints the concrete directory reserved for the current invocation.
 
 A scenario infrastructure, model, setup, timeout, or adapter failure becomes an invalid zero-score scenario; later scenarios, repetitions, and candidates continue, and reports are still produced.
 

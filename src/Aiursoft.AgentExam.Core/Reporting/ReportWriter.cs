@@ -62,7 +62,7 @@ public sealed class ReportWriter : IReportWriter
             "td,th{border:1px solid #ccc;padding:.5rem}" +
             ".pass{color:green}.fail{color:#b00}</style></head><body>" +
             "<h1>Agent Exam Report</h1>");
-        html.Append(CultureInfo.InvariantCulture, $"<p>Schema: {Encode(report.SchemaVersion)} | Started: {Encode(report.StartedAt)} | Scenario hash: {Encode(report.ScenarioHash)}</p>");
+        html.Append(CultureInfo.InvariantCulture, $"<p>Schema: {Encode(report.SchemaVersion)} | Started: {Encode(report.StartedAt)} | Scenario hash: {Encode(report.ScenarioHash)}{FormatGitHtml(report.Git)}</p>");
         foreach (var candidate in report.Candidates)
         {
             html.Append(CultureInfo.InvariantCulture, $"<h2>{Encode(candidate.Id)} — {candidate.Score.Total:F1}/100</h2>");
@@ -92,7 +92,7 @@ public sealed class ReportWriter : IReportWriter
             "table{border-collapse:collapse;width:100%}" +
             "td,th{border:1px solid #ccc;padding:.5rem}</style></head><body>" +
             "<h1>Agent Exam Summary</h1>");
-        html.Append(CultureInfo.InvariantCulture, $"<p>Schema: {Encode(report.SchemaVersion)} | Started: {Encode(report.StartedAt)} | Scenario hash: {Encode(report.ScenarioHash)}</p>");
+        html.Append(CultureInfo.InvariantCulture, $"<p>Schema: {Encode(report.SchemaVersion)} | Started: {Encode(report.StartedAt)} | Scenario hash: {Encode(report.ScenarioHash)}{FormatGitHtml(report.Git)}</p>");
         foreach (var candidate in report.Candidates)
         {
             html.Append(CultureInfo.InvariantCulture, $"<h2>{Encode(candidate.Id)} — {candidate.Mean:F1}/100</h2>");
@@ -137,6 +137,18 @@ public sealed class ReportWriter : IReportWriter
             html.Append("</ul></li>");
         }
         html.Append("</ul></li>");
+    }
+
+    private static string FormatGitHtml(GitMetadata? git)
+    {
+        if (git == null || string.IsNullOrWhiteSpace(git.Commit))
+        {
+            return string.Empty;
+        }
+        var shortSha = git.Commit.Length > 7 ? git.Commit[..7] : git.Commit;
+        var dirtySuffix = git.Dirty == true ? "-dirty" : string.Empty;
+        var branchSuffix = string.IsNullOrWhiteSpace(git.Branch) ? string.Empty : $" ({git.Branch})";
+        return $" | Commit: <span title=\"{Encode(git.Commit)}\">{Encode(shortSha + dirtySuffix)}</span>{Encode(branchSuffix)}";
     }
 
     private static string Encode(object value) =>

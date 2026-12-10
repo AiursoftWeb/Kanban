@@ -327,15 +327,19 @@ public class ReportWriterTests
                 "model<script>",
                 "production",
                 "prompt-hash",
-                new CandidateScore(0, false, [], []))]);
+                new CandidateScore(0, false, [], []))],
+            new GitMetadata("1808a74acb2705f23913884ae548dc7953e65fce", "feature/<tag>", true));
 
         await new ReportWriter().WriteAsync(report, output);
 
         var json = await File.ReadAllTextAsync(Path.Combine(output, "report.json"));
         var html = await File.ReadAllTextAsync(Path.Combine(output, "report.html"));
         Assert.IsFalse(json.Contains("api-key-secret", StringComparison.Ordinal));
+        StringAssert.Contains(json, "1808a74acb2705f23913884ae548dc7953e65fce");
         StringAssert.Contains(html, "model&lt;script&gt;");
         Assert.IsFalse(html.Contains("model<script>", StringComparison.Ordinal));
+        StringAssert.Contains(html, "1808a74-dirty");
+        StringAssert.Contains(html, "feature/&lt;tag&gt;");
     }
 
     [TestMethod]

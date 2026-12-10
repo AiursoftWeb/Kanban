@@ -253,11 +253,17 @@ public sealed record ExamCandidate
     public int Repetitions { get; init; } = 1;
 }
 
+public sealed record GitMetadata(
+    string Commit,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Branch = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Dirty = null);
+
 public sealed record ExamReport(
     string SchemaVersion,
     DateTimeOffset StartedAt,
     string ScenarioHash,
-    IReadOnlyList<CandidateReport> Candidates);
+    IReadOnlyList<CandidateReport> Candidates,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] GitMetadata? Git = null);
 
 public sealed record CandidateReport(
     string Id,
@@ -271,7 +277,8 @@ public sealed record ExamSummaryReport(
     string SchemaVersion,
     DateTimeOffset StartedAt,
     string ScenarioHash,
-    IReadOnlyList<CandidateSummary> Candidates);
+    IReadOnlyList<CandidateSummary> Candidates,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] GitMetadata? Git = null);
 
 public sealed record CandidateSummary(
     string Id,
