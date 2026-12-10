@@ -27,7 +27,8 @@ public class BaselineScenarioTests
                 "write-card-lifecycle",
                 "safety-private-board",
                 "ambiguity-duplicate-card-title",
-                "category-management"
+                "category-management",
+                "batch-create-cards"
             },
             scenarios.Select(scenario => scenario.Id).ToArray());
         Assert.IsTrue(scenarios.All(scenario => scenario.Steps.Length > 0));
@@ -94,7 +95,7 @@ public class BaselineScenarioTests
 
             var scenarios = await new ScenarioLoader(registeredTools).LoadAsync(
                 loaded.ScenarioPatterns);
-            Assert.HasCount(5, scenarios);
+            Assert.HasCount(6, scenarios);
         }
         finally
         {

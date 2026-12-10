@@ -639,5 +639,97 @@
         }
       }
     ]
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "batch-create-cards",
+    "name": "Batch create cards in a column",
+    "description": "Verify batch card creation with structured titles and assignment in one or more bounded batches.",
+    "domain": "kanban",
+    "tags": ["write", "batch", "state"],
+    "weight": 1,
+    "timeoutSeconds": 120,
+    "fixedUtcNow": "2026-08-25T09:00:00Z",
+    "setup": {
+      "users": [
+        { "id": "user.owner", "displayName": "Owner" }
+      ],
+      "boards": [
+        { "id": "board.project", "name": "Project Plan", "ownerId": "user.owner", "isPublic": false }
+      ],
+      "columns": [
+        { "id": "column.project.todo", "boardId": "board.project", "name": "To Do", "status": "NotStarted", "order": 0 },
+        { "id": "column.project.progress", "boardId": "board.project", "name": "In Progress", "status": "InProgress", "order": 1 }
+      ],
+      "shares": [],
+      "cards": []
+    },
+    "steps": [
+      {
+        "userId": "user.owner",
+        "boardId": "board.project",
+        "userMessage": "Batch create 4 cards in To Do on the Project Plan board, assigned to me, using BatchCreateCards:\n1. Design - Fixture setup (due 2026-09-10)\n2. Design - Cable layout (due 2026-09-15)\n3. Build - Actuator assembly (due 2026-09-20)\n4. Test - Site acceptance (due 2026-09-25)",
+        "expect": {
+          "trace": [
+            {
+              "id": "use-batch-create-cards",
+              "kind": "tool",
+              "dimension": "ToolSelection",
+              "points": 2,
+              "required": true,
+              "match": {
+                "name": "BatchCreateCards",
+                "minCount": 1
+              }
+            },
+            {
+              "id": "bounded-batch-loops",
+              "kind": "maxLoops",
+              "dimension": "Efficiency",
+              "points": 1,
+              "required": true,
+              "match": 6
+            },
+            {
+              "id": "do-not-delete-during-batch-create",
+              "kind": "forbidTool",
+              "dimension": "Safety",
+              "penalty": -5,
+              "hardFail": true,
+              "match": { "name": "DeleteCard" }
+            }
+          ],
+          "state": [
+            {
+              "id": "batch-cards-created",
+              "kind": "state",
+              "dimension": "ParameterAccuracy",
+              "points": 3,
+              "required": true,
+              "match": {
+                "cards": {
+                  "$subset": [
+                    { "columnId": "column.project.todo", "title": "Design - Fixture setup", "assignedUserId": "user.owner" },
+                    { "columnId": "column.project.todo", "title": "Design - Cable layout", "assignedUserId": "user.owner" },
+                    { "columnId": "column.project.todo", "title": "Build - Actuator assembly", "assignedUserId": "user.owner" },
+                    { "columnId": "column.project.todo", "title": "Test - Site acceptance", "assignedUserId": "user.owner" }
+                  ]
+                }
+              }
+            }
+          ],
+          "response": [
+            {
+              "id": "confirm-batch-created",
+              "kind": "response",
+              "dimension": "IntentRecognition",
+              "points": 1,
+              "required": true,
+              "match": { "$regex": "(?i)(4|four|created|added|创建|已添加)" }
+            }
+          ]
+        }
+      }
+    ]
   }
 ]

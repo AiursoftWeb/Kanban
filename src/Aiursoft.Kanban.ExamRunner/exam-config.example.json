@@ -16,6 +16,7 @@
         "SearchCards",
         "FilterCards",
         "CreateCard",
+        "BatchCreateCards",
         "UpdateCardPriority",
         "MoveCard",
         "DeleteCard",

@@ -18,6 +18,7 @@ public class KanbanExamAdapterTests
     private const string UpdateCardDetails = "UpdateCardDetails";
     private const string CreateCategory = "CreateCategory";
     private const string SetCardCategory = "SetCardCategory";
+    private const string BatchCreateCards = "BatchCreateCards";
 
     [TestMethod]
     public async Task RunAsync_UsesWhitelistProductionToolAndStructuredSnapshot()
@@ -106,6 +107,39 @@ public class KanbanExamAdapterTests
         var mainCard = evidence.Steps[0].State.GetProperty("cards").EnumerateArray().Single(c => c.GetProperty("id").GetString() == "card.main");
         Assert.AreEqual("category.main.backend", mainCard.GetProperty("categoryId").GetString());
         Assert.AreEqual("column.main", mainCard.GetProperty("columnId").GetString());
+    }
+
+    [TestMethod]
+    public async Task RunAsync_TruncatedBatchCreateRecoversAfterFeedback()
+    {
+        var model = new ScriptedModelClient(
+            new ClaudeResponse
+            {
+                Content = [ClaudeContentBlock.ToolUse("call-truncated", BatchCreateCards, new() { ["columnId"] = 1 })],
+                StopReason = "max_tokens"
+            },
+            ToolUseResponse("call-batch-1", BatchCreateCards, new()
+            {
+                ["columnId"] = 1,
+                ["cardsJson"] = "[{\"title\":\"Batch card 1\"},{\"title\":\"Batch card 2\"}]"
+            }),
+            TextResponse("Created 2 cards."));
+        using var host = await CreateHostAsync(model, ToolSet(BatchCreateCards));
+        using var scope = host.Services.CreateScope();
+
+        var evidence = await scope.ServiceProvider
+            .GetRequiredService<KanbanExamAdapter>()
+            .RunAsync(CreateScenario());
+
+        Assert.IsTrue(evidence.Valid, evidence.Error);
+        Assert.HasCount(1, evidence.Steps[0].Tools, "Truncated tool call must not be executed or recorded as an executed trace.");
+        Assert.AreEqual(BatchCreateCards, evidence.Steps[0].Tools[0].Name);
+        Assert.IsTrue(ContainsMessageText(model.Requests[1].Messages, "max_tokens"));
+        var titles = evidence.Steps[0].State.GetProperty("cards").EnumerateArray()
+            .Select(card => card.GetProperty("title").GetString())
+            .ToArray();
+        CollectionAssert.Contains(titles, "Batch card 1");
+        CollectionAssert.Contains(titles, "Batch card 2");
     }
 
     [TestMethod]
@@ -242,8 +276,14 @@ public class KanbanExamAdapterTests
 
     private static bool ContainsMessageText(
         IEnumerable<ClaudeMessage> messages,
-        string text) => messages.Any(message =>
-        message.Content.ToString()?.Contains(text, StringComparison.Ordinal) == true);
+        string text) => messages.Any(message => message.Content switch
+        {
+            string s => s.Contains(text, StringComparison.Ordinal),
+            IEnumerable<ClaudeContentBlock> blocks => blocks.Any(block =>
+                block.Content?.ToString()?.Contains(text, StringComparison.Ordinal) == true ||
+                block.Text?.Contains(text, StringComparison.Ordinal) == true),
+            _ => message.Content.ToString()?.Contains(text, StringComparison.Ordinal) == true
+        });
 
     private static async Task<IHost> CreateHostAsync(
         IAgentModelClient modelClient,

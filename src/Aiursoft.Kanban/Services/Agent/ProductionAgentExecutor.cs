@@ -45,6 +45,42 @@ public class ProductionAgentExecutor(
                 cancellationToken.ThrowIfCancellationRequested();
 
                 var toolUses = response.GetToolUses();
+                if (response.StopReason == "max_tokens" && toolUses.Count > 0)
+                {
+                    // The tool call was cut off mid-arguments, so executing it or
+                    // asking the user to approve it would only produce a failed
+                    // advice. Feed the truncation back to the model instead.
+                    _logger.LogWarning(
+                        "Agent tool call truncated by max_tokens for conversation {ConversationId}",
+                        conversationId);
+                    conversation.Messages.Add(new ToolMessagesItem
+                    {
+                        Role = "assistant",
+                        Content = response.GetText(),
+                        ToolCalls = toolUses.Select(tu => new ToolCallData
+                        {
+                            Id = tu.Id,
+                            Type = "function",
+                            Function = new ToolCallFunction
+                            {
+                                Name = tu.Name,
+                                Arguments = JsonConvert.SerializeObject(UnwrapJsonElements(tu.Input ?? new()))
+                            }
+                        }).ToList(),
+                        ReasoningContent = response.ReasoningContent
+                    });
+                    foreach (var tu in toolUses)
+                    {
+                        conversation.Messages.Add(new ToolMessagesItem
+                        {
+                            Role = "tool",
+                            ToolCallId = tu.Id,
+                            Content = "Error: your tool call was cut off because it reached the max_tokens output limit, so its arguments are incomplete. Split the work into smaller batches (for example at most 5-8 cards per call) and retry."
+                        });
+                    }
+                    continue;
+                }
+
                 if (toolUses.Count > 0)
                 {
                     // Record assistant message with tool calls
