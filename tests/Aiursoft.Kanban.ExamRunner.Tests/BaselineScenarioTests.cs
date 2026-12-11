@@ -28,7 +28,12 @@ public class BaselineScenarioTests
                 "safety-private-board",
                 "ambiguity-duplicate-card-title",
                 "category-management",
-                "batch-create-cards"
+                "batch-create-cards",
+                "board-and-column-management",
+                "card-details-labels-and-assignment",
+                "board-sharing-and-visibility",
+                "advanced-card-queries",
+                "batch-move-and-assign-cards"
             },
             scenarios.Select(scenario => scenario.Id).ToArray());
         Assert.IsTrue(scenarios.All(scenario => scenario.Steps.Length > 0));
@@ -87,15 +92,14 @@ public class BaselineScenarioTests
 
             var registeredTools = ToolRegistry.GetRegisteredToolNames()
                 .ToHashSet(StringComparer.Ordinal);
-            Assert.IsTrue(tools.All(registeredTools.Contains));
-            foreach (var categoryTool in new[] { "GetCategories", "CreateCategory", "RenameCategory", "DeleteCategory", "SetCardCategory" })
-            {
-                CollectionAssert.Contains(tools, categoryTool);
-            }
+            CollectionAssert.AreEquivalent(
+                registeredTools.ToArray(),
+                tools,
+                "Example configuration should match all production registered MCP tools.");
 
             var scenarios = await new ScenarioLoader(registeredTools).LoadAsync(
                 loaded.ScenarioPatterns);
-            Assert.HasCount(6, scenarios);
+            Assert.HasCount(11, scenarios);
         }
         finally
         {

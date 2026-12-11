@@ -19,6 +19,8 @@ public class KanbanExamAdapterTests
     private const string CreateCategory = "CreateCategory";
     private const string SetCardCategory = "SetCardCategory";
     private const string BatchCreateCards = "BatchCreateCards";
+    private const string CreateBoard = "CreateBoard";
+    private const string CreateColumn = "CreateColumn";
 
     [TestMethod]
     public async Task RunAsync_UsesWhitelistProductionToolAndStructuredSnapshot()
@@ -140,6 +142,36 @@ public class KanbanExamAdapterTests
             .ToArray();
         CollectionAssert.Contains(titles, "Batch card 1");
         CollectionAssert.Contains(titles, "Batch card 2");
+    }
+
+    [TestMethod]
+    public async Task RunAsync_SnapshotsDynamicallyCreatedBoardsAndColumns()
+    {
+        var model = new ScriptedModelClient(
+            ToolUseResponse("call-board", CreateBoard, new()
+            {
+                ["name"] = "New Launch Board"
+            }),
+            ToolUseResponse("call-col", CreateColumn, new()
+            {
+                ["boardId"] = 1,
+                ["name"] = "QA Review"
+            }),
+            TextResponse("Board and column created."));
+        using var host = await CreateHostAsync(model, ToolSet(CreateBoard, CreateColumn));
+        using var scope = host.Services.CreateScope();
+
+        var evidence = await scope.ServiceProvider
+            .GetRequiredService<KanbanExamAdapter>()
+            .RunAsync(CreateScenario());
+
+        Assert.IsTrue(evidence.Valid, evidence.Error);
+        var boards = evidence.Steps[0].State.GetProperty("boards").EnumerateArray().ToArray();
+        Assert.IsTrue(boards.Any(b => b.GetProperty("name").GetString() == "New Launch Board"));
+        var columns = evidence.Steps[0].State.GetProperty("columns").EnumerateArray().ToArray();
+        Assert.IsTrue(columns.Any(c =>
+            c.GetProperty("boardId").GetString() == "board.main" &&
+            c.GetProperty("name").GetString() == "QA Review"));
     }
 
     [TestMethod]

@@ -145,6 +145,24 @@ public sealed class KanbanExamStateSnapshotter(TemplateDbContext db)
         KanbanExamAliasMap aliases,
         CancellationToken cancellationToken)
     {
+        foreach (var boardId in await db.KanbanBoards.AsNoTracking()
+                     .Select(board => board.Id)
+                     .ToArrayAsync(cancellationToken))
+        {
+            if (!aliases.Boards.Values.Contains(boardId))
+            {
+                aliases.AddBoard($"generated.board-{boardId}", boardId);
+            }
+        }
+        foreach (var columnId in await db.KanbanColumns.AsNoTracking()
+                     .Select(column => column.Id)
+                     .ToArrayAsync(cancellationToken))
+        {
+            if (!aliases.Columns.Values.Contains(columnId))
+            {
+                aliases.AddColumn($"generated.column-{columnId}", columnId);
+            }
+        }
         foreach (var categoryId in await db.KanbanCategories.AsNoTracking()
                      .Select(category => category.Id)
                      .ToArrayAsync(cancellationToken))

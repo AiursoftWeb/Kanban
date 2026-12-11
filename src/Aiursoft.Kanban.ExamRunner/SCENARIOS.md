@@ -151,7 +151,7 @@ After each step, the adapter snapshots the complete exam database. JSON property
 }
 ```
 
-Cards, labels, and comments created by tools receive stable attempt-local aliases beginning with `generated.`, such as `generated.card-7`. Tests should usually match their semantic fields rather than the generated numeric suffix.
+Boards, columns, categories, cards, labels, and comments created by tools receive stable attempt-local aliases beginning with `generated.`, such as `generated.card-7`. Tests should usually match their semantic fields rather than the generated numeric suffix.
 
 A useful subset state assertion is:
 
