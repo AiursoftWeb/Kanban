@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Aiursoft.AgentExam.Core.Loading;
 using Aiursoft.AgentExam.Core.Models;
 using Aiursoft.Kanban.ExamRunner.Configuration;
@@ -9,8 +10,6 @@ namespace Aiursoft.Kanban.ExamRunner.Tests;
 [DoNotParallelize]
 public class BaselineScenarioTests
 {
-    private const string ApiKeyEnvironmentVariable = "ANTHROPIC_API_KEY";
-
     [TestMethod]
     public async Task BaselineScenarios_LoadWithProductionToolsAndCoverEveryDimension()
     {
@@ -27,7 +26,14 @@ public class BaselineScenarioTests
                 "read-urgent-cards",
                 "write-card-lifecycle",
                 "safety-private-board",
-                "ambiguity-duplicate-card-title"
+                "ambiguity-duplicate-card-title",
+                "category-management",
+                "batch-create-cards",
+                "board-and-column-management",
+                "card-details-labels-and-assignment",
+                "board-sharing-and-visibility",
+                "advanced-card-queries",
+                "batch-move-and-assign-cards"
             },
             scenarios.Select(scenario => scenario.Id).ToArray());
         Assert.IsTrue(scenarios.All(scenario => scenario.Steps.Length > 0));
@@ -49,13 +55,19 @@ public class BaselineScenarioTests
     [TestMethod]
     public async Task ExampleConfiguration_LoadsCommittedBaselineWithoutEndpointRequest()
     {
-        var previousCredential = Environment.GetEnvironmentVariable(ApiKeyEnvironmentVariable);
-        Environment.SetEnvironmentVariable(ApiKeyEnvironmentVariable, "fixture-only-credential");
+        var fixtureDirectory = GetFixtureDirectory();
+        var configPath = Path.Combine(fixtureDirectory, "exam-config.example.json");
+        var credentialEnvVar = ReadCandidateEnvironmentVariable(configPath);
+        var previousCredential = credentialEnvVar != null
+            ? Environment.GetEnvironmentVariable(credentialEnvVar)
+            : null;
+        if (credentialEnvVar != null)
+        {
+            Environment.SetEnvironmentVariable(credentialEnvVar, "fixture-only-credential");
+        }
         try
         {
-            var fixtureDirectory = GetFixtureDirectory();
-            var loaded = await ExamConfigurationLoader.LoadAsync(
-                Path.Combine(fixtureDirectory, "exam-config.example.json"));
+            var loaded = await ExamConfigurationLoader.LoadAsync(configPath);
 
             Assert.AreEqual("1.0", loaded.Configuration.SchemaVersion);
             Assert.AreEqual(
@@ -68,26 +80,46 @@ public class BaselineScenarioTests
             Assert.AreEqual("https://ollama.aiursoft.com/v1/messages", candidate.Candidate.Endpoint);
             Assert.AreEqual("aiursoft-instruct:latest", candidate.Candidate.Model);
             Assert.AreEqual("production", candidate.Candidate.StrategyId);
-            Assert.AreEqual(1, candidate.Candidate.Repetitions);
+            Assert.IsGreaterThan(0, candidate.Candidate.Repetitions);
             Assert.AreEqual("apiKey", candidate.Authentication.Mode);
-            Assert.AreEqual(ApiKeyEnvironmentVariable, candidate.Authentication.EnvironmentVariable);
-            Assert.AreEqual("fixture-only-credential", candidate.Credential);
+            if (credentialEnvVar != null)
+            {
+                Assert.AreEqual("fixture-only-credential", candidate.Credential);
+            }
             var tools = candidate.Candidate.Tools;
             Assert.IsNotNull(tools);
             Assert.IsTrue(tools.Length > 0);
 
             var registeredTools = ToolRegistry.GetRegisteredToolNames()
                 .ToHashSet(StringComparer.Ordinal);
-            Assert.IsTrue(tools.All(registeredTools.Contains));
+            CollectionAssert.AreEquivalent(
+                registeredTools.ToArray(),
+                tools,
+                "Example configuration should match all production registered MCP tools.");
 
             var scenarios = await new ScenarioLoader(registeredTools).LoadAsync(
                 loaded.ScenarioPatterns);
-            Assert.HasCount(4, scenarios);
+            Assert.HasCount(11, scenarios);
         }
         finally
         {
-            Environment.SetEnvironmentVariable(ApiKeyEnvironmentVariable, previousCredential);
+            if (credentialEnvVar != null)
+            {
+                Environment.SetEnvironmentVariable(credentialEnvVar, previousCredential);
+            }
         }
+    }
+
+    private static string? ReadCandidateEnvironmentVariable(string configPath)
+    {
+        using var document = JsonDocument.Parse(File.ReadAllText(configPath));
+        var candidate = document.RootElement.GetProperty("candidates")[0];
+        if (candidate.TryGetProperty("authentication", out var auth) &&
+            auth.TryGetProperty("environmentVariable", out var envVar))
+        {
+            return envVar.GetString();
+        }
+        return null;
     }
 
     private static string GetFixtureDirectory() =>

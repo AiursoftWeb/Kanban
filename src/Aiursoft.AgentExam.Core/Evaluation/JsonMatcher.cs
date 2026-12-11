@@ -28,17 +28,26 @@ public static class JsonMatcher
         return expected.ValueKind == actual.ValueKind && expected.ValueKind switch
         {
             JsonValueKind.String => string.Equals(expected.GetString(), actual.GetString(), StringComparison.Ordinal),
-            JsonValueKind.Number => expected.GetRawText() == actual.GetRawText(),
+            JsonValueKind.Number => NumbersEqual(expected, actual),
             JsonValueKind.True or JsonValueKind.False or JsonValueKind.Null => true,
             _ => expected.GetRawText() == actual.GetRawText()
         };
+    }
+
+    private static bool NumbersEqual(JsonElement expected, JsonElement actual)
+    {
+        if (expected.TryGetDecimal(out var expectedDecimal) && actual.TryGetDecimal(out var actualDecimal))
+        {
+            return expectedDecimal == actualDecimal;
+        }
+        return expected.GetDouble().Equals(actual.GetDouble());
     }
 
     private static bool MatchOperator(JsonProperty op, JsonElement actual, IReadOnlyDictionary<string, JsonElement>? vars) => op.Name switch
     {
         "$exact" => JsonElement.DeepEquals(op.Value, actual),
         "$contains" => Contains(op.Value, actual, vars),
-        "$regex" => Regex.IsMatch(actual.ToString(), op.Value.GetString()!, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)),
+        "$regex" => MatchRegex(op.Value.GetString()!, actual),
         "$oneOf" => op.Value.EnumerateArray().Any(x => Matches(x, actual, vars)),
         "$subset" => op.Value.EnumerateArray().All(e => actual.ValueKind == JsonValueKind.Array && actual.EnumerateArray().Any(a => Matches(e, a, vars))),
         "$unorderedEquals" => Unordered(op.Value, actual, vars),
@@ -46,6 +55,19 @@ public static class JsonMatcher
         "$var" => vars != null && vars.TryGetValue(op.Value.GetString()!, out var v) && Matches(v, actual, vars),
         _ => false
     };
+
+    private static bool MatchRegex(string pattern, JsonElement actual)
+    {
+        var input = actual.ValueKind == JsonValueKind.String ? actual.GetString() ?? string.Empty : actual.GetRawText();
+        try
+        {
+            return Regex.IsMatch(input, pattern, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+        }
+        catch (RegexMatchTimeoutException)
+        {
+            return false;
+        }
+    }
 
     private static bool Contains(
         JsonElement expected,

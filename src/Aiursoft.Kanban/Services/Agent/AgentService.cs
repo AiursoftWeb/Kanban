@@ -5,6 +5,7 @@ using Aiursoft.Canon.TaskQueue;
 using Aiursoft.Kanban.Configuration;
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Notifications;
+using Aiursoft.Kanban.Services.Access;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -23,12 +24,19 @@ public class AgentService : IAgentService
     private static readonly TimeSpan ConversationTtl = TimeSpan.FromMinutes(30);
     private static readonly TimeSpan AdviceTtl = TimeSpan.FromMinutes(30);
 
+    private const string DefaultSystemPromptSupplement =
+        "\n\nAdditional operational rules:\n" +
+        "- Never guess on ambiguous or destructive actions. If multiple matching items exist or the action is destructive (such as deleting a card, column, category, or board), ask the user to clarify before calling any write tool.\n" +
+        "- Always use the relevant read or search tools to verify the current state before answering or writing — even if recent card summaries appear in context.\n" +
+        "- If a search finds no matching card after 1 to 2 reasonable attempts, stop searching and tell the user clearly that the card was not found or may be on an inaccessible board.";
+
     private const string SystemReminder =
         "<system-reminder>\n" +
         "This conversation is about a Kanban board application. Please process user messages using the following steps:\n" +
         "1. Think step by step — plan and generate a strategy before acting.\n" +
-        "2. Extract entities from the user message (e.g., task name, assignee, time, status, priority).\n" +
-        "3. Use search tools to look up relevant existing cards and boards.\n" +
+        "2. Extract entities from the user message (e.g., task name, assignee, time, status, priority, category).\n" +
+        "3. Use read/search tools to verify relevant existing cards, columns, and boards before answering or modifying data — even if recent card summaries appear in context.\n" +
+        "   - When searching for a card returns no results, try at most 1–2 reasonable keyword variations. If the card still cannot be found or belongs to a board you cannot access, stop searching and inform the user clearly instead of retrying single letters or unrelated keywords.\n" +
         "4. Perform intent recognition. For example:\n" +
         "   - User says \"completed the code\" or \"finished XX\" \"XX has been configured\", \"XX has been completed.\" → likely intent: move card \"XX\" to the \"Done\" column.\n" +
         "   - User says \"add XX\" or \"need XX\" → likely intent: create a new card.\n" +
@@ -36,11 +44,13 @@ public class AgentService : IAgentService
         "   - User expresses a seemingly unrelated need (e.g., \"I want a hamburger\") → likely intent: create a task related to team dining or social events.\n" +
         "   - Users may mention the Kanban project itself in the Kanban board(e.g., \"The Kanban apikey has been configured\") → likely intent: Move related card to done column.\n" +
         "   - ALWAYS interpret messages as Kanban board operations. Only handle Kanban card-related tasks and questions. All seemingly unrelated messages are expressions of Kanban board actions.\n" +
-        "Categories are distinct from status columns and labels. Every card must have a category belonging to the same board.\n" +
-        "Use GetCategories or GetBoardById to resolve category IDs; use SetCardCategory to change a card's category without changing its status. FilterCards accepts categoryId.\n" +
-        "When creating cards, omit categoryId to use the board's default category. To clear a category, clarify whether the user means moving back to the default; never set a null category. The default category and non-empty categories cannot be deleted.\n" +
-        "5. Can infer the user’s actual intentions and  ask  user if it is right, but do not invoke write tools until you fully understand the context and the user’s intent.\n" +
-        "6. For specific operations, do not directly ask how to operate. Instead, you should first search for the most relevant boards or cards and speculate on the most likely execution path. Only ask if the user refuses.\nIf the user gives a task, you need to put it in the most relevant Kanban board. For example: configuring the Kanban API key should be placed in the Kanban development task board.\n" +
+        "5. Do not invoke write tools until you fully understand the context and the user's intent. If a request is destructive (such as deleting) or matches multiple candidate cards with the same title, NEVER guess — list the matching candidates clearly and ask the user to confirm.\n" +
+        "6. For routine non-destructive operations, do not directly ask how to operate. Instead, search for the most relevant boards or cards and use the board/column context to choose the most likely execution path. Only ask if the user refuses or the target is genuinely ambiguous.\n" +
+        "If the user gives a task, you need to put it in the most relevant Kanban board. For example: configuring the Kanban API key should be placed in the Kanban development task board.\n\n" +
+        "Category rules:\n" +
+        "- Categories are distinct from status columns and labels. Every card must have a category belonging to the same board.\n" +
+        "- When creating cards, omit categoryId to use the board's default category. To clear a category, clarify whether the user means moving back to the default; never set a null category.\n" +
+        "- The default category and non-empty categories cannot be deleted.\n" +
         "</system-reminder>";
 
     private const string ExcelSystemReminder =
@@ -105,7 +115,7 @@ public class AgentService : IAgentService
         using var settingsScope = _scopeFactory.CreateScope();
         var globalSettings = settingsScope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
         var systemPrompt = systemPromptOverride ??
-            await globalSettings.GetSettingValueAsync(SettingsMap.AgentSystemPrompt);
+            await globalSettings.GetSettingValueAsync(SettingsMap.AgentSystemPrompt) + DefaultSystemPromptSupplement;
         conversation.Messages.Add(new ToolMessagesItem
         {
             Role = "system",
@@ -775,13 +785,33 @@ public class AgentService : IAgentService
 
         if (boardId > 0)
         {
-            var currentBoardName = db.KanbanBoards
-                .Where(b => b.Id == boardId)
-                .Select(b => b.Name)
-                .FirstOrDefault();
-            sb.Append("Current board: ");
-            sb.Append(currentBoardName ?? "(unnamed)");
-            sb.Append(" (ID: ").Append(boardId).AppendLine(").");
+            var access = scope.ServiceProvider.GetRequiredService<KanbanAccessService>();
+            var currentBoard = db.KanbanBoards
+                .Include(b => b.Columns)
+                .Include(b => b.Categories)
+                .FirstOrDefault(b => b.Id == boardId);
+            if (currentBoard != null && access.HasReadAccess(currentBoard, userId).GetAwaiter().GetResult())
+            {
+                sb.Append("Current board: ");
+                sb.Append(string.IsNullOrEmpty(currentBoard.Name) ? "(unnamed)" : currentBoard.Name);
+                sb.Append(" (ID: ").Append(boardId).AppendLine(").");
+
+                var orderedColumns = currentBoard.Columns.OrderBy(c => c.Order).ThenBy(c => c.Id).ToList();
+                if (orderedColumns.Count > 0)
+                {
+                    sb.Append("Columns in current board: ");
+                    sb.AppendLine(string.Join(", ", orderedColumns.Select(c =>
+                        $"#{c.Id} \"{c.Name}\" ({c.ColumnStatus})")));
+                }
+
+                var orderedCategories = currentBoard.Categories.OrderBy(c => c.Order).ThenBy(c => c.Id).ToList();
+                if (orderedCategories.Count > 0)
+                {
+                    sb.Append("Categories in current board: ");
+                    sb.AppendLine(string.Join(", ", orderedCategories.Select(c =>
+                        c.IsDefault ? $"#{c.Id} \"{c.Name}\" (Default)" : $"#{c.Id} \"{c.Name}\"")));
+                }
+            }
         }
 
         sb.AppendLine("All operations are performed as this user. The server handles identity automatically.");

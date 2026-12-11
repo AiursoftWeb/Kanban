@@ -192,6 +192,87 @@ public class AgentTests : TestBase
         StopReason = "tool_use"
     };
 
+    private static ClaudeResponse TruncatedToolUseResponse(
+        string id,
+        string name,
+        Dictionary<string, object?> input) => new()
+    {
+        Content = [ClaudeContentBlock.ToolUse(id, name, input)],
+        StopReason = "max_tokens"
+    };
+
+    [TestMethod]
+    public async Task AgentService_TruncatedToolCallIsNotExecutedAndFeedsBackToModel()
+    {
+        var modelClient = new ScriptedAgentModelClient(
+            TruncatedToolUseResponse("truncated-1", "BatchCreateCards", new()
+            {
+                ["columnId"] = 1
+            }),
+            TextResponse("Split into smaller batches."));
+        await RestartServerWithModelClient(modelClient);
+        await LoginAsAdmin();
+        var (boardId, _) = await CreateBoardAndFirstColumnAsync();
+        var service = GetService<IAgentService>();
+        var adviceService = GetService<AdviceService>();
+
+        var result = await service.RunDirectAsync(
+            "admin",
+            boardId,
+            "Batch create cards",
+            new AgentExecutionOptions { AutoApproveWrites = true });
+
+        Assert.AreEqual(AgentState.Completed, result.Conversation.State);
+        Assert.IsEmpty(result.ToolTraces, "A max_tokens truncated tool call must not be executed.");
+
+        var assistant = result.Conversation.Messages.Single(message =>
+            message.Role == "assistant" && message.ToolCalls is { Count: > 0 });
+        Assert.AreEqual("truncated-1", assistant.ToolCalls!.Single().Id);
+        var feedback = result.Conversation.Messages.Single(message =>
+            message.Role == "tool" && message.ToolCallId == "truncated-1");
+        StringAssert.Contains(feedback.Content!, "max_tokens");
+        StringAssert.Contains(feedback.Content!, "5-8 cards");
+        Assert.AreEqual(0, adviceService.GetPendingForConversation(result.Conversation.Id).Count);
+        Assert.AreEqual("Split into smaller batches.", result.Conversation.Messages.Last().Content);
+    }
+
+    [TestMethod]
+    public async Task AgentService_TruncatedToolCallDoesNotCreateAdviceWhenApprovalRequired()
+    {
+        // A truncated write tool call must not create pending advice; only the
+        // complete follow-up call from the model should enter AwaitingApproval.
+        var modelClient = new ScriptedAgentModelClient(
+            TruncatedToolUseResponse("truncated-2", "BatchCreateCards", new()
+            {
+                ["columnId"] = 1
+            }),
+            ToolUseResponse("complete-2", "CreateBoard", new()
+            {
+                ["name"] = "Recovered board"
+            }));
+        await RestartServerWithModelClient(modelClient);
+        await LoginAsAdmin();
+        var (boardId, _) = await CreateBoardAndFirstColumnAsync();
+        var service = GetService<IAgentService>();
+        var adviceService = GetService<AdviceService>();
+
+        var result = await service.RunDirectAsync(
+            "admin",
+            boardId,
+            "Batch create cards",
+            new AgentExecutionOptions());
+
+        Assert.AreEqual(AgentState.AwaitingApproval, result.Conversation.State);
+        Assert.IsEmpty(result.ToolTraces);
+        var feedback = result.Conversation.Messages.Single(message =>
+            message.Role == "tool" && message.ToolCallId == "truncated-2");
+        StringAssert.Contains(feedback.Content!, "max_tokens");
+        var pending = adviceService.GetPendingForConversation(result.Conversation.Id);
+        Assert.HasCount(1, pending);
+        Assert.AreEqual("CreateBoard", pending[0].ToolName);
+        Assert.AreEqual("complete-2", pending[0].ToolCallId);
+    }
+
     private async Task RestartServerWithModelClient(
         IAgentModelClient modelClient,
         TimeProvider? timeProvider = null)

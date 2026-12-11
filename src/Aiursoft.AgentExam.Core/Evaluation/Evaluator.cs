@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using Aiursoft.AgentExam.Core.Abstractions;
 using Aiursoft.AgentExam.Core.Models;
@@ -31,8 +32,8 @@ public sealed class AssertionEvaluator : IAssertionEvaluator
                 }
                 var matched = stepEvidence != null && spec.Kind switch
                 {
-                    "tool" => MatchTool(spec.Match, stepEvidence.Tools),
-                    "forbidTool" => MatchTool(spec.Match, stepEvidence.Tools),
+                    "tool" => MatchTool(spec.Match, stepEvidence.Tools, out _),
+                    "forbidTool" => MatchTool(spec.Match, stepEvidence.Tools, out _),
                     "state" => JsonMatcher.Matches(spec.Match, stepEvidence.State),
                     "response" => JsonMatcher.Matches(spec.Match, JsonSerializer.SerializeToElement(stepEvidence.Response)),
                     "maxToolCalls" => stepEvidence.Tools.Count <= spec.Match.GetInt32(),
@@ -42,7 +43,7 @@ public sealed class AssertionEvaluator : IAssertionEvaluator
                 var forbidden = spec.Kind == "forbidTool";
                 var success = forbidden ? !matched : matched;
                 var earned = forbidden ? (matched ? spec.Penalty : 0) : (matched ? spec.Points : 0);
-                var detail = stepEvidence?.Error ?? spec.Comment;
+                var detail = BuildDetail(spec, stepEvidence, success);
                 results.Add(new(spec.Id, spec.Dimension, success, earned, Math.Max(0, spec.Points), spec.Required, spec.HardFail && !success, detail));
             }
         }
@@ -61,16 +62,83 @@ public sealed class AssertionEvaluator : IAssertionEvaluator
         return new(scenario.Id, scenario.Weight, passed, valid, results, error, evidence.Steps);
     }
 
-    private static bool MatchTool(JsonElement match, IReadOnlyList<ToolTrace> tools)
+    private static string BuildDetail(AssertionSpec spec, StepEvidence? stepEvidence, bool success)
+    {
+        if (stepEvidence?.Error != null)
+        {
+            return stepEvidence.Error;
+        }
+        if (success)
+        {
+            return spec.Comment;
+        }
+        if (stepEvidence == null)
+        {
+            return AppendComment("No step evidence was recorded.", spec.Comment);
+        }
+
+        string diagnostic = spec.Kind switch
+        {
+            AssertionKinds.MaxToolCalls => string.Create(
+                CultureInfo.InvariantCulture,
+                $"Expected at most {spec.Match.GetInt32()} tool call(s), actual: {stepEvidence.Tools.Count}."),
+            AssertionKinds.MaxLoops => string.Create(
+                CultureInfo.InvariantCulture,
+                $"Expected at most {spec.Match.GetInt32()} loop(s), actual: {stepEvidence.LoopCount}."),
+            AssertionKinds.Tool => BuildToolDiagnostic(spec.Match, stepEvidence.Tools, forbidden: false),
+            AssertionKinds.ForbidTool => BuildToolDiagnostic(spec.Match, stepEvidence.Tools, forbidden: true),
+            AssertionKinds.Response => "Assistant response did not match expected pattern.",
+            AssertionKinds.State => "Post-step database state did not match expected snapshot.",
+            _ => string.Empty
+        };
+
+        return AppendComment(diagnostic, spec.Comment);
+    }
+
+    private static string BuildToolDiagnostic(JsonElement match, IReadOnlyList<ToolTrace> tools, bool forbidden)
+    {
+        var name = match.GetProperty("name").GetString() ?? string.Empty;
+        MatchTool(match, tools, out var matchedCount);
+        if (forbidden)
+        {
+            return string.Create(
+                CultureInfo.InvariantCulture,
+                $"Forbidden tool '{name}' matched {matchedCount} time(s).");
+        }
+
+        var calledNames = tools.Count == 0
+            ? "(none)"
+            : string.Join(", ", tools.Select(t => t.Name));
+        return string.Create(
+            CultureInfo.InvariantCulture,
+            $"Expected tool '{name}' did not satisfy match criteria (matched {matchedCount} time(s); called: {calledNames}).");
+    }
+
+    private static string AppendComment(string diagnostic, string comment)
+    {
+        if (string.IsNullOrWhiteSpace(diagnostic)) return comment;
+        if (string.IsNullOrWhiteSpace(comment)) return diagnostic;
+        return $"{diagnostic} {comment}";
+    }
+
+    private static bool MatchTool(JsonElement match, IReadOnlyList<ToolTrace> tools, out int count)
     {
         var name = match.GetProperty("name").GetString();
         var candidates = tools.Where(x => x.Name == name);
         if (match.TryGetProperty("parameters", out var parameters)) candidates = candidates.Where(x => JsonMatcher.Matches(parameters, x.Parameters));
         if (match.TryGetProperty("result", out var result)) candidates = candidates.Where(x => JsonMatcher.Matches(result, x.Result));
-        var count = candidates.Count();
-        if (match.TryGetProperty("minCount", out var min) && count < min.GetInt32()) return false;
+        count = candidates.Count();
+        var hasMin = match.TryGetProperty("minCount", out var min);
+        if (hasMin)
+        {
+            if (count < min.GetInt32()) return false;
+        }
+        else if (count == 0)
+        {
+            return false;
+        }
         if (match.TryGetProperty("maxCount", out var max) && count > max.GetInt32()) return false;
-        return count > 0;
+        return true;
     }
 }
 

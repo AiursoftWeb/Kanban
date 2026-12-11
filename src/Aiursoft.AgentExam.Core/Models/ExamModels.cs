@@ -53,6 +53,7 @@ public sealed record ExamSetup
     public SetupUser[] Users { get; init; } = [];
     public SetupBoard[] Boards { get; init; } = [];
     public SetupColumn[] Columns { get; init; } = [];
+    public SetupCategory[] Categories { get; init; } = [];
     public SetupShare[] Shares { get; init; } = [];
     public SetupCard[] Cards { get; init; } = [];
     public SetupLabel[] Labels { get; init; } = [];
@@ -84,6 +85,15 @@ public sealed record SetupColumn
     public int Order { get; init; }
 }
 
+public sealed record SetupCategory
+{
+    public required string Id { get; init; }
+    public required string BoardId { get; init; }
+    public required string Name { get; init; }
+    public bool IsDefault { get; init; }
+    public int Order { get; init; }
+}
+
 public sealed record SetupShare
 {
     public required string BoardId { get; init; }
@@ -96,6 +106,7 @@ public sealed record SetupCard
 {
     public required string Id { get; init; }
     public required string ColumnId { get; init; }
+    public string? CategoryId { get; init; }
     public required string Title { get; init; }
     public string Description { get; init; } = string.Empty;
     public required string CreatorUserId { get; init; }
@@ -242,11 +253,17 @@ public sealed record ExamCandidate
     public int Repetitions { get; init; } = 1;
 }
 
+public sealed record GitMetadata(
+    string Commit,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Branch = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Dirty = null);
+
 public sealed record ExamReport(
     string SchemaVersion,
     DateTimeOffset StartedAt,
     string ScenarioHash,
-    IReadOnlyList<CandidateReport> Candidates);
+    IReadOnlyList<CandidateReport> Candidates,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] GitMetadata? Git = null);
 
 public sealed record CandidateReport(
     string Id,
@@ -260,7 +277,8 @@ public sealed record ExamSummaryReport(
     string SchemaVersion,
     DateTimeOffset StartedAt,
     string ScenarioHash,
-    IReadOnlyList<CandidateSummary> Candidates);
+    IReadOnlyList<CandidateSummary> Candidates,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] GitMetadata? Git = null);
 
 public sealed record CandidateSummary(
     string Id,
