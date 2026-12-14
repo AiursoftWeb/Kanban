@@ -17,6 +17,7 @@ public class ClaudeRequest
     public List<ClaudeMessage> Messages { get; set; } = [];
 
     [JsonPropertyName("tools")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<ClaudeTool>? Tools { get; set; }
 
     [JsonPropertyName("stream")]

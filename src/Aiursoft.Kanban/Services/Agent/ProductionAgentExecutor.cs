@@ -22,6 +22,11 @@ public class ProductionAgentExecutor(
     private readonly ILogger<AgentService> _logger = logger;
 
     private const int MaxLoops = 15;
+    private const string FinalSynthesisReminder =
+        "<system-reminder>\n" +
+        "You have reached the tool step limit for this turn. Do NOT call any tools. " +
+        "Synthesize a concise, helpful final answer immediately in the user's language using ONLY the information and tool results already gathered above, and clearly note if anything remains incomplete.\n" +
+        "</system-reminder>";
 
     public async Task<AgentExecutionResult> ExecuteReActLoop(
         IServiceProvider sp,
@@ -34,7 +39,7 @@ public class ProductionAgentExecutor(
 
         try
         {
-            while (conversation.LoopCount < MaxLoops)
+            while (conversation.LoopCount < MaxLoops - 1)
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 conversation.LoopCount++;
@@ -186,6 +191,30 @@ public class ProductionAgentExecutor(
 
                 conversation.State = AgentState.Completed;
                 return new AgentExecutionResult(conversation, toolTraces);
+            }
+
+            if (conversation.LoopCount < MaxLoops)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                conversation.LoopCount++;
+                conversation.State = AgentState.Thinking;
+                conversation.LastActivity = _timeProvider.GetUtcNow().UtcDateTime;
+
+                var synthesisResponse = await CallLlmForFinalSynthesis(conversation, cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
+
+                var synthesizedText = synthesisResponse.GetText();
+                if (synthesisResponse.GetToolUses().Count == 0 && !string.IsNullOrWhiteSpace(synthesizedText))
+                {
+                    conversation.Messages.Add(new ToolMessagesItem
+                    {
+                        Role = "assistant",
+                        Content = synthesizedText,
+                        ReasoningContent = synthesisResponse.ReasoningContent
+                    });
+                    conversation.State = AgentState.Completed;
+                    return new AgentExecutionResult(conversation, toolTraces);
+                }
             }
 
             conversation.Messages.Add(new ToolMessagesItem
@@ -350,6 +379,50 @@ public class ProductionAgentExecutor(
             JsonConvert.SerializeObject(response.Usage));
 
         return response;
+    }
+
+    private async Task<ClaudeResponse> CallLlmForFinalSynthesis(
+        AgentConversation conversation,
+        CancellationToken cancellationToken)
+    {
+        var systemPrompt = conversation.Messages
+            .Where(m => m.Role == "system")
+            .Select(m => m.Content)
+            .FirstOrDefault() ?? "";
+
+        var claudeMessages = ConvertToClaudeMessages(conversation.Messages);
+        AppendTransientUserReminder(claudeMessages, FinalSynthesisReminder);
+
+        _logger.LogDebug("=== Agent synthesis request === Messages ({Count})", claudeMessages.Count);
+
+        var response = await _agentModelClient.SendAsync(
+            systemPrompt,
+            claudeMessages,
+            tools: null,
+            cancellationToken);
+
+        _logger.LogDebug("=== Agent synthesis response === Text: {Text}, StopReason: {Reason}",
+            TruncateDebug(response.GetText()),
+            response.StopReason);
+
+        return response;
+    }
+
+    private static void AppendTransientUserReminder(List<ClaudeMessage> claudeMessages, string reminder)
+    {
+        if (claudeMessages.Count > 0 &&
+            claudeMessages[^1].Role == "user" &&
+            claudeMessages[^1].Content is List<ClaudeContentBlock> existingBlocks)
+        {
+            claudeMessages[^1] = new ClaudeMessage
+            {
+                Role = "user",
+                Content = new List<ClaudeContentBlock>(existingBlocks) { ClaudeContentBlock.TextBlock(reminder) }
+            };
+            return;
+        }
+
+        claudeMessages.Add(ClaudeMessage.User(reminder));
     }
 
     private static string TruncateDebug(string? value, int max = 2000)

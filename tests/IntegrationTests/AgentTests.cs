@@ -719,9 +719,42 @@ public class AgentTests : TestBase
 
         Assert.AreEqual(15, modelClient.Requests.Count);
         Assert.AreEqual(15, conversation.LoopCount);
+        Assert.AreEqual(0, modelClient.Requests[14].Tools.Count);
         Assert.AreEqual(
             "I've reached the maximum number of steps. Please refine your request or approve pending actions.",
             conversation.Messages.Last().Content);
+    }
+
+    [TestMethod]
+    public async Task AgentService_FourteenToolRoundsSynthesizeFinalAnswerWithoutTools()
+    {
+        var scriptedResponses = Enumerable.Range(1, 14)
+            .Select(index => (object)ToolUseResponse($"read-{index}", "GetUserBoards", new()))
+            .Append(TextResponse("Here is the final synthesized board summary."))
+            .ToArray();
+        var modelClient = new ScriptedAgentModelClient(scriptedResponses);
+        await RestartServerWithModelClient(modelClient);
+        await LoginAsAdmin();
+        var (boardId, _) = await CreateBoardAndFirstColumnAsync();
+        var service = GetService<IAgentService>();
+
+        var conversationId = await service.StartRun("admin", boardId, "Summarize my boards");
+        var conversation = await WaitForConversation(
+            service,
+            conversationId,
+            state => state == AgentState.Completed);
+
+        Assert.AreEqual(15, modelClient.Requests.Count);
+        Assert.AreEqual(15, conversation.LoopCount);
+        Assert.IsTrue(modelClient.Requests[13].Tools.Count > 0);
+        Assert.AreEqual(0, modelClient.Requests[14].Tools.Count);
+        var lastSynthesisMessage = modelClient.Requests[14].Messages[^1];
+        Assert.AreEqual("user", lastSynthesisMessage.Role);
+        var synthesisBlocks = (List<ClaudeContentBlock>)lastSynthesisMessage.Content;
+        Assert.IsTrue(synthesisBlocks.Any(b => b.Type == "text" && b.Text != null && b.Text.Contains("<system-reminder>", StringComparison.Ordinal)));
+
+        Assert.AreEqual("Here is the final synthesized board summary.", conversation.Messages.Last().Content);
+        Assert.IsFalse(conversation.Messages.Any(m => m.Content != null && m.Content.Contains("tool step limit", StringComparison.OrdinalIgnoreCase)));
     }
 
     [TestMethod]
