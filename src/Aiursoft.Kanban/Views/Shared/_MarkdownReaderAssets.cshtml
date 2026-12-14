@@ -16,7 +16,10 @@
 <script defer src="~/node_modules/mathjax/es5/tex-mml-chtml.js" asp-append-version="true"></script>
 <script defer src="~/node_modules/mermaid/dist/mermaid.min.js" asp-append-version="true"></script>
 <script defer src="~/node_modules/@@highlightjs/cdn-assets/highlight.min.js" asp-append-version="true"></script>
-<script defer src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+@if (ViewData["MarkdownUiLoaded"] as bool? != true)
+{
+    <script defer src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+}
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         window.AiursoftMarkdownUi.initializeMarkdownReader({
