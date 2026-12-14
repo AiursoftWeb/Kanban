@@ -1,5 +1,11 @@
 import Sortable from 'sortablejs';
 import { KanbanBoard, rerenderCardElement } from '../kanban-board';
+import {
+  buildCardDetailUrl,
+  parseAssigneeIdsFromSearch,
+  updateHrefWithAssignees,
+  updateSearchWithAssignees,
+} from '../kanban-board/filter-state';
 import type { BoardData, CardSummary, UserSummary } from '../kanban-board';
 import { t } from '../kanban-board/i18n';
 
@@ -47,20 +53,40 @@ function initBoardPage(options: KanbanIndexPageOptions): void {
   if (!container || !options.boardData) return;
 
   const categoryView = new URLSearchParams(window.location.search).get('groupBy') === 'category';
-  container.dataset.grouping = categoryView ? 'category' : 'status';
+  const groupBy: 'status' | 'category' = categoryView ? 'category' : 'status';
+  container.dataset.grouping = groupBy;
   const data = options.boardData;
   const addColumn = document.getElementById('btnAddColumn');
   if (categoryView && addColumn) addColumn.textContent = t('add-category', 'Add Category');
+  const groupByLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-group-by]'));
   document.querySelectorAll<HTMLElement>('[data-group-by]').forEach(button => {
     const active = button.dataset.groupBy === container.dataset.grouping;
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   });
 
+  const initialAssigneeIds = parseAssigneeIdsFromSearch(window.location.search);
+  let activeAssigneeIds = [...initialAssigneeIds];
+
+  function syncAssigneeQuery(assigneeIds: readonly string[]): void {
+    activeAssigneeIds = [...assigneeIds];
+    const nextSearch = updateSearchWithAssignees(window.location.search, assigneeIds);
+    if (nextSearch !== window.location.search) {
+      window.history.replaceState(null, '', `${window.location.pathname}${nextSearch}${window.location.hash}`);
+    }
+    groupByLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href) {
+        link.setAttribute('href', updateHrefWithAssignees(href, assigneeIds));
+      }
+    });
+  }
+
   KanbanBoard({
     container,
     data: options.boardData,
     highlightCardId: options.highlightCardId,
+    initialAssigneeIds,
     callbacks: {
       ...(options.canEditCurrentBoard ? {
       onCardCreatedQuick: async (columnId: number, title: string) => {
@@ -151,11 +177,16 @@ function initBoardPage(options: KanbanIndexPageOptions): void {
         showModalById('addColumnModal');
       },
       } : {}),
+      onFilterChanged: filterState => {
+        syncAssigneeQuery(filterState.assigneeIds);
+      },
       onCardClicked: (cardId: number) => {
-        window.location.href = `/Cards/${cardId}?returnBoardId=${options.boardId}&returnGroupBy=${categoryView ? 'category' : 'status'}`;
+        window.location.href = buildCardDetailUrl(cardId, options.boardId, groupBy, activeAssigneeIds);
       },
     },
   });
+
+  syncAssigneeQuery(activeAssigneeIds);
 
   document.getElementById('btnAddColumn')?.addEventListener('click', () => {
     showModalById('addColumnModal');

@@ -28,6 +28,7 @@ public class CardDetailViewModel : UiStackLayoutViewModel
     public string BoardName { get; set; } = string.Empty;
     public int ReturnBoardId { get; set; }
     public string ReturnGroupBy { get; set; } = "status";
+    public string? ReturnAssignees { get; set; }
 
     // Permissions
     public bool CanEdit { get; set; }

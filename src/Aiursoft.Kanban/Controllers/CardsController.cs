@@ -25,11 +25,15 @@ public class CardsController(
     StorageService storage) : Controller
 {
     /// <summary>
-    /// GET /Cards/{id}?returnBoardId=X
+    /// GET /Cards/{id}?returnBoardId=X&amp;returnGroupBy=status&amp;returnAssignees=id1,id2
     /// Shows the full card detail page.
     /// </summary>
     [HttpGet("/Cards/{id:int}")]
-    public async Task<IActionResult> Detail(int id, [FromQuery] int? returnBoardId, [FromQuery] string? returnGroupBy)
+    public async Task<IActionResult> Detail(
+        int id,
+        [FromQuery] int? returnBoardId,
+        [FromQuery] string? returnGroupBy,
+        [FromQuery] string? returnAssignees)
     {
         var userId = userManager.GetUserId(User)!;
 
@@ -104,6 +108,7 @@ public class CardsController(
             BoardName = board.Name,
             ReturnBoardId = returnBoardId ?? board.Id,
             ReturnGroupBy = returnGroupBy == "category" ? "category" : "status",
+            ReturnAssignees = NormalizeReturnAssignees(returnAssignees),
             CanEdit = canEdit,
             CanEditActualTime = canEdit && (await authorizationService.AuthorizeAsync(User, AppPermissionNames.EditActualTime)).Succeeded,
             IsSubscribed = await db.KanbanCardSubscriptions.AnyAsync(s => s.CardId == id && s.UserId == userId),
@@ -239,5 +244,30 @@ public class CardsController(
             s.Permission == SharePermission.Editable &&
             (s.SharedWithUserId == userId ||
              (s.SharedWithRoleId != null && userRoleIds.Contains(s.SharedWithRoleId))));
+    }
+
+    internal static string? NormalizeReturnAssignees(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return null;
+        }
+
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var normalized = new List<string>();
+        foreach (var part in raw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (part.Length > 128 || part.Any(c => char.IsWhiteSpace(c) || char.IsControl(c)))
+            {
+                continue;
+            }
+
+            if (seen.Add(part))
+            {
+                normalized.Add(part);
+            }
+        }
+
+        return normalized.Count == 0 ? null : string.Join(',', normalized);
     }
 }
