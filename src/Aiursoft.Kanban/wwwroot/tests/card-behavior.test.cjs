@@ -14,7 +14,14 @@ execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'),
   '--target', 'ES2020', '--strict', '--skipLibCheck',
 ], { cwd: path.resolve(__dirname, '..'), stdio: 'pipe' });
 const { resolveDefaultCardDates, resolveCardDateRows } = require(path.join(output, 'kanban-board/card-dates.js'));
-const { matchesCardFilters, filterBoardData } = require(path.join(output, 'kanban-board/filter-state.js'));
+const {
+  matchesCardFilters,
+  filterBoardData,
+  parseAssigneeIdsFromSearch,
+  buildCardDetailUrl,
+  updateSearchWithAssignees,
+  updateHrefWithAssignees,
+} = require(path.join(output, 'kanban-board/filter-state.js'));
 const { resolveItemDates, parseDate } = require(path.join(output, 'gantt-chart/types.js'));
 const cardDetailSource = readFileSync(path.resolve(__dirname, '../src/card-detail-page/index.ts'), 'utf8');
 const cardDetailView = readFileSync(path.resolve(__dirname, '../../Views/Cards/Detail.cshtml'), 'utf8');
@@ -146,4 +153,40 @@ test('category projection preserves each card and its status data without mutati
   assert.equal(groupColumns(data, 'status'), data.columns);
   assert.equal(groups[1].dotClass, dotClass(11));
   assert.equal(groupColumns({ ...data, categories: [...data.categories].reverse() }, 'category')[1].dotClass, dotClass(11));
+});
+
+test('assignee filter querystring parses single, multi, and deduplicated user IDs', () => {
+  assert.deepEqual(parseAssigneeIdsFromSearch('?boardId=2&groupBy=status'), []);
+  assert.deepEqual(parseAssigneeIdsFromSearch('?boardId=2&assignees=user-a'), ['user-a']);
+  assert.deepEqual(
+    parseAssigneeIdsFromSearch('?boardId=2&assignees=user-a,user-b,user-a,%20&assignee=user-c'),
+    ['user-a', 'user-b', 'user-c'],
+  );
+});
+
+test('card detail URL and board links preserve active assignee filters', () => {
+  assert.equal(
+    buildCardDetailUrl(2194, 2, 'status', []),
+    '/Cards/2194?returnBoardId=2&returnGroupBy=status',
+  );
+  assert.equal(
+    buildCardDetailUrl(2194, 2, 'category', ['user-a', 'user-b', 'user-a']),
+    '/Cards/2194?returnBoardId=2&returnGroupBy=category&returnAssignees=user-a%2Cuser-b',
+  );
+  assert.equal(
+    updateSearchWithAssignees('?boardId=2&groupBy=status', ['user-a', 'user-b']),
+    '?boardId=2&groupBy=status&assignees=user-a%2Cuser-b',
+  );
+  assert.equal(
+    updateSearchWithAssignees('?boardId=2&assignees=user-a&assignee=legacy', []),
+    '?boardId=2',
+  );
+  assert.equal(
+    updateHrefWithAssignees('/Kanban?boardId=2&groupBy=category', ['user-a']),
+    '/Kanban?boardId=2&groupBy=category&assignees=user-a',
+  );
+  assert.equal(
+    updateHrefWithAssignees('/Kanban?boardId=2&groupBy=status&assignees=user-a#top', []),
+    '/Kanban?boardId=2&groupBy=status#top',
+  );
 });

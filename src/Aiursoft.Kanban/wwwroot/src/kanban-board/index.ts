@@ -49,7 +49,7 @@ export function KanbanBoard(options: KanbanBoardOptions): KanbanBoardInstance {
     throw new Error('KanbanBoard: container element not found');
   }
 
-  const { data, callbacks, highlightCardId } = options;
+  const { data, callbacks, highlightCardId, initialAssigneeIds } = options;
 
   // ---- State (in closure only) ----
   let currentData = data;
@@ -105,7 +105,10 @@ export function KanbanBoard(options: KanbanBoardOptions): KanbanBoardInstance {
     initColumnEditor(container, callbacks);
 
     // 5. Initialize client-side filters
-    filterInstance = initFilters(container, currentData);
+    filterInstance = initFilters(container, currentData, callbacks.onFilterChanged);
+    if (initialAssigneeIds?.length) {
+      filterInstance.setState({ assigneeIds: initialAssigneeIds });
+    }
 
     // 6. Initialize mobile column switcher
     mobileInstance = initMobile(container);
@@ -149,11 +152,15 @@ export function KanbanBoard(options: KanbanBoardOptions): KanbanBoardInstance {
     initQuickCreate(container, callbacks);
     initColumnEditor(container, callbacks);
 
-    // Re-run filters with new data
+    // Re-run filters with new data, preserving active filter state
+    const previousFilterState = filterInstance?.getState();
     if (filterInstance) {
       filterInstance.destroy();
     }
-    filterInstance = initFilters(container, currentData);
+    filterInstance = initFilters(container, currentData, callbacks.onFilterChanged);
+    if (previousFilterState) {
+      filterInstance.setState(previousFilterState);
+    }
 
     // Re-init mobile
     if (mobileInstance) {

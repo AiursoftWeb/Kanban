@@ -117,6 +117,9 @@ export interface KanbanCallbacks {
 
   /** "Add Column" button clicked */
   onCreateColumn?: () => void;
+
+  /** Active board filters changed */
+  onFilterChanged?: (state: FilterState) => void;
 }
 
 /** Options passed to KanbanBoard() */
@@ -132,6 +135,9 @@ export interface KanbanBoardOptions {
 
   /** Optional: card ID to highlight and scroll to on initial render */
   highlightCardId?: number;
+
+  /** Optional: initial assignee IDs restored from URL querystring */
+  initialAssigneeIds?: string[];
 }
 
 /** Instance returned by KanbanBoard() */

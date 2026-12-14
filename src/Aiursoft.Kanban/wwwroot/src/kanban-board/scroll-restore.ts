@@ -16,7 +16,7 @@ export function scrollToCard(container: HTMLElement, cardId: number): void {
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       const cardEl = container.querySelector<HTMLElement>(`.kanban-card[data-card-id="${cardId}"]`);
-      if (!cardEl) return;
+      if (!cardEl || cardEl.style.display === 'none') return;
 
       // Scroll the card into view
       cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });

@@ -347,6 +347,37 @@ public class PriorityLabelsAssigneeTests : TestBase
         Assert.Contains("You are currently viewing tasks assigned to", html);
     }
 
+    [TestMethod]
+    public async Task CardDetail_PreservesReturnAssigneesInBackAndDeleteReturnLinks()
+    {
+        var (ownerEmail, _) = await RegisterAndLoginAsync();
+        var ownerId = await GetUserIdByEmailAsync(ownerEmail);
+        var (boardId, todoColumnId, _, _) = await CreateBoardWithStatusesAsync(ownerId, "Return Filter Board");
+        var cardId = await CreateCardAsync(todoColumnId, "Filtered Card", assignedUserId: ownerId);
+
+        var withFilterResponse = await Http.GetAsync(
+            $"/Cards/{cardId}?returnBoardId={boardId}&returnGroupBy=category&returnAssignees={Uri.EscapeDataString($"{ownerId},user-2,{ownerId}")}");
+        Assert.AreEqual(HttpStatusCode.OK, withFilterResponse.StatusCode);
+        var withFilterHtml = await withFilterResponse.Content.ReadAsStringAsync();
+
+        var expectedAssigneesQuery = $"{ownerId},user-2";
+        Assert.Contains(
+            $"href=\"/Kanban?boardId={boardId}&amp;highlightCard={cardId}&amp;groupBy=category&amp;assignees={expectedAssigneesQuery}\"",
+            withFilterHtml);
+        Assert.Contains(
+            $"returnBoardUrl: \"/Kanban?boardId={boardId}\\u0026groupBy=category\\u0026assignees={expectedAssigneesQuery}\"",
+            withFilterHtml);
+
+        var withoutFilterResponse = await Http.GetAsync($"/Cards/{cardId}?returnBoardId={boardId}&returnGroupBy=status");
+        Assert.AreEqual(HttpStatusCode.OK, withoutFilterResponse.StatusCode);
+        var withoutFilterHtml = await withoutFilterResponse.Content.ReadAsStringAsync();
+
+        Assert.Contains(
+            $"href=\"/Kanban?boardId={boardId}&amp;highlightCard={cardId}&amp;groupBy=status\"",
+            withoutFilterHtml);
+        Assert.DoesNotContain("assignees=", withoutFilterHtml);
+    }
+
     private async Task AssignPermissionToUserAsync(string userId, string permissionName)
     {
         using var scope = CreateScope();

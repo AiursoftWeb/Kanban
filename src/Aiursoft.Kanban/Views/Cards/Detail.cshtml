@@ -7,8 +7,19 @@
 @{
     var isDarkMode = Context.Request.Cookies["prefer-dark"] == true.ToString();
     var token = Antiforgery.GetAndStoreTokens(Context).RequestToken;
-    var returnBoardUrl = Url.Action("Index", "Kanban", new { boardId = Model.ReturnBoardId, groupBy = Model.ReturnGroupBy }) ?? "/Kanban";
-    var backToBoardUrl = Url.Action("Index", "Kanban", new { boardId = Model.ReturnBoardId, highlightCard = Model.CardId, groupBy = Model.ReturnGroupBy }) ?? returnBoardUrl;
+    var returnBoardUrl = Url.Action("Index", "Kanban", new
+    {
+        boardId = Model.ReturnBoardId,
+        groupBy = Model.ReturnGroupBy,
+        assignees = Model.ReturnAssignees
+    }) ?? "/Kanban";
+    var backToBoardUrl = Url.Action("Index", "Kanban", new
+    {
+        boardId = Model.ReturnBoardId,
+        highlightCard = Model.CardId,
+        groupBy = Model.ReturnGroupBy,
+        assignees = Model.ReturnAssignees
+    }) ?? returnBoardUrl;
     var kanbanImageUploadUrl = StorageService.GetUploadUrl($"kanban-images/{Guid.NewGuid():N}");
 }
 
@@ -883,7 +894,7 @@
                 imageUploadUrl: '@kanbanImageUploadUrl',
                 markdownEditorTheme: '@(isDarkMode ? "vs-dark" : "vs")',
                 mermaidTheme: '@(isDarkMode ? "dark" : "default")',
-                returnBoardUrl: '@returnBoardUrl',
+                returnBoardUrl: @Html.Raw(JsonSerializer.Serialize(returnBoardUrl)),
                 initialTitle: @Html.Raw(JsonSerializer.Serialize(Model.Title)),
                 initialPriority: @Model.Priority,
                 initialAssigneeId: @Html.Raw(JsonSerializer.Serialize(Model.AssigneeId)),

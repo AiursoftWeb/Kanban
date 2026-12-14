@@ -15,3 +15,71 @@ export function filterBoardData(data: BoardData, state: FilterState): BoardData 
       ? column.cards.filter(card => matchesCardFilters(card, state)) : [],
   })) };
 }
+
+export function normalizeAssigneeIds(assigneeIds: readonly string[]): string[] {
+  const seen = new Set<string>();
+  const normalized: string[] = [];
+  for (const raw of assigneeIds) {
+    const trimmed = raw.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    normalized.push(trimmed);
+  }
+  return normalized;
+}
+
+export function parseAssigneeIdsFromSearch(search: string): string[] {
+  const params = new URLSearchParams(search);
+  const rawValues: string[] = [];
+  for (const value of params.getAll('assignees')) {
+    rawValues.push(...value.split(','));
+  }
+  for (const value of params.getAll('assignee')) {
+    rawValues.push(...value.split(','));
+  }
+  return normalizeAssigneeIds(rawValues);
+}
+
+export function serializeAssigneeIds(assigneeIds: readonly string[]): string {
+  return normalizeAssigneeIds(assigneeIds).join(',');
+}
+
+export function buildCardDetailUrl(
+  cardId: number,
+  boardId: number,
+  groupBy: 'status' | 'category',
+  assigneeIds: readonly string[],
+): string {
+  const params = new URLSearchParams({
+    returnBoardId: String(boardId),
+    returnGroupBy: groupBy,
+  });
+  const serialized = serializeAssigneeIds(assigneeIds);
+  if (serialized) {
+    params.set('returnAssignees', serialized);
+  }
+  return `/Cards/${cardId}?${params.toString()}`;
+}
+
+export function updateSearchWithAssignees(search: string, assigneeIds: readonly string[]): string {
+  const params = new URLSearchParams(search);
+  params.delete('assignee');
+  const serialized = serializeAssigneeIds(assigneeIds);
+  if (serialized) {
+    params.set('assignees', serialized);
+  } else {
+    params.delete('assignees');
+  }
+  const query = params.toString();
+  return query ? `?${query}` : '';
+}
+
+export function updateHrefWithAssignees(href: string, assigneeIds: readonly string[]): string {
+  const hashIndex = href.indexOf('#');
+  const hash = hashIndex >= 0 ? href.slice(hashIndex) : '';
+  const withoutHash = hashIndex >= 0 ? href.slice(0, hashIndex) : href;
+  const queryIndex = withoutHash.indexOf('?');
+  const path = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash;
+  const search = queryIndex >= 0 ? withoutHash.slice(queryIndex) : '';
+  return `${path}${updateSearchWithAssignees(search, assigneeIds)}${hash}`;
+}
