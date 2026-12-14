@@ -8,12 +8,36 @@ namespace Aiursoft.Kanban.Tests.IntegrationTests;
 [TestClass]
 public class FloatingAssistantWidgetTests : TestBase
 {
+    private string? _originalEndpoint;
+    private string? _originalModel;
+    private bool _settingsModified;
+
     private async Task ConfigureAgentAsync(string endpoint, string model)
     {
         using var scope = Server!.Services.CreateScope();
         var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+        if (!_settingsModified)
+        {
+            _originalEndpoint = await settings.GetSettingValueAsync(SettingsMap.AnthropicChatEndpoint);
+            _originalModel = await settings.GetSettingValueAsync(SettingsMap.AnthropicModel);
+            _settingsModified = true;
+        }
         await settings.UpdateSettingAsync(SettingsMap.AnthropicChatEndpoint, endpoint);
         await settings.UpdateSettingAsync(SettingsMap.AnthropicModel, model);
+    }
+
+    [TestCleanup]
+    public override async Task CleanServer()
+    {
+        if (_settingsModified && Server != null)
+        {
+            using var scope = Server.Services.CreateScope();
+            var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicChatEndpoint, _originalEndpoint ?? string.Empty);
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicModel, _originalModel ?? "aiursoft-instruct:latest");
+            _settingsModified = false;
+        }
+        await base.CleanServer();
     }
 
     private async Task<(int BoardId, int CardId)> CreateBoardAndCardAsync(bool isPublic = false)
@@ -57,6 +81,7 @@ public class FloatingAssistantWidgetTests : TestBase
     public async Task FloatingWidget_HiddenWhenAgentNotConfigured()
     {
         await LoginAsAdmin();
+        await ConfigureAgentAsync(string.Empty, string.Empty);
         var (boardId, _) = await CreateBoardAndCardAsync();
 
         var response = await Http.GetAsync($"/Kanban/Index?boardId={boardId}");

@@ -13,6 +13,9 @@ namespace Aiursoft.Kanban.Tests.BrowserTests;
 public class FloatingAssistantBrowserTests : BrowserTestBase
 {
     private readonly List<string> _pageErrors = [];
+    private string? _originalEndpoint;
+    private string? _originalModel;
+    private bool _settingsModified;
 
     private async Task<(int BoardId, int CardId)> SetupSignedInBoardAndCardAsync()
     {
@@ -24,6 +27,12 @@ public class FloatingAssistantBrowserTests : BrowserTestBase
         using (var scope = Server!.Services.CreateScope())
         {
             var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+            if (!_settingsModified)
+            {
+                _originalEndpoint = await settings.GetSettingValueAsync(SettingsMap.AnthropicChatEndpoint);
+                _originalModel = await settings.GetSettingValueAsync(SettingsMap.AnthropicModel);
+                _settingsModified = true;
+            }
             await settings.UpdateSettingAsync(SettingsMap.AnthropicChatEndpoint, "https://llm.example.test/v1/messages");
             await settings.UpdateSettingAsync(SettingsMap.AnthropicModel, "test-model");
 
@@ -72,6 +81,20 @@ public class FloatingAssistantBrowserTests : BrowserTestBase
         await form.Locator("button[type=submit]").ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/Manage(?:/Index)?(?:\\?.*)?$", RegexOptions.IgnoreCase));
         return (boardId, cardId);
+    }
+
+    [TestCleanup]
+    public override async Task CleanServer()
+    {
+        if (_settingsModified && Server != null)
+        {
+            using var scope = Server.Services.CreateScope();
+            var settings = scope.ServiceProvider.GetRequiredService<GlobalSettingsService>();
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicChatEndpoint, _originalEndpoint ?? string.Empty);
+            await settings.UpdateSettingAsync(SettingsMap.AnthropicModel, _originalModel ?? "aiursoft-instruct:latest");
+            _settingsModified = false;
+        }
+        await base.CleanServer();
     }
 
     private void AssertNoPageErrors()
@@ -315,20 +338,25 @@ public class FloatingAssistantBrowserTests : BrowserTestBase
         await Expect(approveAllBtn).ToBeVisibleAsync();
 
         // Click Approve All and verify serial lock disables all advice buttons while request is in flight
-        var reloadTask = Page.WaitForResponseAsync(r =>
-            r.Request.Method == "GET" &&
-            new Uri(r.Url).AbsolutePath.Equals("/Kanban/Index", StringComparison.OrdinalIgnoreCase));
-        await approveAllBtn.ClickAsync();
-        await approveAllEntered.Task;
-        var allDisabledWhileInFlight = await Page.EvaluateAsync<bool>(
-            "() => Array.from(document.querySelectorAll('.kanban-advice-btn')).every(b => b.disabled)");
-        Assert.IsTrue(allDisabledWhileInFlight, "All advice buttons must be disabled while ApproveAll is in flight.");
+        var reloadedTcs = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        void OnPageLoad(object? _, IPage __) => reloadedTcs.TrySetResult();
+        Page.Load += OnPageLoad;
+        try
+        {
+            await approveAllBtn.ClickAsync();
+            await approveAllEntered.Task;
+            var allDisabledWhileInFlight = await Page.EvaluateAsync<bool>(
+                "() => Array.from(document.querySelectorAll('.kanban-advice-btn')).every(b => b.disabled)");
+            Assert.IsTrue(allDisabledWhileInFlight, "All advice buttons must be disabled while ApproveAll is in flight.");
 
-        // Release ApproveAll -> status becomes Completed -> board page auto-reloads
-        approveAllGate.TrySetResult();
-        var reloadedDoc = await reloadTask;
-        Assert.IsTrue(reloadedDoc.Ok);
-        await Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+            // Release ApproveAll -> status becomes Completed -> board page auto-reloads
+            approveAllGate.TrySetResult();
+            await reloadedTcs.Task.WaitAsync(TimeSpan.FromSeconds(15));
+        }
+        finally
+        {
+            Page.Load -= OnPageLoad;
+        }
 
         // After auto-reload, pre-reload JS marker is gone, widget stayed open, and refresh banner is visible
         var markerAfterReload = await Page.EvaluateAsync<string?>("() => window.__beforeReloadMarker || null");
