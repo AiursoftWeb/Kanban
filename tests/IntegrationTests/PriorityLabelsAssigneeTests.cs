@@ -360,7 +360,7 @@ public class PriorityLabelsAssigneeTests : TestBase
         Assert.AreEqual(HttpStatusCode.OK, withFilterResponse.StatusCode);
         var withFilterHtml = await withFilterResponse.Content.ReadAsStringAsync();
 
-        var expectedAssigneesQuery = Uri.EscapeDataString($"{ownerId},user-2");
+        var expectedAssigneesQuery = $"{ownerId},user-2";
         Assert.Contains(
             $"href=\"/Kanban?boardId={boardId}&amp;highlightCard={cardId}&amp;groupBy=category&amp;assignees={expectedAssigneesQuery}\"",
             withFilterHtml);
