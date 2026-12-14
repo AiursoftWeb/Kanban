@@ -174,7 +174,8 @@ public sealed class ExamOrchestrator(
                 loadedCandidate.Candidate.Model,
                 loadedCandidate.Authentication,
                 loadedCandidate.Credential,
-                httpClientFactory(loadedCandidate));
+                httpClientFactory(loadedCandidate),
+                loadedCandidate.Candidate.Temperature);
             await using var attempt = KanbanExamAttemptHost.Create(new KanbanExamAttemptHostOptions
             {
                 ModelClient = client,

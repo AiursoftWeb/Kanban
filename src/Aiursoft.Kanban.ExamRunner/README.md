@@ -86,6 +86,7 @@ Candidate fields:
 - `tools`: required, non-empty, duplicate-free, case-sensitive whitelist of names from the production `ToolRegistry`. The whitelist controls both schemas sent to the candidate and tools that can execute.
 - `authentication`: explicit authentication mode described above.
 - `repetitions`: complete independent exam runs; defaults to `1` and must be positive.
+- `temperature`: optional sampling temperature between `0` and `1` (sent as `temperature` in the Messages request body when set; omit to use the endpoint's default). Set `0` for more reproducible exam results.
 - `prompt` / `promptFile`: optional and mutually exclusive system-prompt overrides. `promptFile` is resolved relative to the configuration file. If both are omitted, the production default prompt is used.
 
 The prompt body is not serialized into a report; reports contain its SHA-256 hash.

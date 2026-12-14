@@ -22,6 +22,7 @@ public sealed record CandidateConfiguration
     public required string[] Tools { get; init; }
     public CandidateAuthentication Authentication { get; init; } = new();
     public int Repetitions { get; init; } = 1;
+    public double? Temperature { get; init; }
 
     public ExamCandidate ToExamCandidate(string? resolvedPrompt) => new()
     {
@@ -31,7 +32,8 @@ public sealed record CandidateConfiguration
         StrategyId = StrategyId,
         Prompt = resolvedPrompt,
         Tools = Tools,
-        Repetitions = Repetitions
+        Repetitions = Repetitions,
+        Temperature = Temperature
     };
 }
 

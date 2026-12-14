@@ -24,6 +24,11 @@ public static partial class ExamValidation
         {
             throw new ArgumentException("candidate repetitions must be positive.", nameof(candidate));
         }
+        if (candidate.Temperature.HasValue &&
+            (!double.IsFinite(candidate.Temperature.Value) || candidate.Temperature.Value is < 0 or > 1))
+        {
+            throw new ArgumentException("candidate temperature must be between 0 and 1.", nameof(candidate));
+        }
     }
 
     public static string ResolveContainedPath(string rootDirectory, params string[] segments)

@@ -14,6 +14,7 @@ public sealed class CandidateModelClient : IAgentModelClient, IDisposable
     private readonly string? credential;
     private readonly HttpClient httpClient;
     private readonly bool ownsClient;
+    private readonly double? temperature;
 
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
     {
@@ -26,7 +27,8 @@ public sealed class CandidateModelClient : IAgentModelClient, IDisposable
         string model,
         CandidateAuthentication authentication,
         string? credential,
-        HttpClient? httpClient = null)
+        HttpClient? httpClient = null,
+        double? temperature = null)
     {
         this.endpoint = new Uri(endpoint, UriKind.Absolute);
         this.model = model;
@@ -35,6 +37,7 @@ public sealed class CandidateModelClient : IAgentModelClient, IDisposable
         this.credential = credential;
         this.httpClient = httpClient ?? new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
         ownsClient = httpClient == null;
+        this.temperature = temperature;
     }
 
     public async Task<ClaudeResponse> SendAsync(
@@ -49,6 +52,7 @@ public sealed class CandidateModelClient : IAgentModelClient, IDisposable
         {
             Model = model,
             MaxTokens = maxTokens,
+            Temperature = temperature,
             System = systemPrompt,
             Messages = messages,
             Tools = tools,
