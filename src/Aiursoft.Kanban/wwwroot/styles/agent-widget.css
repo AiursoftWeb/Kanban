@@ -216,8 +216,8 @@ html[data-bs-theme="dark"] .kanban-assistant-root {
     right: 24px;
     bottom: 92px;
     width: min(440px, calc(100vw - 32px));
-    height: min(620px, calc(100dvh - 114px));
-    min-height: 360px;
+    height: min(600px, calc(100dvh - 168px));
+    min-height: 320px;
     background: var(--ka-surface);
     color: var(--ka-text);
     border: 1px solid var(--ka-border);
@@ -242,7 +242,7 @@ html[data-bs-theme="dark"] .kanban-assistant-root {
 
 .kanban-assistant-root.is-expanded .kanban-assistant-panel {
     width: min(680px, calc(100vw - 36px));
-    height: min(760px, calc(100dvh - 114px));
+    height: min(740px, calc(100dvh - 168px));
 }
 
 .kanban-assistant-root.is-open .kanban-assistant-panel {
