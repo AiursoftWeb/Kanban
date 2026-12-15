@@ -12,7 +12,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.Kanban.Controllers;
 
-[LimitPerMin]
 [Authorize]
 public class AgentController(
     IAgentService agentService,
@@ -22,7 +21,11 @@ public class AgentController(
     UserManager<User> userManager,
     MarkItDownService markItDownService) : Controller
 {
+    public static bool IsAgentConfigured(string? endpoint, string? model) =>
+        !string.IsNullOrWhiteSpace(endpoint) && !string.IsNullOrWhiteSpace(model);
+
     [HttpGet]
+    [LimitPerMin(60)]
     [RenderInNavBar(
         NavGroupName = "Features",
         NavGroupOrder = 2,
@@ -60,6 +63,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ConvertExcel(IFormFile? file)
     {
@@ -88,6 +92,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SendMessage([FromBody] SendMessageRequest request)
     {
@@ -122,7 +127,7 @@ public class AgentController(
     }
 
     [HttpGet]
-    [LimitPerMin(120)]
+    [LimitPerMin(240)]
     public async Task<IActionResult> Status(Guid conversationId)
     {
         var userId = userManager.GetUserId(User)!;
@@ -188,6 +193,7 @@ public class AgentController(
     }
 
     [HttpGet]
+    [LimitPerMin(120)]
     public async Task<IActionResult> Sessions()
     {
         var userId = userManager.GetUserId(User)!;
@@ -203,6 +209,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ApproveAdvice(Guid conversationId, Guid adviceId)
     {
@@ -214,6 +221,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> RejectAdvice(Guid conversationId, Guid adviceId)
     {
@@ -225,6 +233,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ApproveAll(Guid conversationId)
     {
@@ -236,6 +245,7 @@ public class AgentController(
     }
 
     [HttpPost]
+    [LimitPerMin(60)]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Cancel(Guid conversationId)
     {

@@ -92,6 +92,22 @@ public class ExamConfigurationTests
             """);
             await Assert.ThrowsExactlyAsync<InvalidOperationException>(() =>
                 ExamConfigurationLoader.LoadAsync(whitelistPath));
+
+            var badTemperaturePath = Path.Combine(directory, "bad-temperature.json");
+            await File.WriteAllTextAsync(badTemperaturePath, """
+            {
+              "scenarios": ["scenario.json"],
+              "candidates": [{
+                "id": "candidate-one",
+                "endpoint": "http://127.0.0.1/v1/messages",
+                "model": "test-model",
+                "tools": ["GetBoards"],
+                "temperature": 1.5
+              }]
+            }
+            """);
+            await Assert.ThrowsExactlyAsync<ArgumentException>(() =>
+                ExamConfigurationLoader.LoadAsync(badTemperaturePath));
         }
         finally
         {
@@ -159,14 +175,51 @@ public class CandidateModelClientTests
         Assert.IsFalse(exception.Message.Contains("top-secret", StringComparison.Ordinal));
     }
 
+    [TestMethod]
+    public async Task SendAsync_IncludesTemperatureOnlyWhenConfigured()
+    {
+        using var defaultHandler = new RecordingHandler();
+        using var defaultHttp = new HttpClient(defaultHandler);
+        using var defaultClient = new CandidateModelClient(
+            "http://127.0.0.1/v1/messages",
+            "test-model",
+            new CandidateAuthentication { Mode = "none" },
+            null,
+            defaultHttp);
+
+        await defaultClient.SendAsync("prompt", [ClaudeMessage.User("hello")], null);
+        Assert.IsNotNull(defaultHandler.RequestBody);
+        using (var defaultDoc = JsonDocument.Parse(defaultHandler.RequestBody))
+        {
+            Assert.IsFalse(defaultDoc.RootElement.TryGetProperty("temperature", out _));
+        }
+
+        using var deterministicHandler = new RecordingHandler();
+        using var deterministicHttp = new HttpClient(deterministicHandler);
+        using var deterministicClient = new CandidateModelClient(
+            "http://127.0.0.1/v1/messages",
+            "test-model",
+            new CandidateAuthentication { Mode = "none" },
+            null,
+            deterministicHttp,
+            temperature: 0);
+
+        await deterministicClient.SendAsync("prompt", [ClaudeMessage.User("hello")], null);
+        Assert.IsNotNull(deterministicHandler.RequestBody);
+        using var deterministicDoc = JsonDocument.Parse(deterministicHandler.RequestBody);
+        Assert.IsTrue(deterministicDoc.RootElement.TryGetProperty("temperature", out var tempElement));
+        Assert.AreEqual(0d, tempElement.GetDouble());
+    }
+
     private sealed class RecordingHandler(
         HttpStatusCode statusCode = HttpStatusCode.OK,
         string? responseBody = null) : HttpMessageHandler
     {
         public string? ApiKey { get; private set; }
         public string? Authorization { get; private set; }
+        public string? RequestBody { get; private set; }
 
-        protected override Task<HttpResponseMessage> SendAsync(
+        protected override async Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request,
             CancellationToken cancellationToken)
         {
@@ -174,13 +227,16 @@ public class CandidateModelClientTests
                 ? values.Single()
                 : null;
             Authorization = request.Headers.Authorization?.ToString();
+            RequestBody = request.Content != null
+                ? await request.Content.ReadAsStringAsync(cancellationToken)
+                : null;
             var body = responseBody ?? """
             {"content":[{"type":"text","text":"done"}],"stop_reason":"end_turn"}
             """;
-            return Task.FromResult(new HttpResponseMessage(statusCode)
+            return new HttpResponseMessage(statusCode)
             {
                 Content = new StringContent(body, Encoding.UTF8, "application/json")
-            });
+            };
         }
     }
 }

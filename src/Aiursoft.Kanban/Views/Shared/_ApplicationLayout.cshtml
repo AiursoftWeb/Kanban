@@ -1,0 +1,94 @@
+@using Aiursoft.Kanban.Configuration
+@using Aiursoft.Kanban.Controllers
+@using Aiursoft.Kanban.Models.CardViewModels
+@using Aiursoft.Kanban.Models.KanbanViewModels
+@using Aiursoft.Kanban.Services
+@inject GlobalSettingsService GlobalSettings
+@{
+    // ReSharper disable once Razor.LayoutNotResolved
+    Layout = "~/Layout/UiStackLayout.cshtml";
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var isExcludedPage =
+        string.Equals(currentController, "Agent", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(currentController, "PublicKanban", StringComparison.OrdinalIgnoreCase);
+
+    var showFloatingAssistant = false;
+    if (!isExcludedPage && User.Identity?.IsAuthenticated == true)
+    {
+        var agentEndpoint = await GlobalSettings.GetSettingValueAsync(SettingsMap.AnthropicChatEndpoint);
+        var agentModel = await GlobalSettings.GetSettingValueAsync(SettingsMap.AnthropicModel);
+        showFloatingAssistant = AgentController.IsAgentConfigured(agentEndpoint, agentModel);
+    }
+
+    var currentBoardId = 0;
+    string? currentBoardName = null;
+    var currentCardId = 0;
+    string? currentCardTitle = null;
+    var canEditCurrentBoard = false;
+    var pageKind = "workspace";
+
+    if (showFloatingAssistant)
+    {
+        ViewData["MarkdownUiLoaded"] = true;
+        switch (ViewContext.ViewData.Model)
+        {
+            case IndexViewModel { CurrentBoard: not null } boardModel:
+                currentBoardId = boardModel.CurrentBoard.Id;
+                currentBoardName = boardModel.CurrentBoard.Name;
+                canEditCurrentBoard = boardModel.CanEditCurrentBoard;
+                pageKind = "board";
+                break;
+            case CardDetailViewModel cardModel when cardModel.BoardId > 0:
+                currentBoardId = cardModel.BoardId;
+                currentBoardName = cardModel.BoardName;
+                currentCardId = cardModel.CardId;
+                currentCardTitle = cardModel.Title;
+                canEditCurrentBoard = cardModel.CanEdit;
+                pageKind = "card";
+                break;
+            case GanttChartViewModel { Board: not null } ganttModel:
+                currentBoardId = ganttModel.Board.Id;
+                currentBoardName = ganttModel.Board.Name;
+                canEditCurrentBoard = false;
+                pageKind = "gantt";
+                break;
+        }
+    }
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section head {
+    @await RenderSectionAsync("head", required: false)
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section styles {
+    @await RenderSectionAsync("styles", required: false)
+    @if (showFloatingAssistant)
+    {
+        <link rel="stylesheet" href="~/styles/agent-widget.css" asp-append-version="true" />
+    }
+}
+@RenderBody()
+@if (showFloatingAssistant)
+{
+    ViewData["AssistantBoardId"] = currentBoardId;
+    ViewData["AssistantBoardName"] = currentBoardName ?? string.Empty;
+    ViewData["AssistantCardId"] = currentCardId;
+    ViewData["AssistantCardTitle"] = currentCardTitle ?? string.Empty;
+    ViewData["AssistantCanEditBoard"] = canEditCurrentBoard;
+    ViewData["AssistantPageKind"] = pageKind;
+    <partial name="_KanbanAssistantWidget" />
+}
+@* ReSharper disable once Razor.SectionNotResolved *@
+@section scripts {
+    @if (showFloatingAssistant)
+    {
+        @* Load before page scripts so Monaco's AMD loader never hijacks window.AiursoftMarkdownUi *@
+        <script src="~/node_modules/@@aiursoft/uistack-markdown-ui/dist/index.global.js" asp-append-version="true"></script>
+    }
+    @await RenderSectionAsync("scripts", required: false)
+    @if (showFloatingAssistant)
+    {
+        <script src="~/scripts/agent-widget.js" asp-append-version="true"></script>
+    }
+}

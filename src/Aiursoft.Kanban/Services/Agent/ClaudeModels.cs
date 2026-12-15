@@ -10,6 +10,10 @@ public class ClaudeRequest
     [JsonPropertyName("max_tokens")]
     public int MaxTokens { get; set; } = 4096;
 
+    [JsonPropertyName("temperature")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? Temperature { get; set; }
+
     [JsonPropertyName("system")]
     public string? System { get; set; }
 

@@ -76,9 +76,12 @@ public class BaselineScenarioTests
             Assert.AreEqual(Path.Combine(fixtureDirectory, "reports"), loaded.OutputDirectory);
 
             var candidate = loaded.Candidates.Single();
-            Assert.AreEqual("aiursoft-instruct", candidate.Candidate.Id);
-            Assert.AreEqual("https://ollama.aiursoft.com/v1/messages", candidate.Candidate.Endpoint);
-            Assert.AreEqual("aiursoft-instruct:latest", candidate.Candidate.Model);
+            Assert.IsFalse(string.IsNullOrWhiteSpace(candidate.Candidate.Id));
+            Assert.IsTrue(
+                Uri.TryCreate(candidate.Candidate.Endpoint, UriKind.Absolute, out var endpointUri) &&
+                endpointUri.Scheme is "http" or "https",
+                "Example candidate endpoint should be an absolute HTTP(S) URL.");
+            Assert.IsFalse(string.IsNullOrWhiteSpace(candidate.Candidate.Model));
             Assert.AreEqual("production", candidate.Candidate.StrategyId);
             Assert.IsGreaterThan(0, candidate.Candidate.Repetitions);
             Assert.AreEqual("apiKey", candidate.Authentication.Mode);

@@ -251,6 +251,7 @@ public sealed record ExamCandidate
     [JsonIgnore]
     public string? ApiKey { get; init; }
     public int Repetitions { get; init; } = 1;
+    public double? Temperature { get; init; }
 }
 
 public sealed record GitMetadata(

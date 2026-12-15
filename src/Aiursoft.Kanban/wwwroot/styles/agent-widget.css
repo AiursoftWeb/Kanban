@@ -1,0 +1,1388 @@
+/* ==========================================================================
+   Kanban Floating AI Assistant Widget
+   Ported from Aiursoft.MarkToHtml floating assistant with Kanban extensions
+   ========================================================================== */
+
+.kanban-assistant-root {
+    --ka-surface: #ffffff;
+    --ka-surface-subtle: #f8fafc;
+    --ka-surface-elevated: #f1f5f9;
+    --ka-header-bg: rgba(248, 250, 252, 0.94);
+    --ka-border: rgba(15, 23, 42, 0.09);
+    --ka-border-strong: rgba(15, 23, 42, 0.16);
+    --ka-text: #0f172a;
+    --ka-text-muted: #64748b;
+    --ka-accent: #2563eb;
+    --ka-accent-hover: #1d4ed8;
+    --ka-accent-soft: rgba(37, 99, 235, 0.09);
+    --ka-accent-border: rgba(37, 99, 235, 0.24);
+    --ka-user-bubble: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    --ka-user-text: #ffffff;
+    --ka-fab-bg: linear-gradient(135deg, #2563eb 0%, #3b82f6 58%, #0ea5e9 100%);
+    --ka-fab-shadow: 0 10px 26px -6px rgba(37, 99, 235, 0.46), 0 3px 8px rgba(15, 23, 42, 0.1);
+    --ka-panel-shadow: 0 22px 52px -12px rgba(15, 23, 42, 0.22), 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+    --ka-code-bg: #f1f5f9;
+    --ka-pre-bg: #0f172a;
+    --ka-pre-text: #f8fafc;
+    --ka-online: #10b981;
+    position: relative;
+    z-index: 1045;
+}
+
+html[data-bs-theme="dark"] .kanban-assistant-root {
+    --ka-surface: #1b202c;
+    --ka-surface-subtle: #222837;
+    --ka-surface-elevated: #283042;
+    --ka-header-bg: rgba(27, 32, 44, 0.94);
+    --ka-border: rgba(255, 255, 255, 0.1);
+    --ka-border-strong: rgba(255, 255, 255, 0.18);
+    --ka-text: #f1f5f9;
+    --ka-text-muted: #94a3b8;
+    --ka-accent: #3b82f6;
+    --ka-accent-hover: #60a5fa;
+    --ka-accent-soft: rgba(59, 130, 246, 0.16);
+    --ka-accent-border: rgba(96, 165, 250, 0.32);
+    --ka-user-bubble: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    --ka-code-bg: rgba(148, 163, 184, 0.18);
+    --ka-pre-bg: #111520;
+    --ka-pre-text: #e2e8f0;
+    --ka-panel-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.56), 0 4px 16px rgba(0, 0, 0, 0.32);
+}
+
+/* ---------- Floating Circular Trigger Button (FAB) ---------- */
+
+.kanban-assistant-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    background: var(--ka-fab-bg);
+    color: #ffffff;
+    box-shadow: var(--ka-fab-shadow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1047;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms ease;
+}
+
+.kanban-assistant-fab:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 14px 30px -6px rgba(37, 99, 235, 0.55), 0 4px 10px rgba(15, 23, 42, 0.14);
+}
+
+.kanban-assistant-fab:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.kanban-assistant-fab:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.45);
+    outline-offset: 3px;
+}
+
+.kanban-assistant-fab-icon {
+    position: absolute;
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+}
+
+.kanban-assistant-fab-mascot {
+    width: 31px;
+    height: 31px;
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.kanban-assistant-fab:hover .kanban-assistant-fab-mascot {
+    transform: rotate(-6deg) scale(1.06);
+}
+
+.kanban-assistant-fab-close {
+    width: 24px;
+    height: 24px;
+    opacity: 0;
+    transform: rotate(-75deg) scale(0.6);
+}
+
+.kanban-assistant-root.is-open .kanban-assistant-fab-mascot {
+    opacity: 0;
+    transform: rotate(75deg) scale(0.6);
+}
+
+.kanban-assistant-root.is-open .kanban-assistant-fab-close {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.kanban-assistant-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: kanbanAssistantBlink 5.6s infinite ease-in-out;
+}
+
+.kanban-assistant-sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: kanbanAssistantSparkle 3.6s infinite ease-in-out;
+}
+
+@keyframes kanbanAssistantBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.14); }
+}
+
+@keyframes kanbanAssistantSparkle {
+    0%, 100% { transform: scale(0.92) rotate(0deg); opacity: 0.85; }
+    50% { transform: scale(1.16) rotate(12deg); opacity: 1; }
+}
+
+.kanban-assistant-fab-tooltip {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translate3d(6px, -50%, 0);
+    background: var(--ka-surface);
+    color: var(--ka-text);
+    border: 1px solid var(--ka-border);
+    box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.14);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kanban-assistant-root:not(.is-open) .kanban-assistant-fab:hover .kanban-assistant-fab-tooltip,
+.kanban-assistant-root:not(.is-open) .kanban-assistant-fab:focus-visible .kanban-assistant-fab-tooltip {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+}
+
+.kanban-assistant-fab-orbit {
+    position: absolute;
+    inset: -5px;
+    border-radius: 999px;
+    border: 2.5px solid transparent;
+    border-top-color: #38bdf8;
+    border-right-color: #2563eb;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+}
+
+.kanban-assistant-root.is-busy .kanban-assistant-fab-orbit {
+    opacity: 1;
+    animation: kanbanAssistantSpin 1.05s linear infinite;
+}
+
+.kanban-assistant-fab-unread {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 13px;
+    height: 13px;
+    border-radius: 999px;
+    background: #10b981;
+    border: 2px solid #ffffff;
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+
+.kanban-assistant-root.has-unread:not(.is-open) .kanban-assistant-fab-unread {
+    transform: scale(1);
+    opacity: 1;
+}
+
+@keyframes kanbanAssistantSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- Floating Chat Panel (Spring Pop-out) ---------- */
+
+.kanban-assistant-backdrop {
+    display: none;
+}
+
+.kanban-assistant-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 92px;
+    width: min(440px, calc(100vw - 32px));
+    height: min(600px, calc(100dvh - 168px));
+    min-height: 320px;
+    background: var(--ka-surface);
+    color: var(--ka-text);
+    border: 1px solid var(--ka-border);
+    border-radius: 18px;
+    box-shadow: var(--ka-panel-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1046;
+    transform-origin: calc(100% - 28px) calc(100% + 20px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 14px, 0) scale(0.85);
+    transition:
+        width 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        height 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 300ms;
+}
+
+.kanban-assistant-root.is-expanded .kanban-assistant-panel {
+    width: min(680px, calc(100vw - 36px));
+    height: min(740px, calc(100dvh - 168px));
+}
+
+.kanban-assistant-root.is-open .kanban-assistant-panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+        width 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        height 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 210ms cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 0s;
+}
+
+.kanban-assistant-root.no-animate .kanban-assistant-panel {
+    transition: none !important;
+}
+
+/* ---------- Panel Header ---------- */
+
+.kanban-assistant-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--ka-header-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ka-border);
+    flex-shrink: 0;
+}
+
+.kanban-assistant-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.kanban-assistant-avatar {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: var(--ka-accent-soft);
+    color: var(--ka-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kanban-assistant-avatar-svg {
+    width: 24px;
+    height: 24px;
+}
+
+.kanban-assistant-online-dot {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--ka-online);
+    border: 2px solid var(--ka-surface);
+}
+
+.kanban-assistant-root.is-busy .kanban-assistant-online-dot {
+    background: var(--ka-accent);
+    animation: kanbanDotPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes kanbanDotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.28); opacity: 0.72; }
+}
+
+.kanban-assistant-title-group {
+    min-width: 0;
+    flex: 1;
+}
+
+.kanban-assistant-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.kanban-assistant-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--ka-text);
+    white-space: nowrap;
+}
+
+.kanban-assistant-mode-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    height: 18px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.kanban-assistant-mode-pill.is-editable {
+    background: rgba(16, 185, 129, 0.14);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+html[data-bs-theme="dark"] .kanban-assistant-mode-pill.is-editable {
+    color: #34d399;
+}
+
+.kanban-assistant-mode-pill.is-readonly {
+    background: var(--ka-accent-soft);
+    color: var(--ka-accent);
+    border: 1px solid var(--ka-accent-border);
+}
+
+.kanban-assistant-context {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    color: var(--ka-text-muted);
+    font-size: 0.74rem;
+    line-height: 1.25;
+    min-width: 0;
+}
+
+.kanban-assistant-context-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--ka-accent);
+}
+
+.kanban-assistant-context-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kanban-assistant-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.kanban-assistant-icon-btn {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--ka-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.kanban-assistant-icon-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.kanban-assistant-icon-btn:hover {
+    background: var(--ka-surface-elevated);
+    color: var(--ka-text);
+    text-decoration: none;
+}
+
+.kanban-assistant-icon-btn.is-active {
+    background: var(--ka-accent-soft);
+    color: var(--ka-accent);
+}
+
+.kanban-assistant-history-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3.5px;
+    border-radius: 999px;
+    background: var(--ka-accent);
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 15px;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: 0 0 0 1.5px var(--ka-surface);
+}
+
+/* ---------- Recent Conversations Switcher Popover ---------- */
+
+.kanban-assistant-history-popover {
+    position: absolute;
+    top: 57px;
+    left: 10px;
+    right: 10px;
+    z-index: 8;
+    background: var(--ka-surface);
+    border: 1px solid var(--ka-border-strong);
+    border-radius: 14px;
+    box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.08);
+    padding: 9px;
+    max-height: 310px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    animation: kanbanPopoverDrop 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kanban-assistant-history-popover[hidden] {
+    display: none !important;
+}
+
+@keyframes kanbanPopoverDrop {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -6px, 0) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.kanban-assistant-history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 4px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ka-text-muted);
+}
+
+.kanban-assistant-history-hint {
+    font-weight: 500;
+    font-size: 0.7rem;
+    opacity: 0.85;
+}
+
+.kanban-assistant-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.kanban-assistant-history-empty {
+    padding: 16px 8px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--ka-text-muted);
+}
+
+.kanban-assistant-history-item {
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--ka-border);
+    background: var(--ka-surface-subtle);
+    padding: 2px;
+    transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.kanban-assistant-history-item:hover {
+    border-color: var(--ka-accent-border);
+    background: var(--ka-surface-elevated);
+}
+
+.kanban-assistant-history-item.is-current {
+    border-color: var(--ka-accent-border);
+    background: var(--ka-accent-soft);
+}
+
+.kanban-assistant-history-select {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--ka-text);
+    text-align: left;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.kanban-assistant-history-title {
+    font-size: 0.81rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kanban-assistant-history-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.7rem;
+    color: var(--ka-text-muted);
+}
+
+.kanban-assistant-history-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 6px;
+    height: 16px;
+    border-radius: 999px;
+    background: var(--ka-accent-soft);
+    color: var(--ka-accent);
+    font-size: 0.66rem;
+    font-weight: 700;
+}
+
+/* ---------- Scrollable Chat Viewport & Welcome Empty State ---------- */
+
+.kanban-assistant-viewport {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 14px 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: thin;
+}
+
+.kanban-assistant-welcome {
+    margin: auto 0;
+    padding: 12px 6px;
+    text-align: center;
+}
+
+.kanban-assistant-welcome-badge {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 10px;
+    border-radius: 14px;
+    background: var(--ka-accent-soft);
+    color: var(--ka-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kanban-assistant-welcome-badge svg {
+    width: 24px;
+    height: 24px;
+}
+
+.kanban-assistant-welcome-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ka-text);
+    margin: 0 0 6px;
+}
+
+.kanban-assistant-welcome-desc {
+    font-size: 0.81rem;
+    color: var(--ka-text-muted);
+    line-height: 1.48;
+    margin: 0 auto 14px;
+    max-width: 330px;
+}
+
+.kanban-assistant-starters {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    align-items: stretch;
+}
+
+.kanban-assistant-starter-chip {
+    text-align: left;
+    background: var(--ka-surface-subtle);
+    color: var(--ka-text);
+    border: 1px solid var(--ka-border);
+    border-radius: 11px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.kanban-assistant-starter-chip:hover {
+    border-color: var(--ka-accent-border);
+    background: var(--ka-accent-soft);
+    color: var(--ka-accent);
+    transform: translateY(-1px);
+}
+
+/* ---------- Message Bubbles ---------- */
+
+.kanban-assistant-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kanban-msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 96%;
+    animation: kanbanMsgSlideIn 210ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes kanbanMsgSlideIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.kanban-msg-user {
+    align-self: flex-end;
+    max-width: 84%;
+}
+
+.kanban-msg-user .kanban-msg-bubble {
+    background: var(--ka-user-bubble);
+    color: var(--ka-user-text);
+    border-radius: 16px 16px 4px 16px;
+    padding: 9px 13px;
+    font-size: 0.87rem;
+    line-height: 1.48;
+    white-space: pre-wrap;
+    word-break: break-word;
+    box-shadow: 0 3px 10px -2px rgba(37, 99, 235, 0.28);
+}
+
+.kanban-msg-assistant {
+    align-self: flex-start;
+    width: 100%;
+    max-width: 98%;
+}
+
+.kanban-msg-assistant .kanban-msg-bubble {
+    background: var(--ka-surface-subtle);
+    color: var(--ka-text);
+    border: 1px solid var(--ka-border);
+    border-radius: 16px 16px 16px 4px;
+    padding: 11px 13px;
+    font-size: 0.87rem;
+    line-height: 1.56;
+    word-break: break-word;
+}
+
+/* Markdown Typography inside Assistant Bubble */
+.kanban-assistant-markdown > :first-child {
+    margin-top: 0;
+}
+
+.kanban-assistant-markdown > :last-child {
+    margin-bottom: 0;
+}
+
+.kanban-assistant-markdown p,
+.kanban-assistant-markdown ul,
+.kanban-assistant-markdown ol,
+.kanban-assistant-markdown pre,
+.kanban-assistant-markdown table {
+    margin-bottom: 0.65rem;
+}
+
+.kanban-assistant-markdown ul,
+.kanban-assistant-markdown ol {
+    padding-left: 1.25rem;
+}
+
+.kanban-assistant-markdown h1,
+.kanban-assistant-markdown h2,
+.kanban-assistant-markdown h3,
+.kanban-assistant-markdown h4 {
+    font-size: 0.94rem;
+    font-weight: 700;
+    margin: 0.7rem 0 0.35rem;
+}
+
+.kanban-assistant-markdown code {
+    background: var(--ka-code-bg);
+    padding: 0.14em 0.38em;
+    border-radius: 5px;
+    font-size: 0.82em;
+    font-family: 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace;
+}
+
+.kanban-assistant-markdown pre {
+    background: var(--ka-pre-bg);
+    color: var(--ka-pre-text);
+    padding: 10px 12px;
+    border-radius: 9px;
+    overflow-x: auto;
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+.kanban-assistant-markdown pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+}
+
+.kanban-assistant-markdown table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.kanban-assistant-markdown th,
+.kanban-assistant-markdown td {
+    border: 1px solid var(--ka-border-strong);
+    padding: 4px 8px;
+}
+
+/* Collapsible Tool Activity Trail */
+.kanban-trail-details {
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--ka-surface);
+    border: 1px solid var(--ka-border);
+    font-size: 0.76rem;
+    overflow: hidden;
+}
+
+.kanban-trail-summary {
+    padding: 6px 10px;
+    cursor: pointer;
+    color: var(--ka-text-muted);
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kanban-trail-summary::-webkit-details-marker {
+    display: none;
+}
+
+.kanban-trail-list {
+    padding: 6px 10px 8px;
+    border-top: 1px solid var(--ka-border);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.kanban-trail-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    color: var(--ka-text-muted);
+}
+
+.kanban-trail-tool-name {
+    font-family: 'Cascadia Code', SFMono-Regular, Consolas, Menlo, monospace;
+    font-size: 0.72rem;
+    color: var(--ka-accent);
+    background: var(--ka-accent-soft);
+    padding: 1px 6px;
+    border-radius: 5px;
+}
+
+/* ---------- Inline Approval Cards & Bulk Approve Bar ---------- */
+
+.kanban-advice-bulk-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 12px;
+    background: var(--ka-accent-soft);
+    border: 1px solid var(--ka-accent-border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ka-text);
+}
+
+.kanban-advice-card {
+    background: var(--ka-surface);
+    border: 1px solid var(--ka-accent-border);
+    border-radius: 14px;
+    padding: 11px 12px;
+    box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+    animation: kanbanMsgSlideIn 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kanban-advice-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.kanban-advice-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ka-text);
+}
+
+.kanban-advice-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: rgba(245, 158, 11, 0.16);
+    color: #b45309;
+    white-space: nowrap;
+}
+
+html[data-bs-theme="dark"] .kanban-advice-status-pill {
+    color: #fbbf24;
+}
+
+.kanban-advice-params {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: var(--ka-surface-subtle);
+    border: 1px solid var(--ka-border);
+    margin-bottom: 8px;
+    font-size: 0.77rem;
+}
+
+.kanban-advice-param-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    line-height: 1.4;
+}
+
+.kanban-advice-param-key {
+    color: var(--ka-text-muted);
+    font-weight: 600;
+    min-width: 72px;
+    flex-shrink: 0;
+}
+
+.kanban-advice-param-value {
+    color: var(--ka-text);
+    word-break: break-word;
+    white-space: pre-wrap;
+    flex: 1;
+}
+
+.kanban-advice-detail {
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: var(--ka-surface-subtle);
+    border: 1px solid var(--ka-border);
+    margin-bottom: 8px;
+    font-size: 0.77rem;
+    color: var(--ka-text);
+    word-break: break-word;
+}
+
+.kanban-advice-resolved {
+    font-size: 0.75rem;
+    color: var(--ka-accent);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.kanban-advice-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kanban-advice-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.kanban-advice-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.kanban-advice-btn-approve {
+    background: #059669;
+    color: #ffffff;
+}
+
+.kanban-advice-btn-approve:hover:not(:disabled) {
+    background: #047857;
+}
+
+.kanban-advice-btn-reject {
+    background: transparent;
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.35);
+}
+
+.kanban-advice-btn-reject:hover:not(:disabled) {
+    background: rgba(220, 38, 38, 0.12);
+}
+
+html[data-bs-theme="dark"] .kanban-advice-btn-reject {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.4);
+}
+
+/* ---------- Live Thinking Stage Card ---------- */
+
+.kanban-assistant-live {
+    background: var(--ka-surface-subtle);
+    border: 1px solid var(--ka-accent-border);
+    border-radius: 16px 16px 16px 4px;
+    padding: 11px 13px;
+    animation: kanbanMsgSlideIn 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kanban-live-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.kanban-live-pulse-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--ka-accent-soft);
+    color: var(--ka-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kanban-live-pulse-icon svg {
+    width: 15px;
+    height: 15px;
+    animation: kanbanLivePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes kanbanLivePulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.82; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+.kanban-live-headline {
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--ka-text) 0%, var(--ka-accent) 50%, var(--ka-text) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: kanbanTextShimmer 2.2s linear infinite;
+}
+
+@keyframes kanbanTextShimmer {
+    to { background-position: 200% center; }
+}
+
+.kanban-live-progress {
+    position: relative;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--ka-accent-soft);
+    overflow: hidden;
+    margin-top: 9px;
+}
+
+.kanban-live-progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--ka-accent), transparent);
+    animation: kanbanProgressSweep 1.35s ease-in-out infinite;
+}
+
+@keyframes kanbanProgressSweep {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(250%); }
+}
+
+/* ---------- Status Banner, Excel Chip & Composer Footer ---------- */
+
+.kanban-assistant-status-banner {
+    margin: 0 12px 8px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    color: var(--ka-text);
+    font-size: 0.77rem;
+    line-height: 1.38;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.kanban-assistant-status-banner[hidden] {
+    display: none !important;
+}
+
+.kanban-assistant-status-banner.is-success {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.kanban-assistant-refresh-btn {
+    padding: 3px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--ka-accent);
+    background: var(--ka-accent);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 140ms ease;
+}
+
+.kanban-assistant-refresh-btn:hover {
+    background: var(--ka-accent-hover);
+}
+
+.kanban-assistant-composer {
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--ka-border);
+    background: var(--ka-surface);
+    flex-shrink: 0;
+}
+
+.kanban-assistant-file-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    margin-bottom: 7px;
+    padding: 4px 8px;
+    border-radius: 9px;
+    background: var(--ka-accent-soft);
+    border: 1px solid var(--ka-accent-border);
+    color: var(--ka-text);
+    font-size: 0.75rem;
+}
+
+.kanban-assistant-file-chip[hidden] {
+    display: none !important;
+}
+
+.kanban-assistant-file-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--ka-accent);
+    flex-shrink: 0;
+}
+
+.kanban-assistant-file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.kanban-assistant-file-remove {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: var(--ka-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.kanban-assistant-file-remove:hover {
+    background: rgba(239, 68, 68, 0.14);
+    color: #ef4444;
+}
+
+.kanban-assistant-file-remove svg {
+    width: 12px;
+    height: 12px;
+}
+
+.kanban-assistant-input-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 6px 7px 6px 7px;
+    border-radius: 15px;
+    background: var(--ka-surface-subtle);
+    border: 1px solid var(--ka-border-strong);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.kanban-assistant-input-wrap:focus-within {
+    border-color: var(--ka-accent);
+    background: var(--ka-surface);
+    box-shadow: 0 0 0 3px var(--ka-accent-soft);
+}
+
+.kanban-assistant-attach-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: var(--ka-text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.kanban-assistant-attach-btn:hover:not(:disabled) {
+    background: var(--ka-surface-elevated);
+    color: var(--ka-accent);
+}
+
+.kanban-assistant-attach-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.kanban-assistant-attach-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.kanban-assistant-textarea {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--ka-text);
+    font-size: 0.87rem;
+    line-height: 1.45;
+    min-height: 24px;
+    max-height: 108px;
+    padding: 3px 2px;
+    resize: none;
+    outline: none;
+    scrollbar-width: thin;
+}
+
+.kanban-assistant-textarea::placeholder {
+    color: var(--ka-text-muted);
+}
+
+.kanban-assistant-composer-btns {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.kanban-assistant-send-btn,
+.kanban-assistant-stop-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 140ms ease, opacity 140ms ease;
+}
+
+.kanban-assistant-send-btn {
+    background: var(--ka-accent);
+    color: #ffffff;
+}
+
+.kanban-assistant-send-btn:hover:not(:disabled) {
+    background: var(--ka-accent-hover);
+    transform: translateY(-1px);
+}
+
+.kanban-assistant-send-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+.kanban-assistant-stop-btn {
+    background: rgba(239, 68, 68, 0.14);
+    color: #ef4444;
+}
+
+.kanban-assistant-stop-btn:hover:not(:disabled) {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.kanban-assistant-send-btn svg,
+.kanban-assistant-stop-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ---------- Mobile Viewport (dvh Bottom Sheet) ---------- */
+
+@media (max-width: 767.98px) {
+    .kanban-assistant-expand-btn {
+        display: none;
+    }
+
+    .kanban-assistant-fab {
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        width: 52px;
+        height: 52px;
+    }
+
+    .kanban-assistant-fab-tooltip {
+        display: none;
+    }
+
+    .kanban-assistant-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.28);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        z-index: 1045;
+        transition: opacity 220ms ease, visibility 0s linear 220ms;
+    }
+
+    .kanban-assistant-root.is-open .kanban-assistant-backdrop {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 220ms ease, visibility 0s linear 0s;
+    }
+
+    .kanban-assistant-panel,
+    .kanban-assistant-root.is-expanded .kanban-assistant-panel {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        width: auto;
+        height: 76dvh;
+        max-height: 80dvh;
+        min-height: 280px;
+        border-radius: 20px;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        transform-origin: bottom center;
+        transform: translate3d(0, 24px, 0) scale(0.96);
+    }
+
+    .kanban-assistant-root.is-open .kanban-assistant-fab {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.75);
+    }
+}
+
+@media print {
+    .kanban-assistant-root {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kanban-assistant-fab,
+    .kanban-assistant-panel,
+    .kanban-assistant-fab-icon,
+    .kanban-assistant-history-popover,
+    .kanban-msg,
+    .kanban-advice-card,
+    .kanban-assistant-eye,
+    .kanban-assistant-sparkle,
+    .kanban-live-progress::after,
+    .kanban-live-headline {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,373 @@
+@{
+    var currentBoardId = ViewData["AssistantBoardId"] is int bid ? bid : 0;
+    var currentBoardName = ViewData["AssistantBoardName"] as string ?? string.Empty;
+    var currentCardId = ViewData["AssistantCardId"] is int cid ? cid : 0;
+    var currentCardTitle = ViewData["AssistantCardTitle"] as string ?? string.Empty;
+    var canEditBoard = ViewData["AssistantCanEditBoard"] is true;
+    var pageKind = ViewData["AssistantPageKind"] as string ?? "workspace";
+    var hasCurrentBoard = currentBoardId > 0 && !string.IsNullOrWhiteSpace(currentBoardName);
+    var hasCurrentCard = currentCardId > 0 && !string.IsNullOrWhiteSpace(currentCardTitle);
+    var fullPageUrl = currentBoardId > 0
+        ? Url.Action("Index", "Agent", new { boardId = currentBoardId })
+        : Url.Action("Index", "Agent");
+    var contextDisplay = hasCurrentCard
+        ? $"{currentBoardName} · {currentCardTitle}"
+        : currentBoardName;
+    var inputPlaceholder = hasCurrentCard
+        ? Localizer["Ask about this card or manage tasks on this board…"].Value
+        : hasCurrentBoard
+            ? Localizer["Ask about this board or manage cards…"].Value
+            : Localizer["Ask across your boards or manage tasks…"].Value;
+}
+
+<div id="kanban-assistant-widget"
+     class="kanban-assistant-root d-print-none"
+     data-board-id="@currentBoardId"
+     data-board-name="@currentBoardName"
+     data-card-id="@currentCardId"
+     data-card-title="@currentCardTitle"
+     data-can-edit="@canEditBoard.ToString().ToLowerInvariant()"
+     data-page-kind="@pageKind">
+    <div id="kanban-assistant-backdrop" class="kanban-assistant-backdrop" aria-hidden="true"></div>
+
+    <section id="kanban-assistant-panel"
+             class="kanban-assistant-panel"
+             role="dialog"
+             aria-modal="false"
+             aria-labelledby="kanban-assistant-heading"
+             aria-hidden="true">
+
+        <header class="kanban-assistant-header">
+            <div class="kanban-assistant-brand">
+                <div class="kanban-assistant-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="kanban-assistant-avatar-svg">
+                        <path d="M18 4.5V8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                        <circle cx="18" cy="3.8" r="1.9" fill="currentColor" />
+                        <rect x="6.5" y="8.5" width="23" height="19.5" rx="7.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.1" />
+                        <rect x="3.8" y="14.5" width="2.7" height="7" rx="1.35" fill="currentColor" />
+                        <rect x="29.5" y="14.5" width="2.7" height="7" rx="1.35" fill="currentColor" />
+                        <ellipse class="kanban-assistant-eye" cx="13.8" cy="17.2" rx="1.9" ry="2.2" fill="currentColor" />
+                        <ellipse class="kanban-assistant-eye" cx="22.2" cy="17.2" rx="1.9" ry="2.2" fill="currentColor" />
+                        <path d="M14.5 22.2C15.6 23.4 16.7 23.9 18 23.9C19.3 23.9 20.4 23.4 21.5 22.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span class="kanban-assistant-online-dot"></span>
+                </div>
+                <div class="kanban-assistant-title-group">
+                    <div class="kanban-assistant-title-row">
+                        <h2 id="kanban-assistant-heading" class="kanban-assistant-title">@Localizer["Kanban Assistant"]</h2>
+                        <span id="kanban-assistant-mode-pill"
+                              class="kanban-assistant-mode-pill @(hasCurrentBoard && canEditBoard ? "is-editable" : "is-readonly")">
+                            @if (hasCurrentCard)
+                            {
+                                @Localizer["Card"]
+                            }
+                            else if (hasCurrentBoard && pageKind == "gantt")
+                            {
+                                @Localizer["Gantt"]
+                            }
+                            else if (hasCurrentBoard)
+                            {
+                                @Localizer["Board"]
+                            }
+                            else
+                            {
+                                @Localizer["All Boards"]
+                            }
+                        </span>
+                    </div>
+                    @if (hasCurrentBoard)
+                    {
+                        <div class="kanban-assistant-context" title="@contextDisplay">
+                            <svg viewBox="0 0 16 16" fill="none" class="kanban-assistant-context-icon" aria-hidden="true">
+                                <rect x="2.2" y="2.5" width="3.2" height="11" rx="0.9" stroke="currentColor" stroke-width="1.3" />
+                                <rect x="6.4" y="2.5" width="3.2" height="7.5" rx="0.9" stroke="currentColor" stroke-width="1.3" />
+                                <rect x="10.6" y="2.5" width="3.2" height="9.2" rx="0.9" stroke="currentColor" stroke-width="1.3" />
+                            </svg>
+                            <span id="kanban-assistant-context-label" class="kanban-assistant-context-label">@contextDisplay</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="kanban-assistant-context">
+                            <span id="kanban-assistant-context-label" class="kanban-assistant-context-label">@Localizer["Manage cards across all your boards"]</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="kanban-assistant-actions">
+                <button id="kanban-assistant-expand"
+                        type="button"
+                        class="kanban-assistant-icon-btn kanban-assistant-expand-btn"
+                        title="@Localizer["Toggle panel width"]"
+                        aria-label="@Localizer["Toggle panel width"]"
+                        aria-pressed="false">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M12.5 4H16V7.5M7.5 16H4V12.5M15.8 4.2L11.2 8.8M4.2 15.8L8.8 11.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                @if (!string.IsNullOrEmpty(fullPageUrl))
+                {
+                    <a id="kanban-assistant-fullscreen"
+                       href="@fullPageUrl"
+                       class="kanban-assistant-icon-btn"
+                       title="@Localizer["Open full-page assistant"]"
+                       aria-label="@Localizer["Open full-page assistant"]">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M11.5 4.2H15.8V8.5M15.6 4.4L9.8 10.2M8.8 5.2H5.6C4.8 5.2 4.2 5.8 4.2 6.6V14.4C4.2 15.2 4.8 15.8 5.6 15.8H13.4C14.2 15.8 14.8 15.2 14.8 14.4V11.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                }
+                <button id="kanban-assistant-history-btn"
+                        type="button"
+                        class="kanban-assistant-icon-btn kanban-assistant-history-btn"
+                        title="@Localizer["Recent conversations"]"
+                        aria-label="@Localizer["Recent conversations"]"
+                        aria-expanded="false"
+                        aria-controls="kanban-assistant-history-popover">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M3.6 10A6.4 6.4 0 1 0 5.5 5.4L3.7 7.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M3.6 3.8V7.2H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M10 6.7V10.2L12.4 11.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span id="kanban-assistant-history-badge" class="kanban-assistant-history-badge" hidden></span>
+                </button>
+                <button id="kanban-assistant-new"
+                        type="button"
+                        class="kanban-assistant-icon-btn"
+                        title="@Localizer["New conversation"]"
+                        aria-label="@Localizer["New conversation"]">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M10 4.2V15.8M4.2 10H15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </button>
+                <button id="kanban-assistant-minimize"
+                        type="button"
+                        class="kanban-assistant-icon-btn"
+                        title="@Localizer["Minimize assistant"]"
+                        aria-label="@Localizer["Minimize assistant"]">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M5.5 7.8L10 12.3L14.5 7.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div id="kanban-assistant-history-popover"
+             class="kanban-assistant-history-popover"
+             role="region"
+             aria-label="@Localizer["Recent conversations"]"
+             hidden>
+            <div class="kanban-assistant-history-head">
+                <span>@Localizer["Recent conversations"]</span>
+                <span class="kanban-assistant-history-hint">@Localizer["Click to resume"]</span>
+            </div>
+            <div id="kanban-assistant-history-list" class="kanban-assistant-history-list"></div>
+            <div id="kanban-assistant-history-empty" class="kanban-assistant-history-empty">
+                @Localizer["No recent conversations yet."]
+            </div>
+        </div>
+
+        <div id="kanban-assistant-viewport" class="kanban-assistant-viewport">
+            <div id="kanban-assistant-welcome" class="kanban-assistant-welcome">
+                <div class="kanban-assistant-welcome-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3L13.9 8.1L19 10L13.9 11.9L12 17L10.1 11.9L5 10L10.1 8.1L12 3Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                        <path d="M18.5 15.5L19.3 17.7L21.5 18.5L19.3 19.3L18.5 21.5L17.7 19.3L15.5 18.5L17.7 17.7L18.5 15.5Z" fill="currentColor" />
+                    </svg>
+                </div>
+                <p class="kanban-assistant-welcome-title">
+                    @if (hasCurrentCard)
+                    {
+                        @Localizer["Manage this card or ask across the board."]
+                    }
+                    else if (hasCurrentBoard)
+                    {
+                        @Localizer["Manage cards on this board with AI."]
+                    }
+                    else
+                    {
+                        @Localizer["Hi! Ask me anything across your Kanban boards."]
+                    }
+                </p>
+                <p class="kanban-assistant-welcome-desc">
+                    @if (hasCurrentBoard)
+                    {
+                        @Localizer["I can query priorities and overdue tasks, create or move cards, organize categories, or import tasks from an .xlsx file — write actions always wait for your approval."]
+                    }
+                    else
+                    {
+                        @Localizer["I can search your tasks across all accessible boards, summarize weekly progress, or batch-create cards from an .xlsx spreadsheet."]
+                    }
+                </p>
+                <div class="kanban-assistant-starters">
+                    @if (hasCurrentCard)
+                    {
+                        <button type="button" class="kanban-assistant-starter-chip" data-starter-prompt="@Localizer["Summarize this card and check related tasks on this board"]">
+                            @Localizer["Summarize this card and check related tasks on this board"]
+                        </button>
+                        <button type="button" class="kanban-assistant-starter-chip" data-starter-prompt="@Localizer["Show all urgent or overdue cards on this board"]">
+                            @Localizer["Show all urgent or overdue cards on this board"]
+                        </button>
+                    }
+                    else if (hasCurrentBoard)
+                    {
+                        <button type="button" class="kanban-assistant-starter-chip" data-starter-prompt="@Localizer["Show overdue and urgent cards on this board"]">
+                            @Localizer["Show overdue and urgent cards on this board"]
+                        </button>
+                        <button type="button" class="kanban-assistant-starter-chip" data-starter-prompt="@Localizer["List unassigned cards on this board"]">
+                            @Localizer["List unassigned cards on this board"]
+                        </button>
+                        <button type="button" class="kanban-assistant-starter-chip" data-starter-prompt="@Localizer["Summarize the current progress of this board"]">
+                            @Localizer["Summarize the current progress of this board"]
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button" class="kanban-assistant-starter-chip" data-starter-prompt="@Localizer["List my current tasks sorted by priority"]">
+                            @Localizer["List my current tasks sorted by priority"]
+                        </button>
+                        <button type="button" class="kanban-assistant-starter-chip" data-starter-prompt="@Localizer["Summarize the tasks I completed this week"]">
+                            @Localizer["Summarize the tasks I completed this week"]
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div id="kanban-assistant-chat" class="kanban-assistant-messages" aria-live="polite"></div>
+
+            <div id="kanban-assistant-live" class="kanban-assistant-live" hidden aria-live="polite"></div>
+        </div>
+
+        <div id="kanban-assistant-status" class="kanban-assistant-status-banner" role="status" hidden></div>
+
+        <form id="kanban-assistant-form"
+              class="kanban-assistant-composer"
+              method="post"
+              data-send="@Url.Action("SendMessage", "Agent")"
+              data-status="@Url.Action("Status", "Agent")"
+              data-cancel="@Url.Action("Cancel", "Agent")"
+              data-approve="@Url.Action("ApproveAdvice", "Agent")"
+              data-reject="@Url.Action("RejectAdvice", "Agent")"
+              data-approve-all="@Url.Action("ApproveAll", "Agent")"
+              data-sessions="@Url.Action("Sessions", "Agent")"
+              data-convert-excel="@Url.Action("ConvertExcel", "Agent")"
+              data-history-current="@Localizer["Current"]"
+              data-history-thinking="@Localizer["Generating…"]"
+              data-history-approval="@Localizer["Pending approval"]"
+              data-history-error="@Localizer["Error"]"
+              data-history-untitled="@Localizer["Untitled conversation"]"
+              data-thinking-board="@Localizer["Checking your board and drafting a response…"]"
+              data-thinking-general="@Localizer["Searching your boards and drafting a response…"]"
+              data-awaiting-approval="@Localizer["Review the proposed action(s) above before executing."]"
+              data-approving="@Localizer["Applying approved action…"]"
+              data-approving-all="@Localizer["Applying all approved actions…"]"
+              data-rejecting="@Localizer["Rejecting proposed action…"]"
+              data-cancelling="@Localizer["Stopping the current turn…"]"
+              data-cancelled="@Localizer["Stopped generating."]"
+              data-error="@Localizer["The request could not be completed. Please try again."]"
+              data-lost="@Localizer["This conversation expired. Start a new conversation to continue."]"
+              data-retrying="@Localizer["Connection interrupted. Reconnecting…"]"
+              data-rate-limited="@Localizer["Too many requests. Backing off automatically…"]"
+              data-trail-tools="@Localizer["Tool activity"]"
+              data-advice-pending="@Localizer["Pending approval"]"
+              data-advice-approve="@Localizer["Approve"]"
+              data-advice-reject="@Localizer["Reject"]"
+              data-advice-approve-all="@Localizer["Approve All"]"
+              data-advice-pending-count="@Localizer["pending actions"]"
+              data-excel-only-xlsx="@Localizer["Only .xlsx files are supported. Please convert .xls to .xlsx before uploading."]"
+              data-excel-too-large="@Localizer["File size exceeds 10 MB limit."]"
+              data-excel-uploading="@Localizer["Converting Excel spreadsheet…"]"
+              data-excel-attached="@Localizer["Excel file attached."]"
+              data-excel-failed="@Localizer["Excel upload failed. Please try again."]"
+              data-board-updated="@Localizer["Board data changed. Refresh to see the latest state."]"
+              data-board-refreshed="@Localizer["Page refreshed with the latest board changes."]"
+              data-refresh-now="@Localizer["Refresh now"]">
+            @Html.AntiForgeryToken()
+            <input type="file" accept=".xlsx" id="kanban-assistant-excel-input" hidden />
+            <div id="kanban-assistant-file-chip" class="kanban-assistant-file-chip" hidden>
+                <svg viewBox="0 0 16 16" fill="none" class="kanban-assistant-file-icon" aria-hidden="true">
+                    <path d="M4 2.2H9.6L12.5 5.1V13.2C12.5 13.8 12 14.2 11.5 14.2H4C3.4 14.2 3 13.8 3 13.2V3.2C3 2.6 3.4 2.2 4 2.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                    <path d="M5.4 8.2L10.6 8.2M5.4 10.7L10.6 10.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+                <span id="kanban-assistant-file-name" class="kanban-assistant-file-name"></span>
+                <button id="kanban-assistant-file-remove"
+                        type="button"
+                        class="kanban-assistant-file-remove"
+                        title="@Localizer["Remove file"]"
+                        aria-label="@Localizer["Remove file"]">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="kanban-assistant-input-wrap">
+                <button id="kanban-assistant-attach"
+                        type="button"
+                        class="kanban-assistant-attach-btn"
+                        title="@Localizer["Attach Excel (.xlsx)"]"
+                        aria-label="@Localizer["Attach Excel (.xlsx)"]">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M14.2 8.8L8.4 14.6C7.1 15.9 5 15.9 3.7 14.6C2.4 13.3 2.4 11.2 3.7 9.9L10.4 3.2C11.3 2.3 12.8 2.3 13.7 3.2C14.6 4.1 14.6 5.6 13.7 6.5L7.4 12.8C6.9 13.3 6.1 13.3 5.6 12.8C5.1 12.3 5.1 11.5 5.6 11L11.2 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <label for="kanban-assistant-input" class="visually-hidden">@Localizer["Ask Kanban Assistant"]</label>
+                <textarea id="kanban-assistant-input"
+                          name="Message"
+                          class="kanban-assistant-textarea"
+                          rows="1"
+                          maxlength="4000"
+                          placeholder="@inputPlaceholder"
+                          required></textarea>
+                <div class="kanban-assistant-composer-btns">
+                    <button id="kanban-assistant-cancel"
+                            type="button"
+                            class="kanban-assistant-stop-btn"
+                            hidden
+                            title="@Localizer["Stop generating"]"
+                            aria-label="@Localizer["Stop generating"]">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <rect x="5.8" y="5.8" width="8.4" height="8.4" rx="1.8" fill="currentColor" />
+                        </svg>
+                    </button>
+                    <button id="kanban-assistant-send"
+                            type="submit"
+                            class="kanban-assistant-send-btn"
+                            title="@Localizer["Send message"]"
+                            aria-label="@Localizer["Send message"]">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M10 15.2V4.8M10 4.8L5.5 9.3M10 4.8L14.5 9.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <button id="kanban-assistant-toggle"
+            type="button"
+            class="kanban-assistant-fab"
+            aria-expanded="false"
+            aria-controls="kanban-assistant-panel"
+            aria-label="@Localizer["Ask Kanban Assistant"]">
+        <span class="kanban-assistant-fab-orbit" aria-hidden="true"></span>
+        <span class="kanban-assistant-fab-unread" aria-hidden="true"></span>
+        <span class="kanban-assistant-fab-tooltip" aria-hidden="true">@Localizer["Ask Kanban Assistant"]</span>
+
+        <svg class="kanban-assistant-fab-icon kanban-assistant-fab-mascot" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 5.5V9.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+            <circle cx="20" cy="4.8" r="2.1" fill="currentColor" />
+            <rect x="7.8" y="9.8" width="24.4" height="20.6" rx="8.4" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.3" />
+            <rect x="4.8" y="16.4" width="3" height="7.4" rx="1.5" fill="currentColor" />
+            <rect x="32.2" y="16.4" width="3" height="7.4" rx="1.5" fill="currentColor" />
+            <ellipse class="kanban-assistant-eye" cx="15.4" cy="19.2" rx="2.1" ry="2.4" fill="currentColor" />
+            <ellipse class="kanban-assistant-eye" cx="24.6" cy="19.2" rx="2.1" ry="2.4" fill="currentColor" />
+            <path d="M16.1 24.6C17.2 25.8 18.5 26.4 20 26.4C21.5 26.4 22.8 25.8 23.9 24.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            <path class="kanban-assistant-sparkle" d="M32.8 5.2L33.7 7.6L36.1 8.5L33.7 9.4L32.8 11.8L31.9 9.4L29.5 8.5L31.9 7.6L32.8 5.2Z" fill="currentColor" />
+        </svg>
+
+        <svg class="kanban-assistant-fab-icon kanban-assistant-fab-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6.5 9.5L12 15L17.5 9.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+</div>

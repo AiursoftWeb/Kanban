@@ -5,9 +5,9 @@
   "failBelow": 70,
   "candidates": [
     {
-      "id": "aiursoft-instruct",
+      "id": "aiursoft-background-job",
       "endpoint": "https://ollama.aiursoft.com/v1/messages",
-      "model": "aiursoft-instruct:latest",
+      "model": "aiursoft-background-jobs:latest",
       "strategyId": "production",
       "tools": [
         "AddLabel",
@@ -68,7 +68,8 @@
         "mode": "apiKey",
         "environmentVariable": "ANTHROPIC_AUTH_TOKEN"
       },
-      "repetitions": 5
+      "repetitions": 3,
+      "temperature": 0
     }
   ]
 }
