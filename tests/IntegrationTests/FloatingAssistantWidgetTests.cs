@@ -8,6 +8,8 @@ namespace Aiursoft.Kanban.Tests.IntegrationTests;
 [TestClass]
 public class FloatingAssistantWidgetTests : TestBase
 {
+    private static readonly HttpClient AnonymousClient = new();
+
     private string? _originalEndpoint;
     private string? _originalModel;
     private bool _settingsModified;
@@ -168,8 +170,7 @@ public class FloatingAssistantWidgetTests : TestBase
         Assert.DoesNotContain("id=\"kanban-assistant-widget\"", authPublicHtml);
 
         // Public board page (anonymous) must not render the floating widget
-        using var anonymousClient = new HttpClient { BaseAddress = Http.BaseAddress };
-        var anonPublicResponse = await anonymousClient.GetAsync($"/PublicKanban/View/{publicBoardId}");
+        var anonPublicResponse = await AnonymousClient.GetAsync(new Uri(Http.BaseAddress!, $"/PublicKanban/View/{publicBoardId}"));
         anonPublicResponse.EnsureSuccessStatusCode();
         var anonPublicHtml = await anonPublicResponse.Content.ReadAsStringAsync();
         Assert.DoesNotContain("id=\"kanban-assistant-widget\"", anonPublicHtml);
