@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All Boards" xml:space="preserve">
+    <value>Tất cả Bảng</value>
+  </data>
+  <data name="Applying all approved actions…" xml:space="preserve">
+    <value>Đang áp dụng tất cả các hành động đã được phê duyệt…</value>
+  </data>
+  <data name="Applying approved action…" xml:space="preserve">
+    <value>Đang áp dụng hành động đã phê duyệt…</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Duyệt</value>
+  </data>
+  <data name="Approve All" xml:space="preserve">
+    <value>Duyệt tất cả</value>
+  </data>
+  <data name="Ask Kanban Assistant" xml:space="preserve">
+    <value>Hỏi Trợ lý Kanban</value>
+  </data>
+  <data name="Ask about this board or manage cards…" xml:space="preserve">
+    <value>Hỏi về bảng này hoặc quản lý các thẻ…</value>
+  </data>
+  <data name="Ask about this card or manage tasks on this board…" xml:space="preserve">
+    <value>Hỏi về thẻ này hoặc quản lý các tác vụ trên bảng này…</value>
+  </data>
+  <data name="Ask across your boards or manage tasks…" xml:space="preserve">
+    <value>Hỏi trên các bảng của bạn hoặc quản lý các tác vụ…</value>
+  </data>
+  <data name="Attach Excel (.xlsx)" xml:space="preserve">
+    <value>Đính kèm Excel (.xlsx)</value>
+  </data>
+  <data name="Board" xml:space="preserve">
+    <value>Bảng</value>
+  </data>
+  <data name="Board data changed. Refresh to see the latest state." xml:space="preserve">
+    <value>Dữ liệu bảng đã thay đổi. Làm mới để xem trạng thái mới nhất.</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Thẻ</value>
+  </data>
+  <data name="Checking your board and drafting a response…" xml:space="preserve">
+    <value>Đang kiểm tra bảng của bạn và soạn thảo phản hồi…</value>
+  </data>
+  <data name="Click to resume" xml:space="preserve">
+    <value>Nhấp để tiếp tục</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Mất kết nối. Đang kết nối lại…</value>
+  </data>
+  <data name="Converting Excel spreadsheet…" xml:space="preserve">
+    <value>Đang chuyển đổi bảng tính Excel…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Hiện tại</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="Excel file attached." xml:space="preserve">
+    <value>Đã đính kèm tệp Excel.</value>
+  </data>
+  <data name="Excel upload failed. Please try again." xml:space="preserve">
+    <value>Tải lên Excel thất bại. Vui lòng thử lại.</value>
+  </data>
+  <data name="File size exceeds 10 MB limit." xml:space="preserve">
+    <value>Kích thước tệp vượt quá giới hạn 10 MB.</value>
+  </data>
+  <data name="Gantt" xml:space="preserve">
+    <value>Gantt</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Đang tạo…</value>
+  </data>
+  <data name="Hi! Ask me anything across your Kanban boards." xml:space="preserve">
+    <value>Xin chào! Hãy hỏi tôi bất cứ điều gì trên các bảng Kanban của bạn.</value>
+  </data>
+  <data name="I can query priorities and overdue tasks, create or move cards, organize categories, or import tasks from an .xlsx file — write actions always wait for your approval." xml:space="preserve">
+    <value>Tôi có thể truy vấn mức độ ưu tiên và các tác vụ quá hạn, tạo hoặc di chuyển thẻ, tổ chức danh mục, hoặc nhập tác vụ từ tệp .xlsx — các thao tác ghi luôn chờ sự phê duyệt của bạn.</value>
+  </data>
+  <data name="I can search your tasks across all accessible boards, summarize weekly progress, or batch-create cards from an .xlsx spreadsheet." xml:space="preserve">
+    <value>Tôi có thể tìm kiếm các tác vụ của bạn trên tất cả các bảng có quyền truy cập, tóm tắt tiến độ hàng tuần hoặc tạo hàng loạt thẻ từ bảng tính .xlsx.</value>
+  </data>
+  <data name="Kanban Assistant" xml:space="preserve">
+    <value>Trợ lý Kanban</value>
+  </data>
+  <data name="List my current tasks sorted by priority" xml:space="preserve">
+    <value>Liệt kê các tác vụ hiện tại của tôi theo thứ tự ưu tiên</value>
+  </data>
+  <data name="List unassigned cards on this board" xml:space="preserve">
+    <value>Liệt kê các thẻ chưa được phân công trên bảng này</value>
+  </data>
+  <data name="Manage cards across all your boards" xml:space="preserve">
+    <value>Quản lý thẻ trên tất cả các bảng của bạn</value>
+  </data>
+  <data name="Manage cards on this board with AI." xml:space="preserve">
+    <value>Quản lý các thẻ trên bảng này bằng AI.</value>
+  </data>
+  <data name="Manage this card or ask across the board." xml:space="preserve">
+    <value>Quản lý thẻ này hoặc hỏi về toàn bộ bảng.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Thu gọn trợ lý</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Cuộc trò chuyện mới</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Chưa có cuộc trò chuyện gần đây.</value>
+  </data>
+  <data name="Only .xlsx files are supported. Please convert .xls to .xlsx before uploading." xml:space="preserve">
+    <value>Chỉ hỗ trợ tệp .xlsx. Vui lòng chuyển đổi .xls sang .xlsx trước khi tải lên.</value>
+  </data>
+  <data name="Open full-page assistant" xml:space="preserve">
+    <value>Mở trợ lý toàn trang</value>
+  </data>
+  <data name="Page refreshed with the latest board changes." xml:space="preserve">
+    <value>Trang đã được làm mới với các thay đổi mới nhất của bảng.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>Chờ phê duyệt</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Cuộc trò chuyện gần đây</value>
+  </data>
+  <data name="Refresh now" xml:space="preserve">
+    <value>Làm mới ngay</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Từ chối</value>
+  </data>
+  <data name="Rejecting proposed action…" xml:space="preserve">
+    <value>Đang từ chối hành động đề xuất…</value>
+  </data>
+  <data name="Remove file" xml:space="preserve">
+    <value>Xóa tệp</value>
+  </data>
+  <data name="Review the proposed action(s) above before executing." xml:space="preserve">
+    <value>Hãy xem xét hành động được đề xuất ở trên trước khi thực hiện.</value>
+  </data>
+  <data name="Searching your boards and drafting a response…" xml:space="preserve">
+    <value>Đang tìm kiếm các bảng của bạn và soạn thảo phản hồi…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Gửi tin nhắn</value>
+  </data>
+  <data name="Show all urgent or overdue cards on this board" xml:space="preserve">
+    <value>Hiển thị tất cả các thẻ khẩn cấp hoặc quá hạn trên bảng này</value>
+  </data>
+  <data name="Show overdue and urgent cards on this board" xml:space="preserve">
+    <value>Hiển thị các thẻ quá hạn và khẩn cấp trên bảng này</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Dừng tạo</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Đã dừng tạo.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Đang dừng lượt hiện tại…</value>
+  </data>
+  <data name="Summarize the current progress of this board" xml:space="preserve">
+    <value>Tóm tắt tiến độ hiện tại của bảng này</value>
+  </data>
+  <data name="Summarize the tasks I completed this week" xml:space="preserve">
+    <value>Tóm tắt các tác vụ tôi đã hoàn thành trong tuần này</value>
+  </data>
+  <data name="Summarize this card and check related tasks on this board" xml:space="preserve">
+    <value>Tóm tắt thẻ này và kiểm tra các tác vụ liên quan trên bảng này</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Yêu cầu không thể hoàn tất. Vui lòng thử lại.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Cuộc trò chuyện này đã hết hạn. Bắt đầu một cuộc trò chuyện mới để tiếp tục.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Chuyển đổi chiều rộng bảng</value>
+  </data>
+  <data name="Too many requests. Backing off automatically…" xml:space="preserve">
+    <value>Quá nhiều yêu cầu. Đang tự động giảm tần suất…</value>
+  </data>
+  <data name="Tool activity" xml:space="preserve">
+    <value>Hoạt động công cụ</value>
+  </data>
+  <data name="Untitled conversation" xml:space="preserve">
+    <value>Cuộc trò chuyện chưa đặt tên</value>
+  </data>
+  <data name="pending actions" xml:space="preserve">
+    <value>hành động đang chờ</value>
+  </data>
+
+</root>

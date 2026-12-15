@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All Boards" xml:space="preserve">
+    <value>Tüm Panolar</value>
+  </data>
+  <data name="Applying all approved actions…" xml:space="preserve">
+    <value>Onaylanan tüm işlemler uygulanıyor…</value>
+  </data>
+  <data name="Applying approved action…" xml:space="preserve">
+    <value>Onaylanan işlem uygulanıyor…</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Onayla</value>
+  </data>
+  <data name="Approve All" xml:space="preserve">
+    <value>Tümünü Onayla</value>
+  </data>
+  <data name="Ask Kanban Assistant" xml:space="preserve">
+    <value>Kanban Asistanına Sor</value>
+  </data>
+  <data name="Ask about this board or manage cards…" xml:space="preserve">
+    <value>Bu pano hakkında soru sorun veya kartları yönetin…</value>
+  </data>
+  <data name="Ask about this card or manage tasks on this board…" xml:space="preserve">
+    <value>Bu kart hakkında soru sorun veya bu panodaki görevleri yönetin…</value>
+  </data>
+  <data name="Ask across your boards or manage tasks…" xml:space="preserve">
+    <value>Panolarınızda sorun veya görevleri yönetin…</value>
+  </data>
+  <data name="Attach Excel (.xlsx)" xml:space="preserve">
+    <value>Excel (.xlsx) Ekle</value>
+  </data>
+  <data name="Board" xml:space="preserve">
+    <value>Pano</value>
+  </data>
+  <data name="Board data changed. Refresh to see the latest state." xml:space="preserve">
+    <value>Panoyu güncelleme verileri değişti. Son durumu görmek için yenileyin.</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Kart</value>
+  </data>
+  <data name="Checking your board and drafting a response…" xml:space="preserve">
+    <value>Panonuzu kontrol edip bir yanıt hazırlıyorum…</value>
+  </data>
+  <data name="Click to resume" xml:space="preserve">
+    <value>Devam etmek için tıklayın</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Bağlantı kesildi. Yeniden bağlanılıyor…</value>
+  </data>
+  <data name="Converting Excel spreadsheet…" xml:space="preserve">
+    <value>Excel çalışma sayfası dönüştürülüyor…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Güncel</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="Excel file attached." xml:space="preserve">
+    <value>Excel dosyası eklendi.</value>
+  </data>
+  <data name="Excel upload failed. Please try again." xml:space="preserve">
+    <value>Excel yüklemesi başarısız oldu. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="File size exceeds 10 MB limit." xml:space="preserve">
+    <value>Dosya boyutu 10 MB sınırını aşıyor.</value>
+  </data>
+  <data name="Gantt" xml:space="preserve">
+    <value>Gantt</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Oluşturuluyor…</value>
+  </data>
+  <data name="Hi! Ask me anything across your Kanban boards." xml:space="preserve">
+    <value>Merhaba! Kanban panolarınızda istediğinizi sorabilirsiniz.</value>
+  </data>
+  <data name="I can query priorities and overdue tasks, create or move cards, organize categories, or import tasks from an .xlsx file — write actions always wait for your approval." xml:space="preserve">
+    <value>Öncelikleri ve vadesi geçen görevleri sorgulayabilir, kartlar oluşturabilir veya taşıyabilir, kategorileri düzenleyebilir veya görevleri bir .xlsx dosyasından içe aktarabilirim — yazma işlemleri her zaman onayınızı bekler.</value>
+  </data>
+  <data name="I can search your tasks across all accessible boards, summarize weekly progress, or batch-create cards from an .xlsx spreadsheet." xml:space="preserve">
+    <value>Erişilebilir tüm panolar arasında görevlerinizi arayabilir, haftalık ilerlemeyi özetleyebilir veya bir .xlsx çalışma sayfasından toplu olarak kart oluşturabilirim.</value>
+  </data>
+  <data name="Kanban Assistant" xml:space="preserve">
+    <value>Kanban Asistanı</value>
+  </data>
+  <data name="List my current tasks sorted by priority" xml:space="preserve">
+    <value>Önceliğe göre sıralanmış güncel görevlerimi listele</value>
+  </data>
+  <data name="List unassigned cards on this board" xml:space="preserve">
+    <value>Bu panodaki atanan kartları listele</value>
+  </data>
+  <data name="Manage cards across all your boards" xml:space="preserve">
+    <value>Tüm panolarınızdaki kartları yönetin</value>
+  </data>
+  <data name="Manage cards on this board with AI." xml:space="preserve">
+    <value>Bu panodaki kartları yapay zeka ile yönetin.</value>
+  </data>
+  <data name="Manage this card or ask across the board." xml:space="preserve">
+    <value>Bu kartı yönetin veya panoda genel olarak sorun.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Asistanı küçült</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Yeni sohbet</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Henüz yakın sohbet yok.</value>
+  </data>
+  <data name="Only .xlsx files are supported. Please convert .xls to .xlsx before uploading." xml:space="preserve">
+    <value>Yalnızca .xlsx dosyaları desteklenir. Yüklemeden önce .xls dosyalarını .xlsx olarak dönüştürün.</value>
+  </data>
+  <data name="Open full-page assistant" xml:space="preserve">
+    <value>Tam sayfa asistanını aç</value>
+  </data>
+  <data name="Page refreshed with the latest board changes." xml:space="preserve">
+    <value>Sayfa, panodaki en son değişikliklerle yenilendi.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>Onay bekleniyor</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Son konuşmalar</value>
+  </data>
+  <data name="Refresh now" xml:space="preserve">
+    <value>Şimdi yenile</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Reddet</value>
+  </data>
+  <data name="Rejecting proposed action…" xml:space="preserve">
+    <value>Önerilen işlem reddediliyor…</value>
+  </data>
+  <data name="Remove file" xml:space="preserve">
+    <value>Dosyayı kaldır</value>
+  </data>
+  <data name="Review the proposed action(s) above before executing." xml:space="preserve">
+    <value>Yürütmeye başlamadan önce yukarıdaki önerilen işlem(ler)i gözden geçirin.</value>
+  </data>
+  <data name="Searching your boards and drafting a response…" xml:space="preserve">
+    <value>Panolarınızı arıyor ve yanıt hazırlıyor…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Mesajı gönder</value>
+  </data>
+  <data name="Show all urgent or overdue cards on this board" xml:space="preserve">
+    <value>Bu panodaki tüm acil veya gecikmiş kartları göster</value>
+  </data>
+  <data name="Show overdue and urgent cards on this board" xml:space="preserve">
+    <value>Bu panodaki vadesi geçen ve acil kartları göster</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Üretimi durdur</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Üretilme durduruldu.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Mevcut tur durduruluyor…</value>
+  </data>
+  <data name="Summarize the current progress of this board" xml:space="preserve">
+    <value>Bu panonun mevcut ilerlemesini özetle</value>
+  </data>
+  <data name="Summarize the tasks I completed this week" xml:space="preserve">
+    <value>Bu hafta tamamladığım görevleri özetle</value>
+  </data>
+  <data name="Summarize this card and check related tasks on this board" xml:space="preserve">
+    <value>Bu kartı özetle ve bu panodaki ilgili görevleri kontrol et</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>İstek tamamlanamadı. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Bu sohbetin süresi doldu. Devam etmek için yeni bir sohbet başlatın.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Panel genişliğini değiştir</value>
+  </data>
+  <data name="Too many requests. Backing off automatically…" xml:space="preserve">
+    <value>Çok fazla istek. Otomatik olarak geri çekiliyor…</value>
+  </data>
+  <data name="Tool activity" xml:space="preserve">
+    <value>Araç etkinliği</value>
+  </data>
+  <data name="Untitled conversation" xml:space="preserve">
+    <value>Başlıksız sohbet</value>
+  </data>
+  <data name="pending actions" xml:space="preserve">
+    <value>bekleyen işlemler</value>
+  </data>
+
+</root>

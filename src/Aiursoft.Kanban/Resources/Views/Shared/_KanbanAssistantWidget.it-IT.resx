@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All Boards" xml:space="preserve">
+    <value>Tutte le board</value>
+  </data>
+  <data name="Applying all approved actions…" xml:space="preserve">
+    <value>Applicazione di tutte le azioni approvate…</value>
+  </data>
+  <data name="Applying approved action…" xml:space="preserve">
+    <value>Applicazione dell&apos;azione approvata…</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Approva</value>
+  </data>
+  <data name="Approve All" xml:space="preserve">
+    <value>Approva tutto</value>
+  </data>
+  <data name="Ask Kanban Assistant" xml:space="preserve">
+    <value>Chiedi all&apos;assistente Kanban</value>
+  </data>
+  <data name="Ask about this board or manage cards…" xml:space="preserve">
+    <value>Fai domande su questa board o gestisci le carte…</value>
+  </data>
+  <data name="Ask about this card or manage tasks on this board…" xml:space="preserve">
+    <value>Chiedi informazioni su questa card o gestisci le attività di questa board…</value>
+  </data>
+  <data name="Ask across your boards or manage tasks…" xml:space="preserve">
+    <value>Fai domande su tutte le tue board o gestisci i task…</value>
+  </data>
+  <data name="Attach Excel (.xlsx)" xml:space="preserve">
+    <value>Allega Excel (.xlsx)</value>
+  </data>
+  <data name="Board" xml:space="preserve">
+    <value>Board</value>
+  </data>
+  <data name="Board data changed. Refresh to see the latest state." xml:space="preserve">
+    <value>I dati della board sono stati modificati. Aggiorna per visualizzare lo stato più recente.</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Card</value>
+  </data>
+  <data name="Checking your board and drafting a response…" xml:space="preserve">
+    <value>Controllo della tua bacheca e stesura di una risposta…</value>
+  </data>
+  <data name="Click to resume" xml:space="preserve">
+    <value>Fare clic per riprendere</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Connessione interrotta. Riconnessione in corso…</value>
+  </data>
+  <data name="Converting Excel spreadsheet…" xml:space="preserve">
+    <value>Conversione del foglio di calcolo Excel…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Attuale</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Errore</value>
+  </data>
+  <data name="Excel file attached." xml:space="preserve">
+    <value>File Excel allegato.</value>
+  </data>
+  <data name="Excel upload failed. Please try again." xml:space="preserve">
+    <value>Caricamento di Excel non riuscito. Riprova.</value>
+  </data>
+  <data name="File size exceeds 10 MB limit." xml:space="preserve">
+    <value>La dimensione del file supera il limite di 10 MB.</value>
+  </data>
+  <data name="Gantt" xml:space="preserve">
+    <value>Gantt</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Generazione in corso…</value>
+  </data>
+  <data name="Hi! Ask me anything across your Kanban boards." xml:space="preserve">
+    <value>Ciao! Chiedimi qualsiasi cosa su tutte le tue schede Kanban.</value>
+  </data>
+  <data name="I can query priorities and overdue tasks, create or move cards, organize categories, or import tasks from an .xlsx file — write actions always wait for your approval." xml:space="preserve">
+    <value>Posso interrogare le priorità e i task scaduti, creare o spostare schede, organizzare categorie o importare task da un file .xlsx — le azioni di scrittura attendono sempre la tua approvazione.</value>
+  </data>
+  <data name="I can search your tasks across all accessible boards, summarize weekly progress, or batch-create cards from an .xlsx spreadsheet." xml:space="preserve">
+    <value>Posso cercare i tuoi task in tutte le board accessibili, riepilogare i progressi settimanali o creare schede in blocco da un file .xlsx.</value>
+  </data>
+  <data name="Kanban Assistant" xml:space="preserve">
+    <value>Assistente Kanban</value>
+  </data>
+  <data name="List my current tasks sorted by priority" xml:space="preserve">
+    <value>Elenca i miei attuali task ordinati per priorità</value>
+  </data>
+  <data name="List unassigned cards on this board" xml:space="preserve">
+    <value>Elenca le carte non assegnate in questa board</value>
+  </data>
+  <data name="Manage cards across all your boards" xml:space="preserve">
+    <value>Gestisci le carte in tutte le tue schede</value>
+  </data>
+  <data name="Manage cards on this board with AI." xml:space="preserve">
+    <value>Gestisci le carte di questa board con l&apos;IA.</value>
+  </data>
+  <data name="Manage this card or ask across the board." xml:space="preserve">
+    <value>Gestisci questa scheda o fai domande su tutta la board.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Minimizza assistente</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Nuova conversazione</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Nessuna conversazione recente per ora.</value>
+  </data>
+  <data name="Only .xlsx files are supported. Please convert .xls to .xlsx before uploading." xml:space="preserve">
+    <value>Sono supportati solo file .xlsx. Converti .xls in .xlsx prima del caricamento.</value>
+  </data>
+  <data name="Open full-page assistant" xml:space="preserve">
+    <value>Apri assistente a schermo intero</value>
+  </data>
+  <data name="Page refreshed with the latest board changes." xml:space="preserve">
+    <value>Pagina aggiornata con le ultime modifiche alla board.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>In attesa di approvazione</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Conversazioni recenti</value>
+  </data>
+  <data name="Refresh now" xml:space="preserve">
+    <value>Aggiorna ora</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Rifiuta</value>
+  </data>
+  <data name="Rejecting proposed action…" xml:space="preserve">
+    <value>Rifiuto dell&apos;azione proposta…</value>
+  </data>
+  <data name="Remove file" xml:space="preserve">
+    <value>Rimuovi file</value>
+  </data>
+  <data name="Review the proposed action(s) above before executing." xml:space="preserve">
+    <value>Rivedi l&apos;azione o le azioni proposte sopra prima di eseguirle.</value>
+  </data>
+  <data name="Searching your boards and drafting a response…" xml:space="preserve">
+    <value>Ricerca nei tuoi board e stesura di una risposta…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Invia messaggio</value>
+  </data>
+  <data name="Show all urgent or overdue cards on this board" xml:space="preserve">
+    <value>Mostra tutte le carte urgenti o scadute su questa board</value>
+  </data>
+  <data name="Show overdue and urgent cards on this board" xml:space="preserve">
+    <value>Mostra le carte scadute e urgenti su questa board</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Interrompi la generazione</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Generazione interrotta.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Interruzione del turno corrente…</value>
+  </data>
+  <data name="Summarize the current progress of this board" xml:space="preserve">
+    <value>Riepiloga i progressi attuali di questa board</value>
+  </data>
+  <data name="Summarize the tasks I completed this week" xml:space="preserve">
+    <value>Riepiloga i task che ho completato questa settimana</value>
+  </data>
+  <data name="Summarize this card and check related tasks on this board" xml:space="preserve">
+    <value>Riassumi questa scheda e controlla i task correlati su questa board</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>La richiesta non può essere completata. Riprova.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Questa conversazione è scaduta. Avvia una nuova conversazione per continuare.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Alterna la larghezza del pannello</value>
+  </data>
+  <data name="Too many requests. Backing off automatically…" xml:space="preserve">
+    <value>Troppe richieste. Riduzione automatica della frequenza…</value>
+  </data>
+  <data name="Tool activity" xml:space="preserve">
+    <value>Attività degli strumenti</value>
+  </data>
+  <data name="Untitled conversation" xml:space="preserve">
+    <value>Conversazione senza titolo</value>
+  </data>
+  <data name="pending actions" xml:space="preserve">
+    <value>azioni in sospeso</value>
+  </data>
+
+</root>

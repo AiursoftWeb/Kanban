@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All Boards" xml:space="preserve">
+    <value>Toate tabelele</value>
+  </data>
+  <data name="Applying all approved actions…" xml:space="preserve">
+    <value>Se aplică toate acțiunile aprobate…</value>
+  </data>
+  <data name="Applying approved action…" xml:space="preserve">
+    <value>Se aplică acțiunea aprobată…</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Aprobat</value>
+  </data>
+  <data name="Approve All" xml:space="preserve">
+    <value>Aprobat toate</value>
+  </data>
+  <data name="Ask Kanban Assistant" xml:space="preserve">
+    <value>Întreabă Kanban Assistant</value>
+  </data>
+  <data name="Ask about this board or manage cards…" xml:space="preserve">
+    <value>Întreabă despre acest tablou sau gestionează cardurile…</value>
+  </data>
+  <data name="Ask about this card or manage tasks on this board…" xml:space="preserve">
+    <value>Întreabă despre această carte sau gestionează sarcinile de pe acest panou…</value>
+  </data>
+  <data name="Ask across your boards or manage tasks…" xml:space="preserve">
+    <value>Întreabă pe toate tabelele tale sau gestionează sarcinile…</value>
+  </data>
+  <data name="Attach Excel (.xlsx)" xml:space="preserve">
+    <value>Atașează Excel (.xlsx)</value>
+  </data>
+  <data name="Board" xml:space="preserve">
+    <value>Tablou</value>
+  </data>
+  <data name="Board data changed. Refresh to see the latest state." xml:space="preserve">
+    <value>Datele tablei au fost modificate. Reîmprospătați pentru a vedea starea actualizată.</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Card</value>
+  </data>
+  <data name="Checking your board and drafting a response…" xml:space="preserve">
+    <value>Verificarea tabelei dvs. și redactarea răspunsului…</value>
+  </data>
+  <data name="Click to resume" xml:space="preserve">
+    <value>Faceți clic pentru a relua</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Conexiune întreruptă. Se reconectează…</value>
+  </data>
+  <data name="Converting Excel spreadsheet…" xml:space="preserve">
+    <value>Se convertește foaia de calcul Excel…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Curent</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Eroare</value>
+  </data>
+  <data name="Excel file attached." xml:space="preserve">
+    <value>Fișier Excel atașat.</value>
+  </data>
+  <data name="Excel upload failed. Please try again." xml:space="preserve">
+    <value>Încărcarea fișierului Excel a eșuat. Vă rugăm să încercați din nou.</value>
+  </data>
+  <data name="File size exceeds 10 MB limit." xml:space="preserve">
+    <value>Dimensiunea fișierului depășește limita de 10 MB.</value>
+  </data>
+  <data name="Gantt" xml:space="preserve">
+    <value>Gantt</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Se generează…</value>
+  </data>
+  <data name="Hi! Ask me anything across your Kanban boards." xml:space="preserve">
+    <value>Salut! Întreabă-mă orice, pe toate tabelele tale Kanban.</value>
+  </data>
+  <data name="I can query priorities and overdue tasks, create or move cards, organize categories, or import tasks from an .xlsx file — write actions always wait for your approval." xml:space="preserve">
+    <value>Pot interoga prioritățile și sarcinile întârziate, crea sau muta carduri, organiza categorii sau importa sarcini dintr-un fișier .xlsx — acțiunile de scriere așteaptă întotdeauna aprobarea dumneavoastră.</value>
+  </data>
+  <data name="I can search your tasks across all accessible boards, summarize weekly progress, or batch-create cards from an .xlsx spreadsheet." xml:space="preserve">
+    <value>Pot căuta taskurile tale pe toate tabelele accesibile, rezuma progresul săptămânal sau crea carduri în lot dintr-un fișier .xlsx.</value>
+  </data>
+  <data name="Kanban Assistant" xml:space="preserve">
+    <value>Asistent Kanban</value>
+  </data>
+  <data name="List my current tasks sorted by priority" xml:space="preserve">
+    <value>Listează sarcinile mele curente sortate după prioritate</value>
+  </data>
+  <data name="List unassigned cards on this board" xml:space="preserve">
+    <value>Listează cardurile neatribuite de pe acest board</value>
+  </data>
+  <data name="Manage cards across all your boards" xml:space="preserve">
+    <value>Gestiona carduri pe toate tabelele tale</value>
+  </data>
+  <data name="Manage cards on this board with AI." xml:space="preserve">
+    <value>Gestionează cardurile de pe acest tablou cu IA.</value>
+  </data>
+  <data name="Manage this card or ask across the board." xml:space="preserve">
+    <value>Gestiona această card sau întreabă pe tot tablerul.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Minimizează asistentul</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Conversație nouă</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Nicio conversație recentă încă.</value>
+  </data>
+  <data name="Only .xlsx files are supported. Please convert .xls to .xlsx before uploading." xml:space="preserve">
+    <value>Se acceptă doar fișiere .xlsx. Vă rugăm să convertiți .xls în .xlsx înainte de încărcare.</value>
+  </data>
+  <data name="Open full-page assistant" xml:space="preserve">
+    <value>Deschide asistentul pe pagină întreagă</value>
+  </data>
+  <data name="Page refreshed with the latest board changes." xml:space="preserve">
+    <value>Pagina a fost reîmprospătată cu cele mai recente modificări ale tablei.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>În așteptarea aprobării</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Conversații recente</value>
+  </data>
+  <data name="Refresh now" xml:space="preserve">
+    <value>Reîmprospătați acum</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Respinge</value>
+  </data>
+  <data name="Rejecting proposed action…" xml:space="preserve">
+    <value>Se respinge acțiunea propusă…</value>
+  </data>
+  <data name="Remove file" xml:space="preserve">
+    <value>Eliminare fișier</value>
+  </data>
+  <data name="Review the proposed action(s) above before executing." xml:space="preserve">
+    <value>Revizionați acțiunea (acțiunile) propusă (propuse) de mai sus înainte de a o executa (a le executa).</value>
+  </data>
+  <data name="Searching your boards and drafting a response…" xml:space="preserve">
+    <value>Se caută pe tabelele dvs. și se redactează un răspuns…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Trimite mesaj</value>
+  </data>
+  <data name="Show all urgent or overdue cards on this board" xml:space="preserve">
+    <value>Afișează toate cardurile urgente sau în întârziere de pe acest tablou</value>
+  </data>
+  <data name="Show overdue and urgent cards on this board" xml:space="preserve">
+    <value>Afișează cardurile în întârziere și cele urgente de pe acest tablou</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Oprește generarea</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Generare oprită.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Se oprește runda curentă…</value>
+  </data>
+  <data name="Summarize the current progress of this board" xml:space="preserve">
+    <value>Rezumați progresele curente ale acestui panou</value>
+  </data>
+  <data name="Summarize the tasks I completed this week" xml:space="preserve">
+    <value>Rezumați taskurile pe care le-am finalizat în această săptămână</value>
+  </data>
+  <data name="Summarize this card and check related tasks on this board" xml:space="preserve">
+    <value>Rezumați această card și verificați sarcinile asociate de pe acest board</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Solicitarea nu a putut fi finalizată. Vă rugăm să încercați din nou.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Această conversație a expirat. Începeți o conversație nouă pentru a continua.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Comută lățimea panoului</value>
+  </data>
+  <data name="Too many requests. Backing off automatically…" xml:space="preserve">
+    <value>Prea multe cereri. Se reduce automat viteza…</value>
+  </data>
+  <data name="Tool activity" xml:space="preserve">
+    <value>Activitate instrumente</value>
+  </data>
+  <data name="Untitled conversation" xml:space="preserve">
+    <value>Conversație fără titlu</value>
+  </data>
+  <data name="pending actions" xml:space="preserve">
+    <value>acțiuni în așteptare</value>
+  </data>
+
+</root>
