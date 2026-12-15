@@ -240,6 +240,7 @@ public class FloatingAssistantBrowserTests : BrowserTestBase
         var advice1 = Guid.NewGuid().ToString();
         var advice2 = Guid.NewGuid().ToString();
         var approved = false;
+        var postApprovePolls = 0;
         var approveAllGate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var approveAllEntered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -272,20 +273,10 @@ public class FloatingAssistantBrowserTests : BrowserTestBase
 
         await Page.RouteAsync("**/Agent/Status**", route =>
         {
-            object payload = approved
-                ? new
-                {
-                    ConversationId = conversationId,
-                    State = "Completed",
-                    Messages = new object[]
-                    {
-                        new { Role = "user", Content = "Create two cards" },
-                        new { Role = "assistant", Content = "Both cards created." }
-                    },
-                    PendingAdvice = Array.Empty<object>(),
-                    ErrorMessage = (string?)null
-                }
-                : new
+            object payload;
+            if (!approved)
+            {
+                payload = new
                 {
                     ConversationId = conversationId,
                     State = "AwaitingApproval",
@@ -316,6 +307,35 @@ public class FloatingAssistantBrowserTests : BrowserTestBase
                     },
                     ErrorMessage = (string?)null
                 };
+            }
+            else
+            {
+                // Exercise the real post-approval transition: transient empty AwaitingApproval -> Thinking -> Completed
+                postApprovePolls++;
+                var state = postApprovePolls switch
+                {
+                    1 => "AwaitingApproval",
+                    2 => "Thinking",
+                    _ => "Completed"
+                };
+                payload = new
+                {
+                    ConversationId = conversationId,
+                    State = state,
+                    Messages = state == "Completed"
+                        ? new object[]
+                        {
+                            new { Role = "user", Content = "Create two cards" },
+                            new { Role = "assistant", Content = "Both cards created." }
+                        }
+                        : new object[]
+                        {
+                            new { Role = "user", Content = "Create two cards" }
+                        },
+                    PendingAdvice = Array.Empty<object>(),
+                    ErrorMessage = (string?)null
+                };
+            }
 
             return route.FulfillAsync(new RouteFulfillOptions
             {

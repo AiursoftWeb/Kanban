@@ -738,7 +738,10 @@
                 messagesEl.append(createAdviceCard(advice));
             }
 
-            renderLiveStage(stateData.State);
+            const effectiveState = (stateData.State === 'AwaitingApproval' && pendingAdvice.length === 0)
+                ? 'Thinking'
+                : stateData.State;
+            renderLiveStage(effectiveState);
             scrollToBottom();
         }
 
@@ -793,9 +796,11 @@
 
                 renderConversation(stateData);
 
-                if (stateData.State === 'Thinking') {
+                const pendingAdvice = Array.isArray(stateData.PendingAdvice) ? stateData.PendingAdvice : [];
+                const isTransitioningApproval = stateData.State === 'AwaitingApproval' && pendingAdvice.length === 0;
+                if (stateData.State === 'Thinking' || isTransitioningApproval) {
                     setBusy(true);
-                    delay = 1500;
+                    delay = isTransitioningApproval ? 800 : 1500;
                     schedule(currentGeneration);
                     return;
                 }

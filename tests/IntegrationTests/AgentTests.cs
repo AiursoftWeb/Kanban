@@ -700,6 +700,39 @@ public class AgentTests : TestBase
     }
 
     [TestMethod]
+    public async Task AgentService_ApproveAdviceTransitionsImmediatelyToThinkingAndCompletes()
+    {
+        var modelClient = new ScriptedAgentModelClient(
+            ToolUseResponse("write-approve-1", "CreateBoard", new()
+            {
+                ["name"] = "Approved Board"
+            }),
+            TextResponse("Board Approved Board has been created."));
+        await RestartServerWithModelClient(modelClient);
+        await LoginAsAdmin();
+        var (boardId, _) = await CreateBoardAndFirstColumnAsync();
+        var service = GetService<IAgentService>();
+
+        var conversationId = await service.StartRun("admin", boardId, "Create Approved Board");
+        var awaitingApproval = await WaitForConversation(
+            service,
+            conversationId,
+            state => state == AgentState.AwaitingApproval);
+        var adviceId = awaitingApproval.PendingAdviceIds.Single();
+
+        service.ApproveAdvice(conversationId, adviceId);
+        // Must transition out of AwaitingApproval immediately before the background worker finishes,
+        // otherwise an immediate GET /Agent/Status sees stale AwaitingApproval with empty PendingAdvice.
+        Assert.AreNotEqual(AgentState.AwaitingApproval, awaitingApproval.State);
+
+        var completed = await WaitForConversation(
+            service,
+            conversationId,
+            state => state == AgentState.Completed);
+        Assert.AreEqual("Board Approved Board has been created.", completed.Messages.Last().Content);
+    }
+
+    [TestMethod]
     public async Task AgentService_MaximumLoopsCompletesWithGuidance()
     {
         var scriptedResponses = Enumerable.Range(1, 15)

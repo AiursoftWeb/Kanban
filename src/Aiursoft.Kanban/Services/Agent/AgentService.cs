@@ -406,6 +406,12 @@ public class AgentService : IAgentService
         {
             conversation.PendingAdviceIds.Remove(adviceId);
             conversation.LastActivity = _timeProvider.GetUtcNow().UtcDateTime;
+            // Transition immediately before queueing so status polls made right after
+            // POST /Agent/ApproveAdvice observe Thinking instead of stale AwaitingApproval.
+            if (_adviceService.GetPendingForConversation(conversationId).Count == 0)
+            {
+                conversation.State = AgentState.Thinking;
+            }
 
             _taskQueue.QueueWithDependency<IServiceProvider>(
                 queueName: "KanbanAgent",
@@ -442,6 +448,7 @@ public class AgentService : IAgentService
             }
             else
             {
+                conversation.State = AgentState.Thinking;
                 _taskQueue.QueueWithDependency<IServiceProvider>(
                     queueName: "KanbanAgent",
                     taskName: $"ResumeAfterReject-{adviceId}",

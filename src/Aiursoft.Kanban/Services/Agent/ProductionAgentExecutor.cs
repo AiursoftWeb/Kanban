@@ -308,11 +308,9 @@ public class ProductionAgentExecutor(
             if (stillPending.Count > 0)
             {
                 conversation.State = AgentState.AwaitingApproval;
+                return;
             }
-            else
-            {
-                conversation.State = AgentState.Thinking;
-            }
+            conversation.State = AgentState.Thinking;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
