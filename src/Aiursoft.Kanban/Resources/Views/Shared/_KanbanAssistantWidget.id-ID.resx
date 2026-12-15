@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All Boards" xml:space="preserve">
+    <value>Semua Papan</value>
+  </data>
+  <data name="Applying all approved actions…" xml:space="preserve">
+    <value>Menerapkan semua tindakan yang disetujui…</value>
+  </data>
+  <data name="Applying approved action…" xml:space="preserve">
+    <value>Menerapkan tindakan yang disetujui…</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Setujui</value>
+  </data>
+  <data name="Approve All" xml:space="preserve">
+    <value>Setujui Semua</value>
+  </data>
+  <data name="Ask Kanban Assistant" xml:space="preserve">
+    <value>Tanya Asisten Kanban</value>
+  </data>
+  <data name="Ask about this board or manage cards…" xml:space="preserve">
+    <value>Tanyakan tentang papan ini atau kelola kartu…</value>
+  </data>
+  <data name="Ask about this card or manage tasks on this board…" xml:space="preserve">
+    <value>Tanyakan tentang kartu ini atau kelola tugas di papan ini…</value>
+  </data>
+  <data name="Ask across your boards or manage tasks…" xml:space="preserve">
+    <value>Tanyakan di seluruh papan Anda atau kelola tugas…</value>
+  </data>
+  <data name="Attach Excel (.xlsx)" xml:space="preserve">
+    <value>Lampirkan Excel (.xlsx)</value>
+  </data>
+  <data name="Board" xml:space="preserve">
+    <value>Papan</value>
+  </data>
+  <data name="Board data changed. Refresh to see the latest state." xml:space="preserve">
+    <value>Data papan berubah. Muat ulang untuk melihat status terbaru.</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Kartu</value>
+  </data>
+  <data name="Checking your board and drafting a response…" xml:space="preserve">
+    <value>Memeriksa papan Anda dan menyusun tanggapan…</value>
+  </data>
+  <data name="Click to resume" xml:space="preserve">
+    <value>Klik untuk melanjutkan</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Koneksi terputus. Menghubungkan kembali…</value>
+  </data>
+  <data name="Converting Excel spreadsheet…" xml:space="preserve">
+    <value>Mengonversi spreadsheet Excel…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Saat Ini</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Excel file attached." xml:space="preserve">
+    <value>File Excel terlampir.</value>
+  </data>
+  <data name="Excel upload failed. Please try again." xml:space="preserve">
+    <value>Unggahan Excel gagal. Silakan coba lagi.</value>
+  </data>
+  <data name="File size exceeds 10 MB limit." xml:space="preserve">
+    <value>Ukuran file melebihi batas 10 MB.</value>
+  </data>
+  <data name="Gantt" xml:space="preserve">
+    <value>Gantt</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Membuat…</value>
+  </data>
+  <data name="Hi! Ask me anything across your Kanban boards." xml:space="preserve">
+    <value>Halo! Tanyakan apa saja tentang papan Kanban Anda.</value>
+  </data>
+  <data name="I can query priorities and overdue tasks, create or move cards, organize categories, or import tasks from an .xlsx file — write actions always wait for your approval." xml:space="preserve">
+    <value>Saya dapat mengquery prioritas dan tugas yang melewati batas waktu, membuat atau memindahkan kartu, mengorganisasi kategori, atau mengimpor tugas dari file .xlsx — tindakan penulisan selalu menunggu persetujuan Anda.</value>
+  </data>
+  <data name="I can search your tasks across all accessible boards, summarize weekly progress, or batch-create cards from an .xlsx spreadsheet." xml:space="preserve">
+    <value>Saya dapat mencari tugas Anda di semua papan yang dapat diakses, merangkum kemajuan mingguan, atau membuat kartu secara massal dari spreadsheet .xlsx.</value>
+  </data>
+  <data name="Kanban Assistant" xml:space="preserve">
+    <value>Asisten Kanban</value>
+  </data>
+  <data name="List my current tasks sorted by priority" xml:space="preserve">
+    <value>Daftarkan tugas saya saat ini yang diurutkan berdasarkan prioritas</value>
+  </data>
+  <data name="List unassigned cards on this board" xml:space="preserve">
+    <value>Daftarkan kartu yang belum ditugaskan di papan ini</value>
+  </data>
+  <data name="Manage cards across all your boards" xml:space="preserve">
+    <value>Kelola kartu di semua papan Anda</value>
+  </data>
+  <data name="Manage cards on this board with AI." xml:space="preserve">
+    <value>Kelola kartu di papan ini dengan AI.</value>
+  </data>
+  <data name="Manage this card or ask across the board." xml:space="preserve">
+    <value>Kelola kartu ini atau tanyakan tentang papan.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Minimalkan asisten</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Percakapan baru</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Belum ada percakapan terbaru.</value>
+  </data>
+  <data name="Only .xlsx files are supported. Please convert .xls to .xlsx before uploading." xml:space="preserve">
+    <value>Hanya file .xlsx yang didukung. Silakan konversi .xls ke .xlsx sebelum mengunggah.</value>
+  </data>
+  <data name="Open full-page assistant" xml:space="preserve">
+    <value>Buka asisten halaman penuh</value>
+  </data>
+  <data name="Page refreshed with the latest board changes." xml:space="preserve">
+    <value>Halaman diperbarui dengan perubahan papan terbaru.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>Menunggu persetujuan</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Percakapan Terbaru</value>
+  </data>
+  <data name="Refresh now" xml:space="preserve">
+    <value>Segarkan sekarang</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Tolak</value>
+  </data>
+  <data name="Rejecting proposed action…" xml:space="preserve">
+    <value>Menolak tindakan yang diusulkan…</value>
+  </data>
+  <data name="Remove file" xml:space="preserve">
+    <value>Hapus file</value>
+  </data>
+  <data name="Review the proposed action(s) above before executing." xml:space="preserve">
+    <value>Tinjau tindakan yang diusulkan di atas sebelum dieksekusi.</value>
+  </data>
+  <data name="Searching your boards and drafting a response…" xml:space="preserve">
+    <value>Mencari papan Anda dan menyusun tanggapan…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Kirim pesan</value>
+  </data>
+  <data name="Show all urgent or overdue cards on this board" xml:space="preserve">
+    <value>Tampilkan semua kartu mendesak atau terlambat di papan ini</value>
+  </data>
+  <data name="Show overdue and urgent cards on this board" xml:space="preserve">
+    <value>Tampilkan kartu yang sudah lewat jatuh tempo dan mendesak di papan ini</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Hentikan pembuatan</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Penghentian pembuatan.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Menghentikan giliran saat ini…</value>
+  </data>
+  <data name="Summarize the current progress of this board" xml:space="preserve">
+    <value>Rangkum kemajuan saat ini dari papan ini</value>
+  </data>
+  <data name="Summarize the tasks I completed this week" xml:space="preserve">
+    <value>Ringkas tugas yang saya selesaikan minggu ini</value>
+  </data>
+  <data name="Summarize this card and check related tasks on this board" xml:space="preserve">
+    <value>Ringkas kartu ini dan periksa tugas terkait di papan ini</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Permintaan tidak dapat diselesaikan. Silakan coba lagi.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Percakapan ini telah kedaluwarsa. Mulai percakapan baru untuk melanjutkan.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Ganti lebar panel</value>
+  </data>
+  <data name="Too many requests. Backing off automatically…" xml:space="preserve">
+    <value>Terlalu banyak permintaan. Menunda secara otomatis…</value>
+  </data>
+  <data name="Tool activity" xml:space="preserve">
+    <value>Aktivitas alat</value>
+  </data>
+  <data name="Untitled conversation" xml:space="preserve">
+    <value>Percakapan tanpa judul</value>
+  </data>
+  <data name="pending actions" xml:space="preserve">
+    <value>aksi tertunda</value>
+  </data>
+
+</root>

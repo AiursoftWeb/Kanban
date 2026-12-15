@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All Boards" xml:space="preserve">
+    <value>Все доски</value>
+  </data>
+  <data name="Applying all approved actions…" xml:space="preserve">
+    <value>Применение всех утверждённых действий…</value>
+  </data>
+  <data name="Applying approved action…" xml:space="preserve">
+    <value>Применение утверждённого действия…</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Одобрить</value>
+  </data>
+  <data name="Approve All" xml:space="preserve">
+    <value>Одобрить все</value>
+  </data>
+  <data name="Ask Kanban Assistant" xml:space="preserve">
+    <value>Спросите Канбан-ассистента</value>
+  </data>
+  <data name="Ask about this board or manage cards…" xml:space="preserve">
+    <value>Задайте вопрос об этой доске или управляйте карточками…</value>
+  </data>
+  <data name="Ask about this card or manage tasks on this board…" xml:space="preserve">
+    <value>Задайте вопрос об этой карточке или управляйте задачами на этой доске…</value>
+  </data>
+  <data name="Ask across your boards or manage tasks…" xml:space="preserve">
+    <value>Задайте вопрос по всем доскам или управляйте задачами…</value>
+  </data>
+  <data name="Attach Excel (.xlsx)" xml:space="preserve">
+    <value>Прикрепить Excel (.xlsx)</value>
+  </data>
+  <data name="Board" xml:space="preserve">
+    <value>Доска</value>
+  </data>
+  <data name="Board data changed. Refresh to see the latest state." xml:space="preserve">
+    <value>Данные доски изменены. Обновите страницу, чтобы увидеть актуальное состояние.</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Карточка</value>
+  </data>
+  <data name="Checking your board and drafting a response…" xml:space="preserve">
+    <value>Проверяю вашу доску и составляю ответ…</value>
+  </data>
+  <data name="Click to resume" xml:space="preserve">
+    <value>Нажмите, чтобы продолжить</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Соединение прервано. Переподключение…</value>
+  </data>
+  <data name="Converting Excel spreadsheet…" xml:space="preserve">
+    <value>Конвертация таблицы Excel…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Текущий</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Excel file attached." xml:space="preserve">
+    <value>Файл Excel прикреплён.</value>
+  </data>
+  <data name="Excel upload failed. Please try again." xml:space="preserve">
+    <value>Не удалось загрузить файл Excel. Повторите попытку.</value>
+  </data>
+  <data name="File size exceeds 10 MB limit." xml:space="preserve">
+    <value>Размер файла превышает лимит 10 МБ.</value>
+  </data>
+  <data name="Gantt" xml:space="preserve">
+    <value>Гант</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Генерация…</value>
+  </data>
+  <data name="Hi! Ask me anything across your Kanban boards." xml:space="preserve">
+    <value>Привет! Спросите меня о чём угодно на ваших Kanban-досках.</value>
+  </data>
+  <data name="I can query priorities and overdue tasks, create or move cards, organize categories, or import tasks from an .xlsx file — write actions always wait for your approval." xml:space="preserve">
+    <value>Я могу запросить приоритеты и просроченные задачи, создавать или перемещать карточки, организовывать категории или импортировать задачи из файла .xlsx — действия записи всегда ждут вашего подтверждения.</value>
+  </data>
+  <data name="I can search your tasks across all accessible boards, summarize weekly progress, or batch-create cards from an .xlsx spreadsheet." xml:space="preserve">
+    <value>Я могу искать ваши задачи на всех доступных досках, суммировать еженедельный прогресс или массово создавать карточки из таблицы .xlsx.</value>
+  </data>
+  <data name="Kanban Assistant" xml:space="preserve">
+    <value>Ассистент Kanban</value>
+  </data>
+  <data name="List my current tasks sorted by priority" xml:space="preserve">
+    <value>Показать мои текущие задачи, отсортированные по приоритету</value>
+  </data>
+  <data name="List unassigned cards on this board" xml:space="preserve">
+    <value>Показать неназначенные карточки на этой доске</value>
+  </data>
+  <data name="Manage cards across all your boards" xml:space="preserve">
+    <value>Управляйте карточками на всех ваших досках</value>
+  </data>
+  <data name="Manage cards on this board with AI." xml:space="preserve">
+    <value>Управляйте карточками на этой доске с помощью ИИ.</value>
+  </data>
+  <data name="Manage this card or ask across the board." xml:space="preserve">
+    <value>Управляйте этой карточкой или задавайте вопросы по всему доске.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Свернуть ассистента</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Новый диалог</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Недавних диалогов пока нет.</value>
+  </data>
+  <data name="Only .xlsx files are supported. Please convert .xls to .xlsx before uploading." xml:space="preserve">
+    <value>Поддерживаются только файлы .xlsx. Пожалуйста, конвертируйте .xls в .xlsx перед загрузкой.</value>
+  </data>
+  <data name="Open full-page assistant" xml:space="preserve">
+    <value>Открыть полноэкранного помощника</value>
+  </data>
+  <data name="Page refreshed with the latest board changes." xml:space="preserve">
+    <value>Страница обновлена с последними изменениями доски.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>Ожидает одобрения</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Недавние диалоги</value>
+  </data>
+  <data name="Refresh now" xml:space="preserve">
+    <value>Обновить сейчас</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Отклонить</value>
+  </data>
+  <data name="Rejecting proposed action…" xml:space="preserve">
+    <value>Отклонение предложенного действия…</value>
+  </data>
+  <data name="Remove file" xml:space="preserve">
+    <value>Удалить файл</value>
+  </data>
+  <data name="Review the proposed action(s) above before executing." xml:space="preserve">
+    <value>Проверьте предложенные выше действия перед выполнением.</value>
+  </data>
+  <data name="Searching your boards and drafting a response…" xml:space="preserve">
+    <value>Поиск по вашим доскам и составление ответа…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Отправить сообщение</value>
+  </data>
+  <data name="Show all urgent or overdue cards on this board" xml:space="preserve">
+    <value>Показать все срочные или просроченные карточки на этой доске</value>
+  </data>
+  <data name="Show overdue and urgent cards on this board" xml:space="preserve">
+    <value>Показать просроченные и срочные карточки на этой доске</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Остановить генерацию</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Генерация остановлена.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Остановка текущего хода…</value>
+  </data>
+  <data name="Summarize the current progress of this board" xml:space="preserve">
+    <value>Свести текущий прогресс этой доски</value>
+  </data>
+  <data name="Summarize the tasks I completed this week" xml:space="preserve">
+    <value>Свести задачи, которые я завершил на этой неделе</value>
+  </data>
+  <data name="Summarize this card and check related tasks on this board" xml:space="preserve">
+    <value>Сведите эту карточку и проверьте связанные задачи на этой доске</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>Запрос не был выполнен. Повторите попытку.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Этот разговор истёк. Начните новый разговор, чтобы продолжить.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Переключить ширину панели</value>
+  </data>
+  <data name="Too many requests. Backing off automatically…" xml:space="preserve">
+    <value>Слишком много запросов. Автоматическое ожидание…</value>
+  </data>
+  <data name="Tool activity" xml:space="preserve">
+    <value>Активность инструментов</value>
+  </data>
+  <data name="Untitled conversation" xml:space="preserve">
+    <value>Беседа без названия</value>
+  </data>
+  <data name="pending actions" xml:space="preserve">
+    <value>ожидающие действия</value>
+  </data>
+
+</root>

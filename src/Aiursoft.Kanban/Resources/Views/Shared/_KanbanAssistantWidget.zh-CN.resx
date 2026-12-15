@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All Boards" xml:space="preserve">
+    <value>所有看板</value>
+  </data>
+  <data name="Applying all approved actions…" xml:space="preserve">
+    <value>正在应用所有已批准的操作…</value>
+  </data>
+  <data name="Applying approved action…" xml:space="preserve">
+    <value>正在应用已批准的操作…</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>批准</value>
+  </data>
+  <data name="Approve All" xml:space="preserve">
+    <value>全部批准</value>
+  </data>
+  <data name="Ask Kanban Assistant" xml:space="preserve">
+    <value>向看板助手提问</value>
+  </data>
+  <data name="Ask about this board or manage cards…" xml:space="preserve">
+    <value>询问此看板或管理卡片…</value>
+  </data>
+  <data name="Ask about this card or manage tasks on this board…" xml:space="preserve">
+    <value>询问此卡片或管理此看板上的任务…</value>
+  </data>
+  <data name="Ask across your boards or manage tasks…" xml:space="preserve">
+    <value>跨看板提问或管理任务…</value>
+  </data>
+  <data name="Attach Excel (.xlsx)" xml:space="preserve">
+    <value>附加 Excel (.xlsx)</value>
+  </data>
+  <data name="Board" xml:space="preserve">
+    <value>看板</value>
+  </data>
+  <data name="Board data changed. Refresh to see the latest state." xml:space="preserve">
+    <value>看板数据已更新。请刷新以查看最新状态。</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>卡片</value>
+  </data>
+  <data name="Checking your board and drafting a response…" xml:space="preserve">
+    <value>正在查看您的看板并起草回复…</value>
+  </data>
+  <data name="Click to resume" xml:space="preserve">
+    <value>点击以恢复</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>连接已中断。正在重新连接…</value>
+  </data>
+  <data name="Converting Excel spreadsheet…" xml:space="preserve">
+    <value>正在转换 Excel 电子表格…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>当前</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Excel file attached." xml:space="preserve">
+    <value>Excel 文件已附加。</value>
+  </data>
+  <data name="Excel upload failed. Please try again." xml:space="preserve">
+    <value>Excel 上传失败。请重试。</value>
+  </data>
+  <data name="File size exceeds 10 MB limit." xml:space="preserve">
+    <value>文件大小超过 10 MB 限制。</value>
+  </data>
+  <data name="Gantt" xml:space="preserve">
+    <value>甘特图</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>正在生成…</value>
+  </data>
+  <data name="Hi! Ask me anything across your Kanban boards." xml:space="preserve">
+    <value>你好！关于你的看板，你可以问我任何问题。</value>
+  </data>
+  <data name="I can query priorities and overdue tasks, create or move cards, organize categories, or import tasks from an .xlsx file — write actions always wait for your approval." xml:space="preserve">
+    <value>我可以查询优先级和逾期任务，创建或移动卡片，整理分类，或从 .xlsx 文件导入任务——所有写操作都会等待您的确认。</value>
+  </data>
+  <data name="I can search your tasks across all accessible boards, summarize weekly progress, or batch-create cards from an .xlsx spreadsheet." xml:space="preserve">
+    <value>我可以在所有可访问的看板中搜索您的任务、总结每周进度，或从 .xlsx 电子表格中批量创建卡片。</value>
+  </data>
+  <data name="Kanban Assistant" xml:space="preserve">
+    <value>看板助手</value>
+  </data>
+  <data name="List my current tasks sorted by priority" xml:space="preserve">
+    <value>按优先级列出我当前的任务</value>
+  </data>
+  <data name="List unassigned cards on this board" xml:space="preserve">
+    <value>列出此看板上的未分配卡片</value>
+  </data>
+  <data name="Manage cards across all your boards" xml:space="preserve">
+    <value>管理所有看板中的卡片</value>
+  </data>
+  <data name="Manage cards on this board with AI." xml:space="preserve">
+    <value>使用 AI 管理此看板上的卡片。</value>
+  </data>
+  <data name="Manage this card or ask across the board." xml:space="preserve">
+    <value>管理此卡片或在整个看板中提问。</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>最小化助手</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>新建对话</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>暂无最近的对话。</value>
+  </data>
+  <data name="Only .xlsx files are supported. Please convert .xls to .xlsx before uploading." xml:space="preserve">
+    <value>仅支持 .xlsx 文件。上传前请将 .xls 转换为 .xlsx。</value>
+  </data>
+  <data name="Open full-page assistant" xml:space="preserve">
+    <value>打开全页助手</value>
+  </data>
+  <data name="Page refreshed with the latest board changes." xml:space="preserve">
+    <value>页面已刷新，显示最新看板更改。</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>待批准</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>最近的对话</value>
+  </data>
+  <data name="Refresh now" xml:space="preserve">
+    <value>立即刷新</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>拒绝</value>
+  </data>
+  <data name="Rejecting proposed action…" xml:space="preserve">
+    <value>正在拒绝建议的操作…</value>
+  </data>
+  <data name="Remove file" xml:space="preserve">
+    <value>删除文件</value>
+  </data>
+  <data name="Review the proposed action(s) above before executing." xml:space="preserve">
+    <value>执行前请审查上述建议的操作。</value>
+  </data>
+  <data name="Searching your boards and drafting a response…" xml:space="preserve">
+    <value>正在搜索您的看板并起草回复…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>发送消息</value>
+  </data>
+  <data name="Show all urgent or overdue cards on this board" xml:space="preserve">
+    <value>显示此看板上的所有紧急或逾期卡片</value>
+  </data>
+  <data name="Show overdue and urgent cards on this board" xml:space="preserve">
+    <value>显示此看板上的逾期和紧急卡片</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>停止生成</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>已停止生成。</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>正在停止当前回合…</value>
+  </data>
+  <data name="Summarize the current progress of this board" xml:space="preserve">
+    <value>总结此看板的当前进度</value>
+  </data>
+  <data name="Summarize the tasks I completed this week" xml:space="preserve">
+    <value>总结我本周已完成的任务</value>
+  </data>
+  <data name="Summarize this card and check related tasks on this board" xml:space="preserve">
+    <value>总结此卡片并检查该看板上的相关任务</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>请求无法完成。请重试。</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>此对话已过期。请开始新对话以继续。</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>切换面板宽度</value>
+  </data>
+  <data name="Too many requests. Backing off automatically…" xml:space="preserve">
+    <value>请求过多，正在自动退避…</value>
+  </data>
+  <data name="Tool activity" xml:space="preserve">
+    <value>工具活动</value>
+  </data>
+  <data name="Untitled conversation" xml:space="preserve">
+    <value>未命名对话</value>
+  </data>
+  <data name="pending actions" xml:space="preserve">
+    <value>待处理操作</value>
+  </data>
+
+</root>

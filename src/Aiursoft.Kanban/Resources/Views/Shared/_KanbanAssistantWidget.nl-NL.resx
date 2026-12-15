@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+      <data name="All Boards" xml:space="preserve">
+    <value>Alle borden</value>
+  </data>
+  <data name="Applying all approved actions…" xml:space="preserve">
+    <value>Alle goedgekeurde acties worden toegepast…</value>
+  </data>
+  <data name="Applying approved action…" xml:space="preserve">
+    <value>Goedgekeurde actie toepassen…</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Goedkeuren</value>
+  </data>
+  <data name="Approve All" xml:space="preserve">
+    <value>Alles goedkeuren</value>
+  </data>
+  <data name="Ask Kanban Assistant" xml:space="preserve">
+    <value>Vraag de Kanban Assistent</value>
+  </data>
+  <data name="Ask about this board or manage cards…" xml:space="preserve">
+    <value>Vraag over dit bord of beheer kaarten…</value>
+  </data>
+  <data name="Ask about this card or manage tasks on this board…" xml:space="preserve">
+    <value>Vraag over deze kaart of beheer taken op dit bord…</value>
+  </data>
+  <data name="Ask across your boards or manage tasks…" xml:space="preserve">
+    <value>Stel vragen over je borden of beheer taken…</value>
+  </data>
+  <data name="Attach Excel (.xlsx)" xml:space="preserve">
+    <value>Excel (.xlsx) bijvoegen</value>
+  </data>
+  <data name="Board" xml:space="preserve">
+    <value>Board</value>
+  </data>
+  <data name="Board data changed. Refresh to see the latest state." xml:space="preserve">
+    <value>Boordgegevens gewijzigd. Vernieuw om de nieuwste status te zien.</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Kaart</value>
+  </data>
+  <data name="Checking your board and drafting a response…" xml:space="preserve">
+    <value>Uw board wordt gecontroleerd en er wordt een antwoord opgesteld…</value>
+  </data>
+  <data name="Click to resume" xml:space="preserve">
+    <value>Klik om te hervatten</value>
+  </data>
+  <data name="Connection interrupted. Reconnecting…" xml:space="preserve">
+    <value>Verbinding verbroken. Opnieuw verbinden…</value>
+  </data>
+  <data name="Converting Excel spreadsheet…" xml:space="preserve">
+    <value>Excel-spreadsheet wordt geconverteerd…</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Huidig</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Fout</value>
+  </data>
+  <data name="Excel file attached." xml:space="preserve">
+    <value>Excel-bestand bijgevoegd.</value>
+  </data>
+  <data name="Excel upload failed. Please try again." xml:space="preserve">
+    <value>Excel-upload mislukt. Probeer het opnieuw.</value>
+  </data>
+  <data name="File size exceeds 10 MB limit." xml:space="preserve">
+    <value>Bestandsgrootte overschrijdt de limiet van 10 MB.</value>
+  </data>
+  <data name="Gantt" xml:space="preserve">
+    <value>Gantt</value>
+  </data>
+  <data name="Generating…" xml:space="preserve">
+    <value>Genereren…</value>
+  </data>
+  <data name="Hi! Ask me anything across your Kanban boards." xml:space="preserve">
+    <value>Hoi! Stel me alles wat je wilt over al je Kanban-borden.</value>
+  </data>
+  <data name="I can query priorities and overdue tasks, create or move cards, organize categories, or import tasks from an .xlsx file — write actions always wait for your approval." xml:space="preserve">
+    <value>Ik kan prioriteiten en achterstallige taken opvragen, kaarten maken of verplaatsen, categorieën organiseren of taken importeren uit een .xlsx-bestand — schrijfacties wachten altijd op uw goedkeuring.</value>
+  </data>
+  <data name="I can search your tasks across all accessible boards, summarize weekly progress, or batch-create cards from an .xlsx spreadsheet." xml:space="preserve">
+    <value>Ik kan uw taken doorzoeken over alle toegankelijke boards, wekelijkse voortgang samenvatten of kaarten in bulk aanmaken vanuit een .xlsx-spreadsheet.</value>
+  </data>
+  <data name="Kanban Assistant" xml:space="preserve">
+    <value>Kanban-assistent</value>
+  </data>
+  <data name="List my current tasks sorted by priority" xml:space="preserve">
+    <value>Toon mijn huidige taken gesorteerd op prioriteit</value>
+  </data>
+  <data name="List unassigned cards on this board" xml:space="preserve">
+    <value>Toon niet-toegewezen kaarten op dit bord</value>
+  </data>
+  <data name="Manage cards across all your boards" xml:space="preserve">
+    <value>Beheer kaarten over al je borden</value>
+  </data>
+  <data name="Manage cards on this board with AI." xml:space="preserve">
+    <value>Beheer kaarten op dit bord met AI.</value>
+  </data>
+  <data name="Manage this card or ask across the board." xml:space="preserve">
+    <value>Beheer deze kaart of stel vragen over het hele board.</value>
+  </data>
+  <data name="Minimize assistant" xml:space="preserve">
+    <value>Assistent minimaliseren</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>Nieuw gesprek</value>
+  </data>
+  <data name="No recent conversations yet." xml:space="preserve">
+    <value>Nog geen recente gesprekken.</value>
+  </data>
+  <data name="Only .xlsx files are supported. Please convert .xls to .xlsx before uploading." xml:space="preserve">
+    <value>Alleen .xlsx-bestanden worden ondersteund. Converteer .xls naar .xlsx voordat u uploadt.</value>
+  </data>
+  <data name="Open full-page assistant" xml:space="preserve">
+    <value>Volledige pagina-assistent openen</value>
+  </data>
+  <data name="Page refreshed with the latest board changes." xml:space="preserve">
+    <value>Pagina vernieuwd met de nieuwste boardwijzigingen.</value>
+  </data>
+  <data name="Pending approval" xml:space="preserve">
+    <value>In afwachting van goedkeuring</value>
+  </data>
+  <data name="Recent conversations" xml:space="preserve">
+    <value>Recente gesprekken</value>
+  </data>
+  <data name="Refresh now" xml:space="preserve">
+    <value>Vernieuw nu</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Afwijzen</value>
+  </data>
+  <data name="Rejecting proposed action…" xml:space="preserve">
+    <value>Voorgestelde actie wordt afgewezen…</value>
+  </data>
+  <data name="Remove file" xml:space="preserve">
+    <value>Verwijder bestand</value>
+  </data>
+  <data name="Review the proposed action(s) above before executing." xml:space="preserve">
+    <value>Controleer de voorgestelde actie(s) hierboven voordat u ze uitvoert.</value>
+  </data>
+  <data name="Searching your boards and drafting a response…" xml:space="preserve">
+    <value>Uw borden worden doorzocht en een antwoord wordt opgesteld…</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>Bericht verzenden</value>
+  </data>
+  <data name="Show all urgent or overdue cards on this board" xml:space="preserve">
+    <value>Toon alle urgente of verlopen kaarten op dit bord</value>
+  </data>
+  <data name="Show overdue and urgent cards on this board" xml:space="preserve">
+    <value>Toon overlopen en urgente kaarten op dit bord</value>
+  </data>
+  <data name="Stop generating" xml:space="preserve">
+    <value>Stoppen met genereren</value>
+  </data>
+  <data name="Stopped generating." xml:space="preserve">
+    <value>Genereren gestopt.</value>
+  </data>
+  <data name="Stopping the current turn…" xml:space="preserve">
+    <value>Huidige beurt stoppen…</value>
+  </data>
+  <data name="Summarize the current progress of this board" xml:space="preserve">
+    <value>Geef een samenvatting van de huidige voortgang van dit bord</value>
+  </data>
+  <data name="Summarize the tasks I completed this week" xml:space="preserve">
+    <value>Vat de taken samen die ik deze week heb afgerond</value>
+  </data>
+  <data name="Summarize this card and check related tasks on this board" xml:space="preserve">
+    <value>Vat deze kaart samen en controleer gerelateerde taken op dit bord</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>De aanvraag kon niet worden voltooid. Probeer het opnieuw.</value>
+  </data>
+  <data name="This conversation expired. Start a new conversation to continue." xml:space="preserve">
+    <value>Dit gesprek is verlopen. Start een nieuw gesprek om door te gaan.</value>
+  </data>
+  <data name="Toggle panel width" xml:space="preserve">
+    <value>Breedte paneel omschakelen</value>
+  </data>
+  <data name="Too many requests. Backing off automatically…" xml:space="preserve">
+    <value>Te veel verzoeken. Automatisch teruggevoerd…</value>
+  </data>
+  <data name="Tool activity" xml:space="preserve">
+    <value>Gereedschapsactiviteit</value>
+  </data>
+  <data name="Untitled conversation" xml:space="preserve">
+    <value>Ongetitelde conversatie</value>
+  </data>
+  <data name="pending actions" xml:space="preserve">
+    <value>openstaande acties</value>
+  </data>
+
+</root>
