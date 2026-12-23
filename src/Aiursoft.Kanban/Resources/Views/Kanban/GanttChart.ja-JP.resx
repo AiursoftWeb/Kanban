@@ -36,6 +36,9 @@
   <data name="Cards without dates" xml:space="preserve">
     <value>日付のないカード</value>
   </data>
+  <data name="Category" xml:space="preserve">
+    <value>カテゴリ</value>
+  </data>
   <data name="Clear" xml:space="preserve">
     <value>クリア</value>
   </data>
@@ -128,6 +131,9 @@
   </data>
   <data name="Search title or description..." xml:space="preserve">
     <value>タイトルまたは説明を検索...</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>ステータス</value>
   </data>
   <data name="Status:" xml:space="preserve">
     <value>ステータス：</value>

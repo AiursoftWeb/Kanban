@@ -36,6 +36,9 @@
   <data name="Cards without dates" xml:space="preserve">
     <value>Κάρτες χωρίς ημερομηνίες</value>
   </data>
+  <data name="Category" xml:space="preserve">
+    <value>Κατηγορία</value>
+  </data>
   <data name="Clear" xml:space="preserve">
     <value>Εκκαθάριση</value>
   </data>
@@ -128,6 +131,9 @@
   </data>
   <data name="Search title or description..." xml:space="preserve">
     <value>Αναζήτηση τίτλου ή περιγραφής...</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Κατάσταση</value>
   </data>
   <data name="Status:" xml:space="preserve">
     <value>Κατάσταση:</value>

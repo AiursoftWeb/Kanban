@@ -36,6 +36,9 @@
   <data name="Cards without dates" xml:space="preserve">
     <value>Schede senza date</value>
   </data>
+  <data name="Category" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
   <data name="Clear" xml:space="preserve">
     <value>Cancella</value>
   </data>
@@ -128,6 +131,9 @@
   </data>
   <data name="Search title or description..." xml:space="preserve">
     <value>Cerca titolo o descrizione...</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Stato</value>
   </data>
   <data name="Status:" xml:space="preserve">
     <value>Stato:</value>
