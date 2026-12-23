@@ -36,6 +36,9 @@
   <data name="Cards without dates" xml:space="preserve">
     <value>Thẻ không có ngày</value>
   </data>
+  <data name="Category" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
   <data name="Clear" xml:space="preserve">
     <value>Xóa</value>
   </data>
@@ -128,6 +131,9 @@
   </data>
   <data name="Search title or description..." xml:space="preserve">
     <value>Tìm kiếm tiêu đề hoặc mô tả...</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Trạng thái</value>
   </data>
   <data name="Status:" xml:space="preserve">
     <value>Trạng thái:</value>

@@ -36,6 +36,9 @@
   <data name="Cards without dates" xml:space="preserve">
     <value>Tarih bilgisi olmayan kartlar</value>
   </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
   <data name="Clear" xml:space="preserve">
     <value>Temizle</value>
   </data>
@@ -128,6 +131,9 @@
   </data>
   <data name="Search title or description..." xml:space="preserve">
     <value>Başlık veya açıklamayı ara...</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Durum</value>
   </data>
   <data name="Status:" xml:space="preserve">
     <value>Durum:</value>

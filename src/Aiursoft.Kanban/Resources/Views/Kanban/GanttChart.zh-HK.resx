@@ -36,6 +36,9 @@
   <data name="Cards without dates" xml:space="preserve">
     <value>沒有日期的卡片</value>
   </data>
+  <data name="Category" xml:space="preserve">
+    <value>類別</value>
+  </data>
   <data name="Clear" xml:space="preserve">
     <value>清除</value>
   </data>
@@ -128,6 +131,9 @@
   </data>
   <data name="Search title or description..." xml:space="preserve">
     <value>搜尋標題或描述...</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>狀態</value>
   </data>
   <data name="Status:" xml:space="preserve">
     <value>狀態：</value>
