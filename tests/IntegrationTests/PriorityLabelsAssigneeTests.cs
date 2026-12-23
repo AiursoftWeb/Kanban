@@ -379,35 +379,52 @@ public class PriorityLabelsAssigneeTests : TestBase
     }
 
     [TestMethod]
-    public async Task CategoryView_RendersStatusFilterOnlyInCategoryGrouping()
+    public async Task BoardFilterBar_RendersSymmetricStatusAndCategoryDropdowns()
     {
         var (ownerEmail, _) = await RegisterAndLoginAsync();
         var ownerId = await GetUserIdByEmailAsync(ownerEmail);
-        var (boardId, _, _, _) = await CreateBoardWithStatusesAsync(ownerId, "Category Status Filter Board");
+        var (boardId, _, _, _) = await CreateBoardWithStatusesAsync(ownerId, "Symmetric Filter Board");
+
+        // Single default category: status view hides redundant category dropdown, category view shows status dropdown
+        var singleCatStatusHtml = await Http.GetStringAsync($"/Kanban?boardId={boardId}&groupBy=status");
+        Assert.DoesNotContain("id=\"statusFilterGroup\"", singleCatStatusHtml);
+        Assert.DoesNotContain("id=\"categoryFilterGroup\"", singleCatStatusHtml);
+        Assert.Contains("id=\"dateModeDropdown\"", singleCatStatusHtml);
 
         var categoryHtml = await Http.GetStringAsync($"/Kanban?boardId={boardId}&groupBy=category");
         Assert.Contains("id=\"statusFilterGroup\"", categoryHtml);
+        Assert.DoesNotContain("id=\"categoryFilterGroup\"", categoryHtml);
         Assert.Contains("data-filter-type=\"status\" data-filter-value=\"NotStarted\" aria-pressed=\"false\"", categoryHtml);
         Assert.Contains("data-filter-type=\"status\" data-filter-value=\"InProgress\" aria-pressed=\"false\"", categoryHtml);
         Assert.Contains("data-filter-type=\"status\" data-filter-value=\"Completed\" aria-pressed=\"false\"", categoryHtml);
 
-        var statusHtml = await Http.GetStringAsync($"/Kanban?boardId={boardId}&groupBy=status");
-        Assert.DoesNotContain("id=\"statusFilterGroup\"", statusHtml);
+        // Once the board has multiple categories, status view shows the symmetric category dropdown
+        using (var scope = CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            db.KanbanCategories.Add(new KanbanCategory { BoardId = boardId, Name = "Backend", Order = 1, IsDefault = false });
+            await db.SaveChangesAsync();
+        }
+
+        var multiCatStatusHtml = await Http.GetStringAsync($"/Kanban?boardId={boardId}&groupBy=status");
+        Assert.DoesNotContain("id=\"statusFilterGroup\"", multiCatStatusHtml);
+        Assert.Contains("id=\"categoryFilterGroup\"", multiCatStatusHtml);
 
         var defaultHtml = await Http.GetStringAsync($"/Kanban?boardId={boardId}");
         Assert.DoesNotContain("id=\"statusFilterGroup\"", defaultHtml);
+        Assert.Contains("id=\"categoryFilterGroup\"", defaultHtml);
     }
 
     [TestMethod]
-    public async Task CardDetail_PreservesReturnStatusesOnlyInCategoryView()
+    public async Task CardDetail_PreservesReturnStatusesAndCategoriesByGrouping()
     {
         var (ownerEmail, _) = await RegisterAndLoginAsync();
         var ownerId = await GetUserIdByEmailAsync(ownerEmail);
-        var (boardId, todoColumnId, _, _) = await CreateBoardWithStatusesAsync(ownerId, "Return Status Filter Board");
-        var cardId = await CreateCardAsync(todoColumnId, "Status Filtered Card", assignedUserId: ownerId);
+        var (boardId, todoColumnId, _, _) = await CreateBoardWithStatusesAsync(ownerId, "Return Symmetric Filter Board");
+        var cardId = await CreateCardAsync(todoColumnId, "Symmetric Filtered Card", assignedUserId: ownerId);
 
         var categoryResponse = await Http.GetAsync(
-            $"/Cards/{cardId}?returnBoardId={boardId}&returnGroupBy=category&returnAssignees={Uri.EscapeDataString(ownerId)}&returnStatuses=notstarted,InProgress,NotStarted,Invalid,99");
+            $"/Cards/{cardId}?returnBoardId={boardId}&returnGroupBy=category&returnAssignees={Uri.EscapeDataString(ownerId)}&returnStatuses=notstarted,InProgress,NotStarted,Invalid,99&returnCategories=10,20");
         Assert.AreEqual(HttpStatusCode.OK, categoryResponse.StatusCode);
         var categoryHtml = await categoryResponse.Content.ReadAsStringAsync();
 
@@ -417,14 +434,18 @@ public class PriorityLabelsAssigneeTests : TestBase
         Assert.Contains(
             $"returnBoardUrl: \"/Kanban?boardId={boardId}\\u0026groupBy=category\\u0026assignees={ownerId}\\u0026statuses=NotStarted,InProgress\"",
             categoryHtml);
+        Assert.DoesNotContain("categories=", categoryHtml);
 
         var statusViewResponse = await Http.GetAsync(
-            $"/Cards/{cardId}?returnBoardId={boardId}&returnGroupBy=status&returnStatuses=NotStarted,InProgress");
+            $"/Cards/{cardId}?returnBoardId={boardId}&returnGroupBy=status&returnStatuses=NotStarted,InProgress&returnCategories=10,20,10,0,-1,bad");
         Assert.AreEqual(HttpStatusCode.OK, statusViewResponse.StatusCode);
         var statusViewHtml = await statusViewResponse.Content.ReadAsStringAsync();
 
         Assert.Contains(
-            $"href=\"/Kanban?boardId={boardId}&amp;highlightCard={cardId}&amp;groupBy=status\"",
+            $"href=\"/Kanban?boardId={boardId}&amp;highlightCard={cardId}&amp;groupBy=status&amp;categories=10,20\"",
+            statusViewHtml);
+        Assert.Contains(
+            $"returnBoardUrl: \"/Kanban?boardId={boardId}\\u0026groupBy=status\\u0026categories=10,20\"",
             statusViewHtml);
         Assert.DoesNotContain("statuses=", statusViewHtml);
     }

@@ -55,27 +55,89 @@
 
     <div class="kanban-filter-bar" id="kanbanFilterBar">
         <div class="kanban-filter-bar-inner">
-            <input type="text" class="kanban-filter-search" id="kanbanFilterSearch" placeholder="@Localizer["Search title or description..."]" autocomplete="off">
-            <div class="kanban-filter-group" id="statusFilterGroup" role="group" aria-label="@Localizer["Status:"]">
-                <span class="kanban-filter-label">@Localizer["Status:"]</span>
-                <button type="button" class="filter-chip" data-filter-type="status" data-filter-value="NotStarted" aria-pressed="false">@Localizer["Not Started"]</button>
-                <button type="button" class="filter-chip" data-filter-type="status" data-filter-value="InProgress" aria-pressed="false">@Localizer["In Progress"]</button>
-                <button type="button" class="filter-chip" data-filter-type="status" data-filter-value="Completed" aria-pressed="false">@Localizer["Completed"]</button>
+            <div class="kanban-filter-controls">
+                <div class="kanban-filter-search-wrap">
+                    <i class="kanban-filter-search-icon" data-lucide="search" aria-hidden="true"></i>
+                    <input type="text" class="kanban-filter-search" id="kanbanFilterSearch" placeholder="@Localizer["Search title or description..."]" autocomplete="off">
+                </div>
+
+                <div class="dropdown kanban-filter-dropdown" id="statusFilterGroup" data-filter-dropdown="status">
+                    <button type="button" class="filter-dropdown-btn" id="statusFilterToggle" data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="outside" aria-expanded="false" data-base-label="@Localizer["Status"]">
+                        <span class="filter-dropdown-text">@Localizer["Status"]</span>
+                        <span class="filter-count-badge d-none" aria-hidden="true"></span>
+                        <i class="filter-dropdown-caret" data-lucide="chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="dropdown-menu filter-dropdown-menu" role="group" aria-label="@Localizer["Status"]">
+                        <button type="button" class="filter-option" data-filter-type="status" data-filter-value="NotStarted" aria-pressed="false">
+                            <span class="filter-option-main"><span class="filter-option-dot status-dot-not-started" aria-hidden="true"></span><span class="filter-option-label">@Localizer["Not Started"]</span></span>
+                            <span class="filter-option-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="filter-option" data-filter-type="status" data-filter-value="InProgress" aria-pressed="false">
+                            <span class="filter-option-main"><span class="filter-option-dot status-dot-in-progress" aria-hidden="true"></span><span class="filter-option-label">@Localizer["In Progress"]</span></span>
+                            <span class="filter-option-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="filter-option" data-filter-type="status" data-filter-value="Completed" aria-pressed="false">
+                            <span class="filter-option-main"><span class="filter-option-dot status-dot-completed" aria-hidden="true"></span><span class="filter-option-label">@Localizer["Completed"]</span></span>
+                            <span class="filter-option-check" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </div>
+
+                @if (Model.BoardData.Categories.Count > 1)
+                {
+                    <div class="dropdown kanban-filter-dropdown" id="categoryFilterGroup" data-filter-dropdown="category">
+                        <button type="button" class="filter-dropdown-btn" id="categoryFilterToggle" data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="outside" aria-expanded="false" data-base-label="@Localizer["Category"]">
+                            <span class="filter-dropdown-text">@Localizer["Category"]</span>
+                            <span class="filter-count-badge d-none" aria-hidden="true"></span>
+                            <i class="filter-dropdown-caret" data-lucide="chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="dropdown-menu filter-dropdown-menu" role="group" aria-label="@Localizer["Category"]"></div>
+                    </div>
+                }
+
+                <div class="dropdown kanban-filter-dropdown" id="priorityFilterGroup" data-filter-dropdown="priority">
+                    <button type="button" class="filter-dropdown-btn" id="priorityFilterToggle" data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="outside" aria-expanded="false" data-base-label="@Localizer["Priority"]">
+                        <span class="filter-dropdown-text">@Localizer["Priority"]</span>
+                        <span class="filter-count-badge d-none" aria-hidden="true"></span>
+                        <i class="filter-dropdown-caret" data-lucide="chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="dropdown-menu filter-dropdown-menu" role="group" aria-label="@Localizer["Priority"]">
+                        <button type="button" class="filter-option" data-filter-type="priority" data-filter-value="0" aria-pressed="false">
+                            <span class="filter-option-main"><span class="filter-option-dot priority-dot-urgent" aria-hidden="true"></span><span class="filter-option-label">@Localizer["Urgent"]</span></span>
+                            <span class="filter-option-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="filter-option" data-filter-type="priority" data-filter-value="1" aria-pressed="false">
+                            <span class="filter-option-main"><span class="filter-option-dot priority-dot-high" aria-hidden="true"></span><span class="filter-option-label">@Localizer["High"]</span></span>
+                            <span class="filter-option-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="filter-option" data-filter-type="priority" data-filter-value="2" aria-pressed="false">
+                            <span class="filter-option-main"><span class="filter-option-dot priority-dot-medium" aria-hidden="true"></span><span class="filter-option-label">@Localizer["Medium"]</span></span>
+                            <span class="filter-option-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="filter-option" data-filter-type="priority" data-filter-value="3" aria-pressed="false">
+                            <span class="filter-option-main"><span class="filter-option-dot priority-dot-low" aria-hidden="true"></span><span class="filter-option-label">@Localizer["Low"]</span></span>
+                            <span class="filter-option-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="filter-option" data-filter-type="priority" data-filter-value="4" aria-pressed="false">
+                            <span class="filter-option-main"><span class="filter-option-dot priority-dot-none" aria-hidden="true"></span><span class="filter-option-label">@Localizer["None"]</span></span>
+                            <span class="filter-option-check" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dropdown kanban-filter-dropdown" id="assigneeFilterGroup" data-filter-dropdown="assignee">
+                    <button type="button" class="filter-dropdown-btn" id="assigneeFilterToggle" data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="outside" aria-expanded="false" data-base-label="@Localizer["Assignee"]">
+                        <span class="filter-dropdown-text">@Localizer["Assignee"]</span>
+                        <span class="filter-count-badge d-none" aria-hidden="true"></span>
+                        <i class="filter-dropdown-caret" data-lucide="chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="dropdown-menu filter-dropdown-menu" role="group" aria-label="@Localizer["Assignee"]"></div>
+                </div>
+
+                <button type="button" class="filter-chip filter-chip-clear hidden" id="filterClearAll" title="@Localizer["Clear all filters"]">
+                    <i data-lucide="x" style="width:13px;height:13px" aria-hidden="true"></i> @Localizer["Clear"]
+                </button>
             </div>
-            <div class="kanban-filter-group" id="priorityFilterGroup">
-                <span class="kanban-filter-label">@Localizer["Priority"]</span>
-                <button type="button" class="filter-chip" data-filter-type="priority" data-filter-value="0">@Localizer["Urgent"]</button>
-                <button type="button" class="filter-chip" data-filter-type="priority" data-filter-value="1">@Localizer["High"]</button>
-                <button type="button" class="filter-chip" data-filter-type="priority" data-filter-value="2">@Localizer["Medium"]</button>
-                <button type="button" class="filter-chip" data-filter-type="priority" data-filter-value="3">@Localizer["Low"]</button>
-                <button type="button" class="filter-chip" data-filter-type="priority" data-filter-value="4">@Localizer["None"]</button>
-            </div>
-            <div class="kanban-filter-group" id="assigneeFilterGroup">
-                <span class="kanban-filter-label">@Localizer["Assignee"]</span>
-            </div>
-            <button type="button" class="filter-chip filter-chip-clear hidden" id="filterClearAll" title="@Localizer["Clear all filters"]">
-                <i data-lucide="x" style="width:13px;height:13px"></i> @Localizer["Clear"]
-            </button>
         </div>
     </div>
 

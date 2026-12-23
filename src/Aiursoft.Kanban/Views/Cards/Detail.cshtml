@@ -12,7 +12,8 @@
         boardId = Model.ReturnBoardId,
         groupBy = Model.ReturnGroupBy,
         assignees = Model.ReturnAssignees,
-        statuses = Model.ReturnStatuses
+        statuses = Model.ReturnStatuses,
+        categories = Model.ReturnCategories
     }) ?? "/Kanban";
     var backToBoardUrl = Url.Action("Index", "Kanban", new
     {
@@ -20,7 +21,8 @@
         highlightCard = Model.CardId,
         groupBy = Model.ReturnGroupBy,
         assignees = Model.ReturnAssignees,
-        statuses = Model.ReturnStatuses
+        statuses = Model.ReturnStatuses,
+        categories = Model.ReturnCategories
     }) ?? returnBoardUrl;
     var kanbanImageUploadUrl = StorageService.GetUploadUrl($"kanban-images/{Guid.NewGuid():N}");
 }

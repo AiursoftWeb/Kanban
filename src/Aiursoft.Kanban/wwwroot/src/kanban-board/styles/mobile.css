@@ -211,15 +211,29 @@
     }
 
     .kanban-filter-bar-inner {
-        gap: 0.5rem;
+        gap: 0.45rem;
     }
 
-    .kanban-filter-group {
-        gap: 0.3rem;
+    .kanban-filter-controls {
+        gap: 0.4rem;
     }
 
+    .kanban-filter-search-wrap {
+        flex: 1 1 100%;
+    }
+
+    .kanban-filter-search {
+        width: 100%;
+    }
+
+    .kanban-view-controls {
+        margin-left: 0;
+    }
+
+    .filter-dropdown-btn,
     .filter-chip {
-        padding: 0.18rem 0.5rem;
-        font-size: 0.7rem;
+        height: 28px;
+        padding: 0 0.55rem;
+        font-size: 0.74rem;
     }
 }

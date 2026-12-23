@@ -1,11 +1,10 @@
 /* ============================================================
-   filters.css — Filter bar, chips, search input
-   Extracted from Index.cshtml <style> — selectors unchanged
+   filters.css — Single-row dropdown filter bar & display mode
    ============================================================ */
 
 .kanban-filter-bar {
     flex-shrink: 0;
-    padding: 0.5rem 1.5rem;
+    padding: 0.45rem 1.5rem;
     border-bottom: 1px solid var(--bs-border-color);
     background: var(--bs-tertiary-bg);
 }
@@ -13,34 +12,270 @@
 .kanban-filter-bar-inner {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    justify-content: space-between;
+    gap: 0.75rem;
     flex-wrap: wrap;
 }
 
-.kanban-filter-group {
+.kanban-filter-controls {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.5rem;
     flex-wrap: wrap;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
-.kanban-filter-label {
-    font-size: 0.72rem;
-    font-weight: 600;
+.kanban-view-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.kanban-filter-search-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.kanban-filter-search-icon {
+    position: absolute;
+    left: 0.6rem;
+    width: 13px;
+    height: 13px;
     color: var(--bs-secondary-color);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    pointer-events: none;
+}
+
+.kanban-filter-search {
+    width: 215px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    font-size: 0.78rem;
+    padding: 0.2rem 0.65rem 0.2rem 1.85rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kanban-filter-search::placeholder {
+    color: var(--bs-secondary-color);
+    font-size: 0.76rem;
+}
+
+.kanban-filter-search:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 2px rgba(var(--bs-primary-rgb, 59, 125, 221), 0.18);
+}
+
+.kanban-filter-dropdown {
+    position: relative;
+}
+
+.filter-dropdown-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 30px;
+    padding: 0 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1;
     white-space: nowrap;
-    margin-right: 0.15rem;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-dropdown-btn:hover,
+.filter-dropdown-btn.show {
+    border-color: var(--bs-primary);
+    color: var(--bs-primary);
+}
+
+.filter-dropdown-btn.has-selection {
+    background: rgba(var(--bs-primary-rgb, 59, 125, 221), 0.1);
+    border-color: var(--bs-primary);
+    color: var(--bs-primary);
+    font-weight: 600;
+}
+
+.filter-dropdown-text {
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.filter-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--bs-primary);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.filter-dropdown-caret {
+    width: 13px;
+    height: 13px;
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+.view-mode-btn {
+    color: var(--bs-secondary-color);
+}
+
+.view-mode-btn .view-mode-icon {
+    width: 13px;
+    height: 13px;
+    opacity: 0.85;
+    flex-shrink: 0;
+}
+
+.view-mode-btn .view-mode-prefix {
+    color: var(--bs-secondary-color);
+    font-weight: 500;
+}
+
+.view-mode-btn .view-mode-value {
+    color: var(--bs-body-color);
+    font-weight: 600;
+}
+
+.view-mode-btn:hover .view-mode-value,
+.view-mode-btn.show .view-mode-value {
+    color: var(--bs-primary);
+}
+
+.filter-dropdown-menu {
+    top: 100%;
+    left: 0;
+    min-width: 196px;
+    max-width: 260px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 0.35rem;
+    margin-top: 0.35rem;
+    border-radius: 10px;
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    z-index: 1040;
+}
+
+.filter-dropdown-menu.dropdown-menu-end {
+    right: 0;
+    left: auto;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.42rem 0.6rem;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--bs-body-color);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.filter-option:hover {
+    background: var(--bs-tertiary-bg);
+}
+
+.filter-option.active {
+    background: rgba(var(--bs-primary-rgb, 59, 125, 221), 0.1);
+    color: var(--bs-primary);
+    font-weight: 600;
+}
+
+.filter-option-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.filter-option-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.filter-option-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.status-dot-not-started { background: #94a3b8; }
+.status-dot-in-progress { background: #3b82f6; }
+.status-dot-completed { background: #22c55e; }
+
+.priority-dot-urgent { background: #dc3545; }
+.priority-dot-high { background: #fd7e14; }
+.priority-dot-medium { background: #eab308; }
+.priority-dot-low { background: #0d6efd; }
+.priority-dot-none { background: #adb5bd; }
+
+.filter-option-check {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.filter-option-check::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 5px;
+    height: 9px;
+    border: solid var(--bs-primary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.filter-option.active .filter-option-check {
+    opacity: 1;
 }
 
 .filter-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.22rem 0.65rem;
-    border-radius: 999px;
-    font-size: 0.72rem;
+    height: 30px;
+    padding: 0 0.6rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -49,34 +284,6 @@
     color: var(--bs-secondary-color);
     white-space: nowrap;
     user-select: none;
-}
-
-.date-mode-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.22rem 0.65rem;
-    border: 1px solid var(--bs-border-color);
-    border-radius: 999px;
-    background: var(--bs-body-bg);
-    color: var(--bs-secondary-color);
-    font-size: 0.72rem;
-    font-weight: 500;
-    line-height: 1.2;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.date-mode-chip:hover {
-    border-color: var(--bs-primary);
-    color: var(--bs-primary);
-}
-
-.date-mode-chip.active {
-    border-color: var(--bs-primary);
-    background: var(--bs-primary);
-    color: #fff;
-    font-weight: 600;
 }
 
 .filter-chip:hover {
@@ -91,48 +298,21 @@
     font-weight: 600;
 }
 
-.filter-chip.active:hover {
-    background: var(--bs-primary-text-emphasis, #0a58ca);
-}
-
 .filter-chip-clear {
     border-color: transparent;
     background: transparent;
     color: var(--bs-secondary-color);
-    font-size: 0.72rem;
-    padding: 0.22rem 0.5rem;
+    padding: 0 0.45rem;
 }
 
 .filter-chip-clear:hover {
     color: var(--bs-danger);
     border-color: transparent;
-    background: transparent;
+    background: rgba(var(--bs-danger-rgb, 220, 53, 69), 0.08);
 }
 
 .filter-chip-clear.hidden {
     display: none;
-}
-
-.kanban-filter-search {
-    width: 200px;
-    border-radius: 999px;
-    border: 1px solid var(--bs-border-color);
-    background: var(--bs-body-bg);
-    color: var(--bs-body-color);
-    font-size: 0.72rem;
-    padding: 0.25rem 0.75rem;
-    outline: none;
-    transition: border-color 0.15s ease;
-}
-
-.kanban-filter-search::placeholder {
-    color: var(--bs-secondary-color);
-    font-size: 0.72rem;
-}
-
-.kanban-filter-search:focus {
-    border-color: var(--bs-primary);
-    box-shadow: 0 0 0 2px rgba(var(--bs-primary-rgb, 77, 171, 247), 0.2);
 }
 
 .kanban-filter-empty {

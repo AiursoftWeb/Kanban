@@ -50,11 +50,13 @@ public class SmokeTests : BrowserTestBase
     }
 
     [TestMethod]
-    public async Task CategoryViewStatusFilterSupportsMultiSelectAndCardDetailRoundtrip()
+    public async Task BoardDropdownFiltersSupportSymmetricStatusAndCategoryRoundtrip()
     {
         await SignInThroughBrowserAsync();
 
         int boardId;
+        int frontendCategoryId;
+        int backendCategoryId;
         int todoCardId;
         int progressCardId;
         int doneCardId;
@@ -62,84 +64,103 @@ public class SmokeTests : BrowserTestBase
         {
             var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
             var admin = await db.Users.SingleAsync(u => u.Email == "admin@default.com");
-            var board = new KanbanBoard { Name = "Category Status Filter Browser Board", UserId = admin.Id };
-            var defaultCategory = new KanbanCategory { Name = "Default", Order = 0, IsDefault = true, Board = board };
+            var board = new KanbanBoard { Name = "Symmetric Filter Browser Board", UserId = admin.Id };
+            var frontendCategory = new KanbanCategory { Name = "Frontend", Order = 0, IsDefault = true, Board = board };
+            var backendCategory = new KanbanCategory { Name = "Backend", Order = 1, IsDefault = false, Board = board };
             var todoCol = new KanbanColumn { Name = "To Do", Order = 0, ColumnStatus = ColumnStatus.NotStarted, Board = board };
             var progressCol = new KanbanColumn { Name = "Doing", Order = 1, ColumnStatus = ColumnStatus.InProgress, Board = board };
             var doneCol = new KanbanColumn { Name = "Done", Order = 2, ColumnStatus = ColumnStatus.Completed, Board = board };
-            var todoCard = new KanbanCard { Title = "Todo Task", Order = 0, Column = todoCol, Category = defaultCategory, CreatorUserId = admin.Id };
-            var progressCard = new KanbanCard { Title = "Progress Task", Order = 0, Column = progressCol, Category = defaultCategory, CreatorUserId = admin.Id };
-            var doneCard = new KanbanCard { Title = "Done Task", Order = 0, Column = doneCol, Category = defaultCategory, CreatorUserId = admin.Id };
+            var todoCard = new KanbanCard { Title = "Todo Task", Order = 0, Column = todoCol, Category = frontendCategory, CreatorUserId = admin.Id };
+            var progressCard = new KanbanCard { Title = "Progress Task", Order = 0, Column = progressCol, Category = backendCategory, CreatorUserId = admin.Id };
+            var doneCard = new KanbanCard { Title = "Done Task", Order = 0, Column = doneCol, Category = frontendCategory, CreatorUserId = admin.Id };
             db.KanbanBoards.Add(board);
-            db.KanbanCategories.Add(defaultCategory);
+            db.KanbanCategories.AddRange(frontendCategory, backendCategory);
             db.KanbanColumns.AddRange(todoCol, progressCol, doneCol);
             db.KanbanCards.AddRange(todoCard, progressCard, doneCard);
             await db.SaveChangesAsync();
             boardId = board.Id;
+            frontendCategoryId = frontendCategory.Id;
+            backendCategoryId = backendCategory.Id;
             todoCardId = todoCard.Id;
             progressCardId = progressCard.Id;
             doneCardId = doneCard.Id;
         }
 
+        // 1. Status view: Category dropdown is shown, Status dropdown is hidden
         await NavigateAsync($"/Kanban?boardId={boardId}&groupBy=status");
         await Expect(Page.Locator("#statusFilterGroup")).ToHaveCountAsync(0);
+        await Expect(Page.Locator("#categoryFilterGroup")).ToBeVisibleAsync();
 
-        await Page.Locator("a[data-group-by='category']").ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"/Kanban\\?boardId={boardId}&groupBy=category$"));
-        await Expect(Page.Locator("#statusFilterGroup")).ToBeVisibleAsync();
-
-        var notStartedChip = Page.Locator("#statusFilterGroup button[data-filter-value='NotStarted']");
-        var inProgressChip = Page.Locator("#statusFilterGroup button[data-filter-value='InProgress']");
-        var completedChip = Page.Locator("#statusFilterGroup button[data-filter-value='Completed']");
         var todoCardEl = Page.Locator($".kanban-card[data-card-id='{todoCardId}']");
         var progressCardEl = Page.Locator($".kanban-card[data-card-id='{progressCardId}']");
         var doneCardEl = Page.Locator($".kanban-card[data-card-id='{doneCardId}']");
 
-        await Expect(notStartedChip).ToHaveAttributeAsync("aria-pressed", "false");
-        await Expect(inProgressChip).ToHaveAttributeAsync("aria-pressed", "false");
-        await Expect(completedChip).ToHaveAttributeAsync("aria-pressed", "false");
+        await Page.Locator("#categoryFilterToggle").ClickAsync();
+        var frontendOption = Page.Locator($"#categoryFilterGroup button[data-filter-value='{frontendCategoryId}']");
+        var backendOption = Page.Locator($"#categoryFilterGroup button[data-filter-value='{backendCategoryId}']");
+        await Expect(frontendOption).ToBeVisibleAsync();
+        await frontendOption.ClickAsync();
+
+        await Expect(Page.Locator("#categoryFilterToggle")).ToContainTextAsync("Frontend");
+        await Expect(todoCardEl).ToBeVisibleAsync();
+        await Expect(doneCardEl).ToBeVisibleAsync();
+        await Expect(progressCardEl).ToBeHiddenAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"categories={frontendCategoryId}"));
+
+        // Card detail roundtrip preserves category filter in status view
+        await todoCardEl.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/Cards/{todoCardId}\\?.*returnGroupBy=status.*returnCategories={frontendCategoryId}"));
+        await Page.Locator($"a[href*='/Kanban?boardId={boardId}']").First.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/Kanban\\?.*groupBy=status.*categories={frontendCategoryId}"));
+        await Expect(Page.Locator("#categoryFilterToggle")).ToContainTextAsync("Frontend");
+        await Expect(progressCardEl).ToBeHiddenAsync();
+
+        // 2. Switching to Category view strips categories and shows Status dropdown
+        await Page.Locator("a[data-group-by='category']").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/Kanban\\?boardId={boardId}&groupBy=category$"));
+        await Expect(Page.Locator("#categoryFilterGroup")).ToHaveCountAsync(0);
+        await Expect(Page.Locator("#statusFilterGroup")).ToBeVisibleAsync();
         await Expect(todoCardEl).ToBeVisibleAsync();
         await Expect(progressCardEl).ToBeVisibleAsync();
         await Expect(doneCardEl).ToBeVisibleAsync();
 
-        await notStartedChip.ClickAsync();
-        await Expect(notStartedChip).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(todoCardEl).ToBeVisibleAsync();
-        await Expect(progressCardEl).ToBeHiddenAsync();
-        await Expect(doneCardEl).ToBeHiddenAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex("statuses=NotStarted"));
+        // Open Status dropdown and multi-select Not Started + In Progress (dropdown stays open)
+        await Page.Locator("#statusFilterToggle").ClickAsync();
+        var notStartedOption = Page.Locator("#statusFilterGroup button[data-filter-value='NotStarted']");
+        var inProgressOption = Page.Locator("#statusFilterGroup button[data-filter-value='InProgress']");
+        await Expect(notStartedOption).ToBeVisibleAsync();
+        await notStartedOption.ClickAsync();
+        await Expect(inProgressOption).ToBeVisibleAsync();
+        await inProgressOption.ClickAsync();
 
-        await inProgressChip.ClickAsync();
-        await Expect(inProgressChip).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(Page.Locator("#statusFilterGroup .filter-count-badge")).ToHaveTextAsync("2");
         await Expect(todoCardEl).ToBeVisibleAsync();
         await Expect(progressCardEl).ToBeVisibleAsync();
         await Expect(doneCardEl).ToBeHiddenAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("statuses=NotStarted(?:%2C|,)InProgress"));
 
+        // Card detail roundtrip preserves status filter in category view
         await todoCardEl.ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"/Cards/{todoCardId}\\?.*returnGroupBy=category.*returnStatuses=NotStarted(?:%2C|,)InProgress"));
-
         await Page.Locator($"a[href*='/Kanban?boardId={boardId}']").First.ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"/Kanban\\?.*groupBy=category.*statuses=NotStarted(?:%2C|,)InProgress"));
-        await Expect(notStartedChip).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(inProgressChip).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(completedChip).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(Page.Locator("#statusFilterGroup .filter-count-badge")).ToHaveTextAsync("2");
         await Expect(todoCardEl).ToBeVisibleAsync();
         await Expect(progressCardEl).ToBeVisibleAsync();
         await Expect(doneCardEl).ToBeHiddenAsync();
 
+        // 3. Clear button resets all filters and URL query
         await Page.Locator("#filterClearAll").ClickAsync();
-        await Expect(notStartedChip).ToHaveAttributeAsync("aria-pressed", "false");
-        await Expect(inProgressChip).ToHaveAttributeAsync("aria-pressed", "false");
         await Expect(todoCardEl).ToBeVisibleAsync();
         await Expect(progressCardEl).ToBeVisibleAsync();
         await Expect(doneCardEl).ToBeVisibleAsync();
         Assert.DoesNotContain("statuses=", Page.Url);
 
-        await inProgressChip.ClickAsync();
-        await Page.Locator("a[data-group-by='status']").ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"/Kanban\\?boardId={boardId}&groupBy=status$"));
-        await Expect(Page.Locator("#statusFilterGroup")).ToHaveCountAsync(0);
+        // 4. Right-aligned Time display mode dropdown updates label
+        await Page.Locator("#dateModeToggle").ClickAsync();
+        await Page.Locator("#dateModeDropdown button[data-date-display-mode='planned']").ClickAsync();
+        await Expect(Page.Locator("#dateModeCurrentLabel")).ToHaveTextAsync("Planned");
+        Assert.IsTrue(await backendOption.CountAsync() == 0);
     }
 
     private async Task SignInThroughBrowserAsync()

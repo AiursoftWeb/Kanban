@@ -38,4 +38,21 @@ public class CardReturnFilterTests
 
         Assert.AreEqual("NotStarted,InProgress,Completed", result);
     }
+
+    [TestMethod]
+    public void NormalizeReturnCategories_HandlesEmptyAndWhitespace()
+    {
+        Assert.IsNull(CardsController.NormalizeReturnCategories(null));
+        Assert.IsNull(CardsController.NormalizeReturnCategories(string.Empty));
+        Assert.IsNull(CardsController.NormalizeReturnCategories(" ,  , "));
+    }
+
+    [TestMethod]
+    public void NormalizeReturnCategories_ParsesPositiveIdsDeduplicatesAndDropsInvalidValues()
+    {
+        var result = CardsController.NormalizeReturnCategories(
+            " 12 , 5,12,0,-3,abc,+7, 25 ");
+
+        Assert.AreEqual("12,5,25", result);
+    }
 }

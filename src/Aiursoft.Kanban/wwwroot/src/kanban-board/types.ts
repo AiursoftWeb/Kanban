@@ -90,6 +90,7 @@ export interface FilterState {
   priorities: Priority[];
   assigneeIds: string[];
   statuses: ColumnStatus[];
+  categoryIds: number[];
 }
 
 /** Callbacks the module invokes — host page handles all side effects */
@@ -141,6 +142,9 @@ export interface KanbanBoardOptions {
 
   /** Optional: initial column statuses restored from URL querystring */
   initialStatuses?: ColumnStatus[];
+
+  /** Optional: initial category IDs restored from URL querystring */
+  initialCategoryIds?: number[];
 }
 
 /** Instance returned by KanbanBoard() */

@@ -19,6 +19,7 @@ const {
   filterBoardData,
   parseAssigneeIdsFromSearch,
   parseStatusesFromSearch,
+  parseCategoryIdsFromSearch,
   buildCardDetailUrl,
   updateSearchWithAssignees,
   updateHrefWithAssignees,
@@ -92,7 +93,7 @@ test('date-only plans keep the same calendar day in western and eastern timezone
 
 const first = { id: 1, title: 'Client REVIEW', description: 'Contract milestone', priority: 'High', assignee: { userId: 'alice', displayName: 'Alice' }, ...planned };
 const second = { id: 2, title: 'Draft', description: 'Client review preparation', priority: 'Low', assignee: { userId: 'bob', displayName: 'Bob' } };
-const empty = { searchText: '', priorities: [], assigneeIds: [], statuses: [] };
+const empty = { searchText: '', priorities: [], assigneeIds: [], statuses: [], categoryIds: [] };
 
 test('search matches title or description, ignoring case and surrounding whitespace', () => {
   for (const card of [first, second]) assert.equal(matchesCardFilters(card, { ...empty, searchText: '  CLIENT review  ' }), true);
@@ -231,5 +232,44 @@ test('card detail URL and board links preserve active status filters only in cat
   assert.equal(
     updateHrefWithFilters('/Kanban?boardId=2&groupBy=status&statuses=InProgress#top', ['user-a'], []),
     '/Kanban?boardId=2&groupBy=status&assignees=user-a#top',
+  );
+});
+
+test('category filter querystring parses positive integers, deduplicates, and filters cards symmetrically', () => {
+  assert.deepEqual(parseCategoryIdsFromSearch('?boardId=2&groupBy=status'), []);
+  assert.deepEqual(
+    parseCategoryIdsFromSearch('?boardId=2&categories=10,20,10,0,-3,abc,%20&category=30'),
+    [10, 20, 30],
+  );
+  const categorizedBoard = {
+    id: 1,
+    columns: [{
+      id: 1,
+      status: 'NotStarted',
+      cards: [
+        { ...first, id: 1, categoryId: 10 },
+        { ...second, id: 2, categoryId: 20 },
+        { ...first, id: 3, categoryId: 30 },
+      ],
+    }],
+  };
+  assert.deepEqual(visibleIds(filterBoardData(categorizedBoard, { ...empty, categoryIds: [10, 30] })), [1, 3]);
+  assert.deepEqual(visibleIds(filterBoardData(categorizedBoard, empty)), [1, 2, 3]);
+
+  assert.equal(
+    buildCardDetailUrl(2194, 2, 'status', ['user-a'], ['NotStarted'], [10, 20, 10]),
+    '/Cards/2194?returnBoardId=2&returnGroupBy=status&returnAssignees=user-a&returnCategories=10%2C20',
+  );
+  assert.equal(
+    buildCardDetailUrl(2194, 2, 'category', [], ['InProgress'], [10, 20]),
+    '/Cards/2194?returnBoardId=2&returnGroupBy=category&returnStatuses=InProgress',
+  );
+  assert.equal(
+    updateSearchWithFilters('?boardId=2&groupBy=status', ['user-a'], [], [10, 20]),
+    '?boardId=2&groupBy=status&assignees=user-a&categories=10%2C20',
+  );
+  assert.equal(
+    updateHrefWithFilters('/Kanban?boardId=2&groupBy=category&categories=10#top', [], ['InProgress'], []),
+    '/Kanban?boardId=2&groupBy=category&statuses=InProgress#top',
   );
 });
