@@ -1,4 +1,6 @@
 using System.Text.RegularExpressions;
+using Aiursoft.Kanban.Entities;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Playwright;
 using SkiaSharp;
 using static Microsoft.Playwright.Assertions;
@@ -45,6 +47,99 @@ public class SmokeTests : BrowserTestBase
         await UploadAndSaveAvatarAsync("replacement-avatar.png", SKColors.Red);
         await changeAvatar.ClickAsync();
         await ExpectCurrentAvatarAsync("replacement-avatar.png");
+    }
+
+    [TestMethod]
+    public async Task CategoryViewStatusFilterSupportsMultiSelectAndCardDetailRoundtrip()
+    {
+        await SignInThroughBrowserAsync();
+
+        int boardId;
+        int todoCardId;
+        int progressCardId;
+        int doneCardId;
+        using (var scope = Server!.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+            var admin = await db.Users.SingleAsync(u => u.Email == "admin@default.com");
+            var board = new KanbanBoard { Name = "Category Status Filter Browser Board", UserId = admin.Id };
+            var defaultCategory = new KanbanCategory { Name = "Default", Order = 0, IsDefault = true, Board = board };
+            var todoCol = new KanbanColumn { Name = "To Do", Order = 0, ColumnStatus = ColumnStatus.NotStarted, Board = board };
+            var progressCol = new KanbanColumn { Name = "Doing", Order = 1, ColumnStatus = ColumnStatus.InProgress, Board = board };
+            var doneCol = new KanbanColumn { Name = "Done", Order = 2, ColumnStatus = ColumnStatus.Completed, Board = board };
+            var todoCard = new KanbanCard { Title = "Todo Task", Order = 0, Column = todoCol, Category = defaultCategory, CreatorUserId = admin.Id };
+            var progressCard = new KanbanCard { Title = "Progress Task", Order = 0, Column = progressCol, Category = defaultCategory, CreatorUserId = admin.Id };
+            var doneCard = new KanbanCard { Title = "Done Task", Order = 0, Column = doneCol, Category = defaultCategory, CreatorUserId = admin.Id };
+            db.KanbanBoards.Add(board);
+            db.KanbanCategories.Add(defaultCategory);
+            db.KanbanColumns.AddRange(todoCol, progressCol, doneCol);
+            db.KanbanCards.AddRange(todoCard, progressCard, doneCard);
+            await db.SaveChangesAsync();
+            boardId = board.Id;
+            todoCardId = todoCard.Id;
+            progressCardId = progressCard.Id;
+            doneCardId = doneCard.Id;
+        }
+
+        await NavigateAsync($"/Kanban?boardId={boardId}&groupBy=status");
+        await Expect(Page.Locator("#statusFilterGroup")).ToHaveCountAsync(0);
+
+        await Page.Locator("a[data-group-by='category']").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/Kanban\\?boardId={boardId}&groupBy=category$"));
+        await Expect(Page.Locator("#statusFilterGroup")).ToBeVisibleAsync();
+
+        var notStartedChip = Page.Locator("#statusFilterGroup button[data-filter-value='NotStarted']");
+        var inProgressChip = Page.Locator("#statusFilterGroup button[data-filter-value='InProgress']");
+        var completedChip = Page.Locator("#statusFilterGroup button[data-filter-value='Completed']");
+        var todoCardEl = Page.Locator($".kanban-card[data-card-id='{todoCardId}']");
+        var progressCardEl = Page.Locator($".kanban-card[data-card-id='{progressCardId}']");
+        var doneCardEl = Page.Locator($".kanban-card[data-card-id='{doneCardId}']");
+
+        await Expect(notStartedChip).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(inProgressChip).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(completedChip).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(todoCardEl).ToBeVisibleAsync();
+        await Expect(progressCardEl).ToBeVisibleAsync();
+        await Expect(doneCardEl).ToBeVisibleAsync();
+
+        await notStartedChip.ClickAsync();
+        await Expect(notStartedChip).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(todoCardEl).ToBeVisibleAsync();
+        await Expect(progressCardEl).ToBeHiddenAsync();
+        await Expect(doneCardEl).ToBeHiddenAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("statuses=NotStarted"));
+
+        await inProgressChip.ClickAsync();
+        await Expect(inProgressChip).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(todoCardEl).ToBeVisibleAsync();
+        await Expect(progressCardEl).ToBeVisibleAsync();
+        await Expect(doneCardEl).ToBeHiddenAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("statuses=NotStarted(?:%2C|,)InProgress"));
+
+        await todoCardEl.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/Cards/{todoCardId}\\?.*returnGroupBy=category.*returnStatuses=NotStarted(?:%2C|,)InProgress"));
+
+        await Page.Locator($"a[href*='/Kanban?boardId={boardId}']").First.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/Kanban\\?.*groupBy=category.*statuses=NotStarted(?:%2C|,)InProgress"));
+        await Expect(notStartedChip).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(inProgressChip).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(completedChip).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(todoCardEl).ToBeVisibleAsync();
+        await Expect(progressCardEl).ToBeVisibleAsync();
+        await Expect(doneCardEl).ToBeHiddenAsync();
+
+        await Page.Locator("#filterClearAll").ClickAsync();
+        await Expect(notStartedChip).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(inProgressChip).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(todoCardEl).ToBeVisibleAsync();
+        await Expect(progressCardEl).ToBeVisibleAsync();
+        await Expect(doneCardEl).ToBeVisibleAsync();
+        Assert.DoesNotContain("statuses=", Page.Url);
+
+        await inProgressChip.ClickAsync();
+        await Page.Locator("a[data-group-by='status']").ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/Kanban\\?boardId={boardId}&groupBy=status$"));
+        await Expect(Page.Locator("#statusFilterGroup")).ToHaveCountAsync(0);
     }
 
     private async Task SignInThroughBrowserAsync()

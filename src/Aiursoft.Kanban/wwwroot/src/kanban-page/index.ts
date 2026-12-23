@@ -3,10 +3,11 @@ import { KanbanBoard, rerenderCardElement } from '../kanban-board';
 import {
   buildCardDetailUrl,
   parseAssigneeIdsFromSearch,
-  updateHrefWithAssignees,
-  updateSearchWithAssignees,
+  parseStatusesFromSearch,
+  updateHrefWithFilters,
+  updateSearchWithFilters,
 } from '../kanban-board/filter-state';
-import type { BoardData, CardSummary, UserSummary } from '../kanban-board';
+import type { BoardData, CardSummary, ColumnStatus, UserSummary } from '../kanban-board';
 import { t } from '../kanban-board/i18n';
 
 interface KanbanIndexPageOptions {
@@ -66,18 +67,22 @@ function initBoardPage(options: KanbanIndexPageOptions): void {
   });
 
   const initialAssigneeIds = parseAssigneeIdsFromSearch(window.location.search);
+  const initialStatuses = categoryView ? parseStatusesFromSearch(window.location.search) : [];
   let activeAssigneeIds = [...initialAssigneeIds];
+  let activeStatuses: ColumnStatus[] = [...initialStatuses];
 
-  function syncAssigneeQuery(assigneeIds: readonly string[]): void {
+  function syncFilterQuery(assigneeIds: readonly string[], statuses: readonly ColumnStatus[]): void {
     activeAssigneeIds = [...assigneeIds];
-    const nextSearch = updateSearchWithAssignees(window.location.search, assigneeIds);
+    activeStatuses = categoryView ? [...statuses] : [];
+    const nextSearch = updateSearchWithFilters(window.location.search, activeAssigneeIds, activeStatuses);
     if (nextSearch !== window.location.search) {
       window.history.replaceState(null, '', `${window.location.pathname}${nextSearch}${window.location.hash}`);
     }
     groupByLinks.forEach(link => {
       const href = link.getAttribute('href');
       if (href) {
-        link.setAttribute('href', updateHrefWithAssignees(href, assigneeIds));
+        const targetStatuses = link.dataset.groupBy === 'category' ? activeStatuses : [];
+        link.setAttribute('href', updateHrefWithFilters(href, activeAssigneeIds, targetStatuses));
       }
     });
   }
@@ -87,6 +92,7 @@ function initBoardPage(options: KanbanIndexPageOptions): void {
     data: options.boardData,
     highlightCardId: options.highlightCardId,
     initialAssigneeIds,
+    initialStatuses,
     callbacks: {
       ...(options.canEditCurrentBoard ? {
       onCardCreatedQuick: async (columnId: number, title: string) => {
@@ -178,15 +184,15 @@ function initBoardPage(options: KanbanIndexPageOptions): void {
       },
       } : {}),
       onFilterChanged: filterState => {
-        syncAssigneeQuery(filterState.assigneeIds);
+        syncFilterQuery(filterState.assigneeIds, filterState.statuses);
       },
       onCardClicked: (cardId: number) => {
-        window.location.href = buildCardDetailUrl(cardId, options.boardId, groupBy, activeAssigneeIds);
+        window.location.href = buildCardDetailUrl(cardId, options.boardId, groupBy, activeAssigneeIds, activeStatuses);
       },
     },
   });
 
-  syncAssigneeQuery(activeAssigneeIds);
+  syncFilterQuery(activeAssigneeIds, activeStatuses);
 
   document.getElementById('btnAddColumn')?.addEventListener('click', () => {
     showModalById('addColumnModal');

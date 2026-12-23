@@ -6,6 +6,7 @@
     var token = Antiforgery.GetAndStoreTokens(Context).RequestToken;
     var highlightCardId = Context.Request.Query["highlightCard"].FirstOrDefault();
     var highlightCardIdValue = int.TryParse(highlightCardId, out var parsedHighlightCardId) ? parsedHighlightCardId : 0;
+    var isCategoryView = Context.Request.Query["groupBy"] == "category";
 }
 
 @* ReSharper disable once Razor.SectionNotResolved *@
@@ -262,6 +263,15 @@
                     <button type="button" class="date-mode-chip" data-date-display-mode="actual">@Localizer["Actual"]</button>
                     <button type="button" class="date-mode-chip" data-date-display-mode="all">@Localizer["All"]</button>
                 </div>
+                @if (isCategoryView)
+                {
+                    <div class="kanban-filter-group" id="statusFilterGroup" role="group" aria-label="@Localizer["Status"]">
+                        <span class="kanban-filter-label">@Localizer["Status"]</span>
+                        <button type="button" class="filter-chip" data-filter-type="status" data-filter-value="NotStarted" aria-pressed="false">@Localizer["Not Started"]</button>
+                        <button type="button" class="filter-chip" data-filter-type="status" data-filter-value="InProgress" aria-pressed="false">@Localizer["In Progress"]</button>
+                        <button type="button" class="filter-chip" data-filter-type="status" data-filter-value="Completed" aria-pressed="false">@Localizer["Completed"]</button>
+                    </div>
+                }
                 <div class="kanban-filter-group" id="priorityFilterGroup">
                     <span class="kanban-filter-label">@Localizer["Priority"]</span>
                     <button type="button" class="filter-chip" data-filter-type="priority" data-filter-value="0">@Localizer["Urgent"]</button>

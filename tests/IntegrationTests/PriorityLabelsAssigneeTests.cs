@@ -378,6 +378,57 @@ public class PriorityLabelsAssigneeTests : TestBase
         Assert.DoesNotContain("assignees=", withoutFilterHtml);
     }
 
+    [TestMethod]
+    public async Task CategoryView_RendersStatusFilterOnlyInCategoryGrouping()
+    {
+        var (ownerEmail, _) = await RegisterAndLoginAsync();
+        var ownerId = await GetUserIdByEmailAsync(ownerEmail);
+        var (boardId, _, _, _) = await CreateBoardWithStatusesAsync(ownerId, "Category Status Filter Board");
+
+        var categoryHtml = await Http.GetStringAsync($"/Kanban?boardId={boardId}&groupBy=category");
+        Assert.Contains("id=\"statusFilterGroup\"", categoryHtml);
+        Assert.Contains("data-filter-type=\"status\" data-filter-value=\"NotStarted\" aria-pressed=\"false\"", categoryHtml);
+        Assert.Contains("data-filter-type=\"status\" data-filter-value=\"InProgress\" aria-pressed=\"false\"", categoryHtml);
+        Assert.Contains("data-filter-type=\"status\" data-filter-value=\"Completed\" aria-pressed=\"false\"", categoryHtml);
+
+        var statusHtml = await Http.GetStringAsync($"/Kanban?boardId={boardId}&groupBy=status");
+        Assert.DoesNotContain("id=\"statusFilterGroup\"", statusHtml);
+
+        var defaultHtml = await Http.GetStringAsync($"/Kanban?boardId={boardId}");
+        Assert.DoesNotContain("id=\"statusFilterGroup\"", defaultHtml);
+    }
+
+    [TestMethod]
+    public async Task CardDetail_PreservesReturnStatusesOnlyInCategoryView()
+    {
+        var (ownerEmail, _) = await RegisterAndLoginAsync();
+        var ownerId = await GetUserIdByEmailAsync(ownerEmail);
+        var (boardId, todoColumnId, _, _) = await CreateBoardWithStatusesAsync(ownerId, "Return Status Filter Board");
+        var cardId = await CreateCardAsync(todoColumnId, "Status Filtered Card", assignedUserId: ownerId);
+
+        var categoryResponse = await Http.GetAsync(
+            $"/Cards/{cardId}?returnBoardId={boardId}&returnGroupBy=category&returnAssignees={Uri.EscapeDataString(ownerId)}&returnStatuses=notstarted,InProgress,NotStarted,Invalid,99");
+        Assert.AreEqual(HttpStatusCode.OK, categoryResponse.StatusCode);
+        var categoryHtml = await categoryResponse.Content.ReadAsStringAsync();
+
+        Assert.Contains(
+            $"href=\"/Kanban?boardId={boardId}&amp;highlightCard={cardId}&amp;groupBy=category&amp;assignees={ownerId}&amp;statuses=NotStarted,InProgress\"",
+            categoryHtml);
+        Assert.Contains(
+            $"returnBoardUrl: \"/Kanban?boardId={boardId}\\u0026groupBy=category\\u0026assignees={ownerId}\\u0026statuses=NotStarted,InProgress\"",
+            categoryHtml);
+
+        var statusViewResponse = await Http.GetAsync(
+            $"/Cards/{cardId}?returnBoardId={boardId}&returnGroupBy=status&returnStatuses=NotStarted,InProgress");
+        Assert.AreEqual(HttpStatusCode.OK, statusViewResponse.StatusCode);
+        var statusViewHtml = await statusViewResponse.Content.ReadAsStringAsync();
+
+        Assert.Contains(
+            $"href=\"/Kanban?boardId={boardId}&amp;highlightCard={cardId}&amp;groupBy=status\"",
+            statusViewHtml);
+        Assert.DoesNotContain("statuses=", statusViewHtml);
+    }
+
     private async Task AssignPermissionToUserAsync(string userId, string permissionName)
     {
         using var scope = CreateScope();

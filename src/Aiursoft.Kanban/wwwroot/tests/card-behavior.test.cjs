@@ -18,9 +18,12 @@ const {
   matchesCardFilters,
   filterBoardData,
   parseAssigneeIdsFromSearch,
+  parseStatusesFromSearch,
   buildCardDetailUrl,
   updateSearchWithAssignees,
   updateHrefWithAssignees,
+  updateSearchWithFilters,
+  updateHrefWithFilters,
 } = require(path.join(output, 'kanban-board/filter-state.js'));
 const { resolveItemDates, parseDate } = require(path.join(output, 'gantt-chart/types.js'));
 const cardDetailSource = readFileSync(path.resolve(__dirname, '../src/card-detail-page/index.ts'), 'utf8');
@@ -188,5 +191,45 @@ test('card detail URL and board links preserve active assignee filters', () => {
   assert.equal(
     updateHrefWithAssignees('/Kanban?boardId=2&groupBy=status&assignees=user-a#top', []),
     '/Kanban?boardId=2&groupBy=status#top',
+  );
+});
+
+test('status filter querystring parses, canonicalizes, deduplicates, and drops invalid values', () => {
+  assert.deepEqual(parseStatusesFromSearch('?boardId=2&groupBy=category'), []);
+  assert.deepEqual(parseStatusesFromSearch('?boardId=2&statuses=NotStarted'), ['NotStarted']);
+  assert.deepEqual(
+    parseStatusesFromSearch('?boardId=2&statuses=notstarted,InProgress,NotStarted,Invalid,99,%20&status=completed'),
+    ['NotStarted', 'InProgress', 'Completed'],
+  );
+});
+
+test('card detail URL and board links preserve active status filters only in category view', () => {
+  assert.equal(
+    buildCardDetailUrl(2194, 2, 'category', ['user-a'], ['NotStarted', 'InProgress', 'NotStarted']),
+    '/Cards/2194?returnBoardId=2&returnGroupBy=category&returnAssignees=user-a&returnStatuses=NotStarted%2CInProgress',
+  );
+  assert.equal(
+    buildCardDetailUrl(2194, 2, 'category', [], ['Completed']),
+    '/Cards/2194?returnBoardId=2&returnGroupBy=category&returnStatuses=Completed',
+  );
+  assert.equal(
+    buildCardDetailUrl(2194, 2, 'status', ['user-a'], ['NotStarted', 'InProgress']),
+    '/Cards/2194?returnBoardId=2&returnGroupBy=status&returnAssignees=user-a',
+  );
+  assert.equal(
+    updateSearchWithFilters('?boardId=2&groupBy=category', ['user-a'], ['NotStarted', 'InProgress']),
+    '?boardId=2&groupBy=category&assignees=user-a&statuses=NotStarted%2CInProgress',
+  );
+  assert.equal(
+    updateSearchWithFilters('?boardId=2&groupBy=category&statuses=Completed&status=NotStarted', [], []),
+    '?boardId=2&groupBy=category',
+  );
+  assert.equal(
+    updateHrefWithFilters('/Kanban?boardId=2&groupBy=category#top', ['user-a'], ['InProgress']),
+    '/Kanban?boardId=2&groupBy=category&assignees=user-a&statuses=InProgress#top',
+  );
+  assert.equal(
+    updateHrefWithFilters('/Kanban?boardId=2&groupBy=status&statuses=InProgress#top', ['user-a'], []),
+    '/Kanban?boardId=2&groupBy=status&assignees=user-a#top',
   );
 });

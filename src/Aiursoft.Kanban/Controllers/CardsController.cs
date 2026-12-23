@@ -25,7 +25,7 @@ public class CardsController(
     StorageService storage) : Controller
 {
     /// <summary>
-    /// GET /Cards/{id}?returnBoardId=X&amp;returnGroupBy=status&amp;returnAssignees=id1,id2
+    /// GET /Cards/{id}?returnBoardId=X&amp;returnGroupBy=status&amp;returnAssignees=id1,id2&amp;returnStatuses=NotStarted,InProgress
     /// Shows the full card detail page.
     /// </summary>
     [HttpGet("/Cards/{id:int}")]
@@ -33,7 +33,8 @@ public class CardsController(
         int id,
         [FromQuery] int? returnBoardId,
         [FromQuery] string? returnGroupBy,
-        [FromQuery] string? returnAssignees)
+        [FromQuery] string? returnAssignees,
+        [FromQuery] string? returnStatuses)
     {
         var userId = userManager.GetUserId(User)!;
 
@@ -109,6 +110,7 @@ public class CardsController(
             ReturnBoardId = returnBoardId ?? board.Id,
             ReturnGroupBy = returnGroupBy == "category" ? "category" : "status",
             ReturnAssignees = NormalizeReturnAssignees(returnAssignees),
+            ReturnStatuses = returnGroupBy == "category" ? NormalizeReturnStatuses(returnStatuses) : null,
             CanEdit = canEdit,
             CanEditActualTime = canEdit && (await authorizationService.AuthorizeAsync(User, AppPermissionNames.EditActualTime)).Succeeded,
             IsSubscribed = await db.KanbanCardSubscriptions.AnyAsync(s => s.CardId == id && s.UserId == userId),
@@ -265,6 +267,33 @@ public class CardsController(
             if (seen.Add(part))
             {
                 normalized.Add(part);
+            }
+        }
+
+        return normalized.Count == 0 ? null : string.Join(',', normalized);
+    }
+
+    internal static string? NormalizeReturnStatuses(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return null;
+        }
+
+        var seen = new HashSet<ColumnStatus>();
+        var normalized = new List<string>();
+        foreach (var part in raw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (int.TryParse(part, CultureInfo.InvariantCulture, out _))
+            {
+                continue;
+            }
+
+            if (Enum.TryParse<ColumnStatus>(part, ignoreCase: true, out var status) &&
+                Enum.IsDefined(status) &&
+                seen.Add(status))
+            {
+                normalized.Add(status.ToString());
             }
         }
 

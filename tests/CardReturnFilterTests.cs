@@ -21,4 +21,21 @@ public class CardReturnFilterTests
 
         Assert.AreEqual("user-1,user-2", result);
     }
+
+    [TestMethod]
+    public void NormalizeReturnStatuses_HandlesEmptyAndWhitespace()
+    {
+        Assert.IsNull(CardsController.NormalizeReturnStatuses(null));
+        Assert.IsNull(CardsController.NormalizeReturnStatuses(string.Empty));
+        Assert.IsNull(CardsController.NormalizeReturnStatuses(" ,  , "));
+    }
+
+    [TestMethod]
+    public void NormalizeReturnStatuses_CanonicalizesDeduplicatesAndDropsInvalidValues()
+    {
+        var result = CardsController.NormalizeReturnStatuses(
+            " notstarted , InProgress,NOTSTARTED,invalid,0,2,99,completed ");
+
+        Assert.AreEqual("NotStarted,InProgress,Completed", result);
+    }
 }

@@ -49,7 +49,7 @@ export function KanbanBoard(options: KanbanBoardOptions): KanbanBoardInstance {
     throw new Error('KanbanBoard: container element not found');
   }
 
-  const { data, callbacks, highlightCardId, initialAssigneeIds } = options;
+  const { data, callbacks, highlightCardId, initialAssigneeIds, initialStatuses } = options;
 
   // ---- State (in closure only) ----
   let currentData = data;
@@ -106,8 +106,11 @@ export function KanbanBoard(options: KanbanBoardOptions): KanbanBoardInstance {
 
     // 5. Initialize client-side filters
     filterInstance = initFilters(container, currentData, callbacks.onFilterChanged);
-    if (initialAssigneeIds?.length) {
-      filterInstance.setState({ assigneeIds: initialAssigneeIds });
+    if (initialAssigneeIds?.length || initialStatuses?.length) {
+      filterInstance.setState({
+        ...(initialAssigneeIds?.length ? { assigneeIds: initialAssigneeIds } : {}),
+        ...(initialStatuses?.length ? { statuses: initialStatuses } : {}),
+      });
     }
 
     // 6. Initialize mobile column switcher
@@ -222,6 +225,7 @@ export type {
   CardLabel,
   UserSummary,
   KanbanCallbacks,
+  ColumnStatus,
   FilterState,
   DateDisplayMode,
 } from './types';

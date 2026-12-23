@@ -138,6 +138,9 @@ export interface KanbanBoardOptions {
 
   /** Optional: initial assignee IDs restored from URL querystring */
   initialAssigneeIds?: string[];
+
+  /** Optional: initial column statuses restored from URL querystring */
+  initialStatuses?: ColumnStatus[];
 }
 
 /** Instance returned by KanbanBoard() */
