@@ -29,6 +29,8 @@ public class CardDetailViewModel : UiStackLayoutViewModel
     public int ReturnBoardId { get; set; }
     public string ReturnGroupBy { get; set; } = "status";
     public string? ReturnAssignees { get; set; }
+    public string? ReturnStatuses { get; set; }
+    public string? ReturnCategories { get; set; }
 
     // Permissions
     public bool CanEdit { get; set; }

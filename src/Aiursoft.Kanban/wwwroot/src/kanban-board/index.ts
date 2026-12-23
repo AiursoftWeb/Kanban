@@ -49,7 +49,7 @@ export function KanbanBoard(options: KanbanBoardOptions): KanbanBoardInstance {
     throw new Error('KanbanBoard: container element not found');
   }
 
-  const { data, callbacks, highlightCardId, initialAssigneeIds } = options;
+  const { data, callbacks, highlightCardId, initialAssigneeIds, initialStatuses, initialCategoryIds } = options;
 
   // ---- State (in closure only) ----
   let currentData = data;
@@ -59,12 +59,18 @@ export function KanbanBoard(options: KanbanBoardOptions): KanbanBoardInstance {
   let dateDisplayMode = readStoredDateDisplayMode();
   let destroyed = false;
   const dateModeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-date-display-mode]'));
+  const dateModeCurrentLabel = document.getElementById('dateModeCurrentLabel');
 
   function updateDateModeButtons(): void {
     dateModeButtons.forEach(button => {
       const active = button.dataset.dateDisplayMode === dateDisplayMode;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
+      if (active && dateModeCurrentLabel) {
+        const label = button.querySelector<HTMLElement>('.filter-option-label')?.textContent?.trim()
+          ?? button.textContent?.trim();
+        if (label) dateModeCurrentLabel.textContent = label;
+      }
     });
   }
 
@@ -106,8 +112,12 @@ export function KanbanBoard(options: KanbanBoardOptions): KanbanBoardInstance {
 
     // 5. Initialize client-side filters
     filterInstance = initFilters(container, currentData, callbacks.onFilterChanged);
-    if (initialAssigneeIds?.length) {
-      filterInstance.setState({ assigneeIds: initialAssigneeIds });
+    if (initialAssigneeIds?.length || initialStatuses?.length || initialCategoryIds?.length) {
+      filterInstance.setState({
+        ...(initialAssigneeIds?.length ? { assigneeIds: initialAssigneeIds } : {}),
+        ...(initialStatuses?.length ? { statuses: initialStatuses } : {}),
+        ...(initialCategoryIds?.length ? { categoryIds: initialCategoryIds } : {}),
+      });
     }
 
     // 6. Initialize mobile column switcher
@@ -222,6 +232,7 @@ export type {
   CardLabel,
   UserSummary,
   KanbanCallbacks,
+  ColumnStatus,
   FilterState,
   DateDisplayMode,
 } from './types';
