@@ -135,6 +135,110 @@ public class AgentController(
         if (conversation == null)
             return NotFound(new { Error = "Conversation not found." });
 
+        return Ok(BuildStatusViewModel(conversation));
+    }
+
+    [HttpGet]
+    [LimitPerMin(120)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task Stream(Guid conversationId, CancellationToken cancellationToken)
+    {
+        var userId = userManager.GetUserId(User)!;
+        var conversation = await agentService.GetConversationAsync(conversationId, userId);
+        if (conversation == null)
+        {
+            Response.StatusCode = StatusCodes.Status404NotFound;
+            return;
+        }
+
+        var subscription = conversation.Subscribe();
+        using var lease = subscription.Lease;
+        Response.Headers.ContentType = "text/event-stream; charset=utf-8";
+        Response.Headers.CacheControl = "no-cache, no-transform";
+        Response.Headers["X-Accel-Buffering"] = "no";
+
+        var lastSentVersion = conversation.StreamVersion;
+        var initial = BuildStatusViewModel(conversation);
+        await WriteSseEventAsync("snapshot", initial, cancellationToken);
+        if (initial.State != nameof(AgentState.Thinking))
+        {
+            return;
+        }
+
+        try
+        {
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                using var keepaliveCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                keepaliveCts.CancelAfter(TimeSpan.FromSeconds(15));
+                bool hasNext;
+                try
+                {
+                    hasNext = await subscription.Reader.WaitToReadAsync(keepaliveCts.Token);
+                }
+                catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+                {
+                    await Response.WriteAsync(": keepalive\n\n", cancellationToken);
+                    await Response.Body.FlushAsync(cancellationToken);
+                    continue;
+                }
+
+                if (!hasNext)
+                {
+                    if (conversation.StreamVersion != lastSentVersion)
+                    {
+                        await WriteSseEventAsync("snapshot", BuildStatusViewModel(conversation), cancellationToken);
+                    }
+                    break;
+                }
+
+                while (subscription.Reader.TryRead(out var ev))
+                {
+                    if (ev.Kind == "delta")
+                    {
+                        await WriteSseEventAsync("delta", new { ev.Text, ev.Reset }, cancellationToken);
+                    }
+                    else
+                    {
+                        var vm = BuildStatusViewModel(conversation);
+                        if (conversation.StreamVersion != lastSentVersion)
+                        {
+                            lastSentVersion = conversation.StreamVersion;
+                            await WriteSseEventAsync("snapshot", vm, cancellationToken);
+                        }
+                    }
+                }
+
+                var currentSnapshot = BuildStatusViewModel(conversation);
+                if (currentSnapshot.State != nameof(AgentState.Thinking))
+                {
+                    if (conversation.StreamVersion != lastSentVersion)
+                    {
+                        await WriteSseEventAsync("snapshot", currentSnapshot, cancellationToken);
+                    }
+                    return;
+                }
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // Client disconnected.
+        }
+    }
+
+    private async Task WriteSseEventAsync(string eventName, object payload, CancellationToken cancellationToken)
+    {
+        var json = Newtonsoft.Json.JsonConvert.SerializeObject(payload, new Newtonsoft.Json.JsonSerializerSettings
+        {
+            ContractResolver = new Newtonsoft.Json.Serialization.DefaultContractResolver()
+        });
+        await Response.WriteAsync($"event: {eventName}\ndata: {json}\n\n", cancellationToken);
+        await Response.Body.FlushAsync(cancellationToken);
+    }
+
+    private AgentStatusViewModel BuildStatusViewModel(AgentConversation conversation)
+    {
+        var conversationId = conversation.Id;
         var messages = conversation.Messages
             .Where(m => m.Role != "system" && !m.IsMeta)
             .Select(m => new ChatMessageViewModel
@@ -182,14 +286,15 @@ public class AgentController(
             ResolvedName = a.ResolvedName
         }).ToList();
 
-        return Ok(new AgentStatusViewModel
+        return new AgentStatusViewModel
         {
             ConversationId = conversation.Id,
             State = conversation.State.ToString(),
             Messages = messages,
             PendingAdvice = adviceViewModels,
-            ErrorMessage = conversation.ErrorMessage
-        });
+            ErrorMessage = conversation.ErrorMessage,
+            StreamingText = conversation.GetStreamingTextSnapshot()
+        };
     }
 
     [HttpGet]

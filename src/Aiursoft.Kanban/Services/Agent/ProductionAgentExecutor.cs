@@ -45,6 +45,7 @@ public class ProductionAgentExecutor(
                 conversation.LoopCount++;
                 conversation.State = AgentState.Thinking;
                 conversation.LastActivity = _timeProvider.GetUtcNow().UtcDateTime;
+                conversation.NotifySnapshot(clearStreamingText: true);
 
                 var response = await CallLlmWithTools(conversation, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
@@ -163,9 +164,11 @@ public class ProductionAgentExecutor(
                     {
                         conversation.PendingAdviceIds.AddRange(adviceIds);
                         conversation.State = AgentState.AwaitingApproval;
+                        conversation.NotifySnapshot(clearStreamingText: true, completeSubscribers: true);
                         return new AgentExecutionResult(conversation, toolTraces);
                     }
 
+                    conversation.NotifySnapshot(clearStreamingText: true);
                     continue;
                 }
 
@@ -190,6 +193,7 @@ public class ProductionAgentExecutor(
                 }
 
                 conversation.State = AgentState.Completed;
+                conversation.NotifySnapshot(clearStreamingText: true, completeSubscribers: true);
                 return new AgentExecutionResult(conversation, toolTraces);
             }
 
@@ -199,6 +203,7 @@ public class ProductionAgentExecutor(
                 conversation.LoopCount++;
                 conversation.State = AgentState.Thinking;
                 conversation.LastActivity = _timeProvider.GetUtcNow().UtcDateTime;
+                conversation.NotifySnapshot(clearStreamingText: true);
 
                 var synthesisResponse = await CallLlmForFinalSynthesis(conversation, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
@@ -213,6 +218,7 @@ public class ProductionAgentExecutor(
                         ReasoningContent = synthesisResponse.ReasoningContent
                     });
                     conversation.State = AgentState.Completed;
+                    conversation.NotifySnapshot(clearStreamingText: true, completeSubscribers: true);
                     return new AgentExecutionResult(conversation, toolTraces);
                 }
             }
@@ -223,17 +229,20 @@ public class ProductionAgentExecutor(
                 Content = "I've reached the maximum number of steps. Please refine your request or approve pending actions."
             });
             conversation.State = AgentState.Completed;
+            conversation.NotifySnapshot(clearStreamingText: true, completeSubscribers: true);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             conversation.State = AgentState.Error;
             conversation.ErrorMessage = "Conversation cancelled.";
+            conversation.NotifySnapshot(clearStreamingText: true, completeSubscribers: true);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Agent ReAct loop failed for conversation {ConversationId}", conversationId);
             conversation.State = AgentState.Error;
             conversation.ErrorMessage = ex.Message;
+            conversation.NotifySnapshot(clearStreamingText: true, completeSubscribers: true);
         }
 
         return new AgentExecutionResult(conversation, toolTraces);
@@ -362,10 +371,15 @@ public class ProductionAgentExecutor(
             tools.Count,
             JsonConvert.SerializeObject(tools.Select(t => new { t.Name, t.Description })));
 
-        var response = await _agentModelClient.SendAsync(
+        var response = await _agentModelClient.SendStreamingAsync(
             systemPrompt,
             claudeMessages,
             tools,
+            (delta, reset, _) =>
+            {
+                conversation.PublishTextDelta(delta, reset);
+                return ValueTask.CompletedTask;
+            },
             cancellationToken);
 
         _logger.LogDebug("=== Agent response === Text: {Text}", TruncateDebug(response.GetText()));
@@ -393,10 +407,15 @@ public class ProductionAgentExecutor(
 
         _logger.LogDebug("=== Agent synthesis request === Messages ({Count})", claudeMessages.Count);
 
-        var response = await _agentModelClient.SendAsync(
+        var response = await _agentModelClient.SendStreamingAsync(
             systemPrompt,
             claudeMessages,
             tools: null,
+            (delta, reset, _) =>
+            {
+                conversation.PublishTextDelta(delta, reset);
+                return ValueTask.CompletedTask;
+            },
             cancellationToken);
 
         _logger.LogDebug("=== Agent synthesis response === Text: {Text}, StopReason: {Reason}",
