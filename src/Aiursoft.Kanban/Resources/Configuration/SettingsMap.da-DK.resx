@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>Link til mærkets hjemmeside</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -73,7 +72,7 @@
     <value>Dummy-nummer</value>
   </data>
   <data name="Embedding API Endpoint" xml:space="preserve">
-    <value>Endpoint til indlejrings-API&apos;en</value>
+    <value>Endpoint til indlejrings-API'en</value>
   </data>
   <data name="Embedding API Token" xml:space="preserve">
     <value>Embedding API-token</value>
@@ -97,7 +96,7 @@
     <value>Maksimalt antal forespørgselsembellinger, der skal cachelagres i databasen. Standardværdi er 2000.</value>
   </data>
   <data name="Optional Bearer token for authenticating with the embedding API." xml:space="preserve">
-    <value>Valgfri Bearer-token til autentificering med embedding-API&apos;et.</value>
+    <value>Valgfri Bearer-token til autentificering med embedding-API'et.</value>
   </data>
   <data name="Planned Start Time Advance Days" xml:space="preserve">
     <value>Forudplanlagt starttidspunkt forsinkelsesdage</value>
@@ -124,7 +123,7 @@
     <value>Navnet på LLM-modellen, der bruges til Kanban AI-agenten, f.eks. aiursoft-instruct:latest, claude-sonnet-4-5 eller deepseek-chat. Skal være tilgængelig ved Anthropic API-endepunktet ovenfor.</value>
   </data>
   <data name="The base URL of the embedding API (e.g. Ollama). Must not include path, e.g. http://localhost:11434. Leave empty to disable." xml:space="preserve">
-    <value>Den grundlæggende URL for indlejring-API&apos;et (f.eks. Ollama). Må ikke inkludere sti, f.eks. http://localhost:11434. Lad være tom for at deaktivere.</value>
+    <value>Den grundlæggende URL for indlejring-API'et (f.eks. Ollama). Må ikke inkludere sti, f.eks. http://localhost:11434. Lad være tom for at deaktivere.</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
     <value>Det brands navn, der vises i foden.</value>
@@ -138,8 +137,8 @@
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Navnet på projektet, der vises i brugergrænsefladen.</value>
   </data>
-  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user&apos;s name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
-    <value>Systempromptet sendt til LLM&apos;et som rolledefinition for Kanban AI-agenten. Understøtter pladsholder: {{userContext}} — indsprøjtet i runtime med det aktuelle brugers navn, roller, ejede boards og det aktive board&apos;s navn/ID. Understøtter {{currentDateTime}} for det aktuelle UTC-tidspunkt.</value>
+  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user's name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
+    <value>Systempromptet sendt til LLM'et som rolledefinition for Kanban AI-agenten. Understøtter pladsholder: {userContext} — indsprøjtet i runtime med det aktuelle brugers navn, roller, ejede boards og det aktive board's navn/ID. Understøtter {currentDateTime} for det aktuelle UTC-tidspunkt.</value>
   </data>
   <data name="The x-api-key token for authenticating with the Anthropic API Endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
     <value>x-api-key-tokenet til autentificering af Anthropic API Endpoint. Efterlad tomt, hvis endpoint ikke kræver autentificering.</value>

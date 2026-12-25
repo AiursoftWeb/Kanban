@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="?" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="?" xml:space="preserve">
     <value>?</value>
   </data>
   <data name="Actions" xml:space="preserve">
@@ -79,7 +78,7 @@
     <value>Ανατεθειμένο σε</value>
   </data>
   <data name="Assignee" xml:space="preserve">
-    <value>Δικαιούχος</value>
+    <value>Υπεύθυνος</value>
   </data>
   <data name="Board Name" xml:space="preserve">
     <value>Όνομα Πίνακα</value>
@@ -391,7 +390,7 @@
     <value>Δεν υπάρχουν ακόμη σχόλια.</value>
   </data>
   <data name="No editable target boards are available." xml:space="preserve">
-    <value>Δεν είναι διαθέσιμα κανένα επιμέλητο συμβολικό πίνακα.</value>
+    <value>Δεν υπάρχουν διαθέσιμοι επεξεργάσιμοι πίνακες προορισμού.</value>
   </data>
   <data name="No labels yet." xml:space="preserve">
     <value>Δεν υπάρχουν ετικέτες ακόμα.</value>
@@ -436,7 +435,7 @@
     <value>Επαναλαμβανόμενο</value>
   </data>
   <data name="Recurring" xml:space="preserve">
-    <value>Περιόδου</value>
+    <value>Επαναλαμβανόμενη</value>
   </data>
   <data name="Recurring task" xml:space="preserve">
     <value>Επαναλαμβανόμενη εργασία</value>
@@ -499,7 +498,7 @@
     <value>Κοινοποίηση</value>
   </data>
   <data name="Start" xml:space="preserve">
-    <value>Start</value>
+    <value>Έναρξη</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Κατάσταση</value>
@@ -523,7 +522,7 @@
     <value>Αυτή η στήλη περιέχει</value>
   </data>
   <data name="This column contains cards that will be deleted together." xml:space="preserve">
-    <value>Αυτό το στήλε περιέχει κάρτες που θα διαγραφούν συλλογικά.</value>
+    <value>Αυτή η στήλη περιέχει κάρτες που θα διαγραφούν μαζί.</value>
   </data>
   <data name="Time" xml:space="preserve">
     <value>Ώρα</value>
@@ -595,16 +594,15 @@
     <value>ημ. πριν</value>
   </data>
   <data name="h ago" xml:space="preserve">
-    <value>ώρ.</value>
+    <value>ώρ. πριν</value>
   </data>
   <data name="just now" xml:space="preserve">
     <value>μόλις τώρα</value>
   </data>
   <data name="m ago" xml:space="preserve">
-    <value>πρ. πριν</value>
+    <value>λ. πριν</value>
   </data>
   <data name="optional" xml:space="preserve">
     <value>προαιρετικό</value>
   </data>
-
-</root>
+  </root>

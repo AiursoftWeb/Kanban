@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="?" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="?" xml:space="preserve">
     <value>?</value>
   </data>
   <data name="Actions" xml:space="preserve">
@@ -151,7 +150,7 @@
     <value>Créer un nouveau tableau</value>
   </data>
   <data name="Create a status column before adding cards." xml:space="preserve">
-    <value>Créez une colonne de statut avant d&apos;ajouter des cartes.</value>
+    <value>Créez une colonne de statut avant d'ajouter des cartes.</value>
   </data>
   <data name="Create your first Kanban board to get started." xml:space="preserve">
     <value>Créez votre premier tableau Kanban pour commencer.</value>
@@ -214,7 +213,7 @@
     <value>Déposez les cartes ici</value>
   </data>
   <data name="Due Date" xml:space="preserve">
-    <value>Date d&apos;échéance</value>
+    <value>Date d'échéance</value>
   </data>
   <data name="Due date, interval, and unit are required for recurring tasks." xml:space="preserve">
     <value>La date d’échéance, l’intervalle et l’unité sont requis pour les tâches récurrentes.</value>
@@ -229,13 +228,13 @@
     <value>Fin</value>
   </data>
   <data name="Every" xml:space="preserve">
-    <value>Toutes les</value>
+    <value>Tous les</value>
   </data>
   <data name="Failed to add comment." xml:space="preserve">
-    <value>Impossible d&apos;ajouter le commentaire.</value>
+    <value>Impossible d'ajouter le commentaire.</value>
   </data>
   <data name="Failed to add label." xml:space="preserve">
-    <value>Impossible d&apos;ajouter l&apos;étiquette.</value>
+    <value>Impossible d'ajouter l'étiquette.</value>
   </data>
   <data name="Failed to change category." xml:space="preserve">
     <value>Échec de la modification de la catégorie.</value>
@@ -280,7 +279,7 @@
     <value>Échec du déplacement de la carte :</value>
   </data>
   <data name="Failed to remove label." xml:space="preserve">
-    <value>Échec de la suppression de l&apos;étiquette.</value>
+    <value>Échec de la suppression de l'étiquette.</value>
   </data>
   <data name="Failed to rename board." xml:space="preserve">
     <value>Impossible de renommer le tableau.</value>
@@ -292,7 +291,7 @@
     <value>Échec du renommage de la colonne :</value>
   </data>
   <data name="Failed to save." xml:space="preserve">
-    <value>Échec de l&apos;enregistrement.</value>
+    <value>Échec de l'enregistrement.</value>
   </data>
   <data name="Failed to save:" xml:space="preserve">
     <value>Échec de la sauvegarde :</value>
@@ -304,13 +303,13 @@
     <value>Échec du transfert de la carte :</value>
   </data>
   <data name="Failed to update label color." xml:space="preserve">
-    <value>Échec de la mise à jour de la couleur de l&apos;étiquette.</value>
+    <value>Échec de la mise à jour de la couleur de l'étiquette.</value>
   </data>
   <data name="Failed to upload image." xml:space="preserve">
-    <value>Échec du téléchargement de l&apos;image.</value>
+    <value>Échec du téléchargement de l'image.</value>
   </data>
   <data name="Failed to upload pasted image." xml:space="preserve">
-    <value>Impossible de télécharger l&apos;image collée.</value>
+    <value>Impossible de télécharger l'image collée.</value>
   </data>
   <data name="Filter" xml:space="preserve">
     <value>Filtrer</value>
@@ -391,7 +390,7 @@
     <value>Aucun commentaire pour le moment.</value>
   </data>
   <data name="No editable target boards are available." xml:space="preserve">
-    <value>Aucun tableau cible modifiable n&apos;est disponible.</value>
+    <value>Aucun tableau cible modifiable n'est disponible.</value>
   </data>
   <data name="No labels yet." xml:space="preserve">
     <value>Aucune étiquette pour le moment.</value>
@@ -484,7 +483,7 @@
     <value>Sélectionnez une colonne</value>
   </data>
   <data name="Select unit" xml:space="preserve">
-    <value>Sélectionner l&apos;unité</value>
+    <value>Sélectionner l'unité</value>
   </data>
   <data name="Send" xml:space="preserve">
     <value>Envoyer</value>
@@ -499,7 +498,7 @@
     <value>Partager</value>
   </data>
   <data name="Start" xml:space="preserve">
-    <value>Start</value>
+    <value>Début</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>Statut</value>
@@ -550,7 +549,7 @@
     <value>Erreur inconnue</value>
   </data>
   <data name="Uploading images..." xml:space="preserve">
-    <value>Téléchargement d&apos;images...</value>
+    <value>Téléchargement d'images...</value>
   </data>
   <data name="Urgent" xml:space="preserve">
     <value>Urgent</value>
@@ -595,10 +594,10 @@
     <value>j</value>
   </data>
   <data name="h ago" xml:space="preserve">
-    <value>h ago</value>
+    <value>h</value>
   </data>
   <data name="just now" xml:space="preserve">
-    <value>à l&apos;instant</value>
+    <value>à l'instant</value>
   </data>
   <data name="m ago" xml:space="preserve">
     <value>il y a m</value>
@@ -606,5 +605,4 @@
   <data name="optional" xml:space="preserve">
     <value>facultatif</value>
   </data>
-
-</root>
+  </root>

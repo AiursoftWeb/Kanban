@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value> - 按計劃結束時間升序。</value>
   </data>
   <data name=" - planned end descending." xml:space="preserve">
-    <value> - 按計劃結束時間倒序。</value>
+    <value> — 依計畫結束時間遞減。</value>
   </data>
   <data name=" - planned start ascending." xml:space="preserve">
     <value> - 按計劃開始時間升序。</value>
@@ -61,16 +60,16 @@
     <value> - 按緊急程度倒序。</value>
   </data>
   <data name="Actual End (newest first)" xml:space="preserve">
-    <value>實際結束時間（最新優先）</value>
+    <value>實際結束（最新優先）</value>
   </data>
   <data name="Actual End (oldest first)" xml:space="preserve">
-    <value>實際結束時間（最早優先）</value>
+    <value>實際結束（最舊優先）</value>
   </data>
   <data name="Actual Start (newest first)" xml:space="preserve">
-    <value>實際開始時間（最新優先）</value>
+    <value>實際開始（最新優先）</value>
   </data>
   <data name="Actual Start (oldest first)" xml:space="preserve">
-    <value>實際開始時間（最早優先）</value>
+    <value>實際開始（最舊優先）</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>全部</value>
@@ -130,25 +129,25 @@
     <value>尚未開始</value>
   </data>
   <data name="Planned End (newest first)" xml:space="preserve">
-    <value>計劃結束時間（最新優先）</value>
+    <value>計畫結束（最新優先）</value>
   </data>
   <data name="Planned End (oldest first)" xml:space="preserve">
-    <value>計劃結束時間（最早優先）</value>
+    <value>計畫結束（最舊優先）</value>
   </data>
   <data name="Planned Start (newest first)" xml:space="preserve">
-    <value>計劃開始時間（最新優先）</value>
+    <value>計畫開始（最新優先）</value>
   </data>
   <data name="Planned Start (oldest first)" xml:space="preserve">
-    <value>計劃開始時間（最早優先）</value>
+    <value>計畫開始（最舊優先）</value>
   </data>
   <data name="Planned start:" xml:space="preserve">
     <value>計畫開始：</value>
   </data>
   <data name="Priority (high to low)" xml:space="preserve">
-    <value>優先級（從高到低）</value>
+    <value>優先順序（由高到低）</value>
   </data>
   <data name="Priority (low to high)" xml:space="preserve">
-    <value>優先級（從低到高）</value>
+    <value>優先順序（由低到高）</value>
   </data>
   <data name="Return to my tasks" xml:space="preserve">
     <value>返回我的任務</value>

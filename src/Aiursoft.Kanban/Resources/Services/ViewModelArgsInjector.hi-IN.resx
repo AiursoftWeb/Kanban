@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -121,13 +120,13 @@
     <value>विशेषताएँ</value>
   </data>
   <data name="Gantt Chart" xml:space="preserve">
-    <value>गannt चार्ट</value>
+    <value>गैंट चार्ट</value>
   </data>
   <data name="Global Search" xml:space="preserve">
-    <value>वैश्विक खोज</value>
+    <value>ग्लोबल खोज</value>
   </data>
   <data name="Global Settings" xml:space="preserve">
-    <value>सार्वभौम सेटिंग्स</value>
+    <value>ग्लोबल सेटिंग्स</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>होम</value>
@@ -139,7 +138,7 @@
     <value>जानकारी</value>
   </data>
   <data name="Internal Server Error" xml:space="preserve">
-    <value>आ interनल सर्वर त्रुटि</value>
+    <value>आंतरिक सर्वर त्रुटि</value>
   </data>
   <data name="Kanban" xml:space="preserve">
     <value>Kanban</value>
@@ -169,7 +168,7 @@
     <value>मेरे द्वारा बनाया गया</value>
   </data>
   <data name="My Notifications" xml:space="preserve">
-    <value>मेरे सूचनाएं</value>
+    <value>मेरी सूचनाएँ</value>
   </data>
   <data name="My Operation Logs" xml:space="preserve">
     <value>मेरे ऑपरेशन लॉग्स</value>
@@ -232,7 +231,7 @@
     <value>सेटिंग्स</value>
   </data>
   <data name="Shared with Me" xml:space="preserve">
-    <value>मुझे साझा किया गया</value>
+    <value>मेरे साथ साझा किए गए</value>
   </data>
   <data name="Sign out" xml:space="preserve">
     <value>साइन आउट</value>

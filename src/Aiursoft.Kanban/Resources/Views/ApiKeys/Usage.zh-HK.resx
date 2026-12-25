@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -60,14 +59,14 @@
   <data name="Never" xml:space="preserve">
     <value>從未</value>
   </data>
-  <data name="Please copy your new API key now. You won&apos;t be able to see it again!" xml:space="preserve">
+  <data name="Please copy your new API key now. You won't be able to see it again!" xml:space="preserve">
     <value>請立即複製您的新 API 金鑰。之後將無法再次查看！</value>
   </data>
   <data name="Replace YOUR_API_KEY with your saved key. Install the CLI globally with dotnet tool install -g Aiursoft.Kanban.Client." xml:space="preserve">
-    <value>將 YOUR_API_KEY 替換為你已儲存嘅金鑰。使用 dotnet tool install -g Aiursoft.Kanban.Client 全局安裝 CLI。</value>
+    <value>將 YOUR_API_KEY 替換為您已儲存的金鑰。使用 dotnet tool install -g Aiursoft.Kanban.Client 全域安裝 CLI。</value>
   </data>
   <data name="Send the personal API key in the Authorization: Bearer header for any API endpoint." xml:space="preserve">
-    <value>喺任何 API 端點嘅 Authorization: Bearer 標頭入面傳送個人 API 金鑰。</value>
+    <value>在任何 API 端點的 Authorization: Bearer 標頭中傳送個人 API 金鑰。</value>
   </data>
   <data name="Shown Once" xml:space="preserve">
     <value>僅顯示一次</value>
@@ -82,7 +81,7 @@
     <value>總呼叫次數</value>
   </data>
   <data name="Use in CI / Environment Variables" xml:space="preserve">
-    <value>喺 CI / 環境變數入面使用</value>
+    <value>在 CI / 環境變數中使用</value>
   </data>
   <data name="Use this key to authenticate the Kanban CLI, SDK, or HTTP API requests with your current account permissions." xml:space="preserve">
     <value>使用此金鑰以您目前帳戶權限驗證 Kanban CLI、SDK 或 HTTP API 請求。</value>
@@ -91,7 +90,7 @@
     <value>使用 Kanban CLI（推薦）</value>
   </data>
   <data name="Your New API Key" xml:space="preserve">
-    <value>你嘅新 API 金鑰</value>
+    <value>您的新 API 金鑰</value>
   </data>
 
 </root>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -54,7 +53,7 @@
   <data name="This Week" xml:space="preserve">
     <value>На этой неделе</value>
   </data>
-  <data name="This Week&apos;s Report" xml:space="preserve">
+  <data name="This Week's Report" xml:space="preserve">
     <value>Отчёт за эту неделю</value>
   </data>
   <data name="View" xml:space="preserve">
@@ -67,7 +66,7 @@
     <value>Еженедельный отчет</value>
   </data>
   <data name="Weekly reports become available every Friday afternoon (UTC+8). Check back then!" xml:space="preserve">
-    <value>Еженедельные отчеты становятся доступны каждый пятницу во второй половине дня (UTC+8). Загляните тогда!</value>
+    <value>Еженедельные отчёты становятся доступны каждую пятницу днём (UTC+8). Загляните позже!</value>
   </data>
   <data name="Your weekly reports will appear here." xml:space="preserve">
     <value>Здесь будут отображаться ваши еженедельные отчеты.</value>

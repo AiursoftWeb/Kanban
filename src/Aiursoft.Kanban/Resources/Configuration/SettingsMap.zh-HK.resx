@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>品牌主頁的連結</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -43,7 +42,7 @@
     <value>Anthropic API 端點</value>
   </data>
   <data name="Anthropic API Token" xml:space="preserve">
-    <value>Anthropic API Token</value>
+    <value>Anthropic API 權杖</value>
   </data>
   <data name="Auto Set Due Date" xml:space="preserve">
     <value>自動設定到期日</value>
@@ -88,7 +87,7 @@
     <value>啟用基於嵌入的搜尋</value>
   </data>
   <data name="Enable semantic vector search powered by an embedding model. Fallbacks to plain text search if disabled or unavailable." xml:space="preserve">
-    <value>啟用由嵌入模型驅動語義向量搜索。如果禁用或不可用，則回退到純文本搜索。</value>
+    <value>啟用由嵌入模型驅動的語義向量搜尋。如果停用或不可用，則回退至純文字搜尋。</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
     <value>ICP編號</value>
@@ -115,16 +114,16 @@
     <value>適用於中國內地用戶的ICP許可證編號。留空則隱藏。</value>
   </data>
   <data name="The LLM model name used for Kanban background tasks (daily planning, daily summary, and weekly report generation), e.g. aiursoft-localization:latest. Leave empty to fall back to the Chat AI Model above." xml:space="preserve">
-    <value>用於 Kanban 背景任務（每日規劃、每日總結及週報生成）嘅 LLM 模型名稱，例如 aiursoft-localization:latest。留空則會使用上面嘅對話 AI 模型。</value>
+    <value>用於 Kanban 背景任務（每日規劃、每日總結及週報生成）的 LLM 模型名稱，例如 aiursoft-localization:latest。留空則會使用上方的對話 AI 模型。</value>
   </data>
   <data name="The LLM model name used for direct user chat with the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
-    <value>用於與 Kanban AI 代理直接對話嘅 LLM 模型名稱，例如 aiursoft-instruct:latest、claude-sonnet-4-5 或 deepseek-chat。必須喺上面嘅 Anthropic API Endpoint 可用。</value>
+    <value>用於與 Kanban AI 代理直接對話的 LLM 模型名稱，例如 aiursoft-instruct:latest、claude-sonnet-4-5 或 deepseek-chat。必須於上方的 Anthropic API 端點可用。</value>
   </data>
   <data name="The LLM model name used for the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
     <value>用於看板 AI 代理的 LLM 模型名稱，例如 aiursoft-instruct:latest、claude-sonnet-4-5 或 deepseek-chat。必須在上述 Anthropic API 端點中可用。</value>
   </data>
   <data name="The base URL of the embedding API (e.g. Ollama). Must not include path, e.g. http://localhost:11434. Leave empty to disable." xml:space="preserve">
-    <value>嵌入 API 嘅基礎 URL（例如 Ollama）。必須唔包含路徑，例如 http://localhost:11434。留空即可停用。</value>
+    <value>嵌入 API 的基礎 URL（例如 Ollama）。不得包含路徑，例如 http://localhost:11434。留空即可停用。</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
     <value>顯示於頁尾的品牌名稱</value>
@@ -138,8 +137,8 @@
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>項目在前端顯示的名稱。</value>
   </data>
-  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user&apos;s name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
-    <value>发送给 LLM 的系统提示，作为 Kanban AI 智能体的角色定义。支持占位符：{{userContext}} — 在运行时注入当前用户的名称、角色、拥有的看板以及活动看板的名称/ID。支持 {{currentDateTime}} 表示当前 UTC 时间。</value>
+  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user's name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
+    <value>傳送給 LLM 的系統提示，作為 Kanban AI 代理的角色定義。支援預留位置：{userContext} — 於執行階段注入目前用戶的名稱、角色、擁有的看板以及使用中看板的名稱/ID。支援 {currentDateTime} 表示目前 UTC 時間。</value>
   </data>
   <data name="The x-api-key token for authenticating with the Anthropic API Endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
     <value>用於向 Anthropic API 端點進行身份驗證的 x-api-key 憑證。若該端點不需要身份驗證，請留空。</value>
@@ -151,7 +150,7 @@
     <value>當自動設定計劃開始時間時，提前的天數（在到期日之前）。</value>
   </data>
   <data name="When enabled, cards with a due date but no planned start time will automatically have their planned start time set based on the advance days setting." xml:space="preserve">
-    <value>启用后，拥有到期日但没有计划开始时间的卡片将自动根据提前天数设置设定其计划开始时间。</value>
+    <value>啟用後，設有到期日但未設定計劃開始時間的卡片，將根據提前天數設定自動設定其計劃開始時間。</value>
   </data>
   <data name="When enabled, new cards without a due date will automatically be due after the configured number of days." xml:space="preserve">
     <value>啟用後，新建立且沒有到期日的卡片將自動在設定天數後到期。</value>

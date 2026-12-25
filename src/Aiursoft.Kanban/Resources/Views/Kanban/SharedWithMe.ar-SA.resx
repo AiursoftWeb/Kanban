@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -82,7 +81,7 @@
     <value>عرض</value>
   </data>
   <data name="When someone shares a board with you or your role, it will appear here." xml:space="preserve">
-    <value>عندما يشاركك شخص ما لوحة أو دورًا لك، ستظهر هنا.</value>
+    <value>عندما يشارك شخص ما لوحة معك أو مع دورك، ستظهر هنا.</value>
   </data>
 
 </root>

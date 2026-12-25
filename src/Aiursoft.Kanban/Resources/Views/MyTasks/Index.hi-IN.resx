@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value> - planned end ascending.</value>
   </data>
   <data name=" - planned end descending." xml:space="preserve">
-    <value> - planned end descending.</value>
+    <value> — नियोजित समाप्ति अवरोही क्रम में।</value>
   </data>
   <data name=" - planned start ascending." xml:space="preserve">
     <value> - planned start ascending.</value>
@@ -61,16 +60,16 @@
     <value> - urgency descending.</value>
   </data>
   <data name="Actual End (newest first)" xml:space="preserve">
-    <value>Actual End (newest first)</value>
+    <value>वास्तविक समाप्ति (नवीनतम पहले)</value>
   </data>
   <data name="Actual End (oldest first)" xml:space="preserve">
-    <value>Actual End (oldest first)</value>
+    <value>वास्तविक समाप्ति (पुरानी पहले)</value>
   </data>
   <data name="Actual Start (newest first)" xml:space="preserve">
-    <value>Actual Start (newest first)</value>
+    <value>वास्तविक आरंभ (नवीनतम पहले)</value>
   </data>
   <data name="Actual Start (oldest first)" xml:space="preserve">
-    <value>Actual Start (oldest first)</value>
+    <value>वास्तविक आरंभ (पुराना पहले)</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>सभी</value>
@@ -88,7 +87,7 @@
     <value>स्तंभ:</value>
   </data>
   <data name="Completed" xml:space="preserve">
-    <value>समझा</value>
+    <value>पूर्ण</value>
   </data>
   <data name="Due:" xml:space="preserve">
     <value>नियत:</value>
@@ -118,7 +117,7 @@
     <value>Medium</value>
   </data>
   <data name="My Tasks" xml:space="preserve">
-    <value>मेरी कार्यों</value>
+    <value>मेरे कार्य</value>
   </data>
   <data name="No tasks found" xml:space="preserve">
     <value>कोई कार्य नहीं मिला</value>
@@ -130,25 +129,25 @@
     <value>शुरू नहीं हुआ</value>
   </data>
   <data name="Planned End (newest first)" xml:space="preserve">
-    <value>Planned End (newest first)</value>
+    <value>नियोजित समाप्ति (नवीनतम पहले)</value>
   </data>
   <data name="Planned End (oldest first)" xml:space="preserve">
-    <value>Planned End (oldest first)</value>
+    <value>नियोजित समाप्ति (पुरानी पहले)</value>
   </data>
   <data name="Planned Start (newest first)" xml:space="preserve">
-    <value>Planned Start (newest first)</value>
+    <value>नियोजित आरंभ (नवीनतम पहले)</value>
   </data>
   <data name="Planned Start (oldest first)" xml:space="preserve">
-    <value>Planned Start (oldest first)</value>
+    <value>नियोजित आरंभ (पुराना पहले)</value>
   </data>
   <data name="Planned start:" xml:space="preserve">
     <value>नियोजित शुरुआत:</value>
   </data>
   <data name="Priority (high to low)" xml:space="preserve">
-    <value>Priority (high to low)</value>
+    <value>प्राथमिकता (अधिक से कम)</value>
   </data>
   <data name="Priority (low to high)" xml:space="preserve">
-    <value>Priority (low to high)</value>
+    <value>प्राथमिकता (कम से अधिक)</value>
   </data>
   <data name="Return to my tasks" xml:space="preserve">
     <value>अपने कार्यों पर वापस जाएं</value>
@@ -157,10 +156,10 @@
     <value>क्रमबद्ध करें</value>
   </data>
   <data name="Title (A → Z)" xml:space="preserve">
-    <value>Title (A → Z)</value>
+    <value>शीर्षक (A → Z)</value>
   </data>
   <data name="Title (Z → A)" xml:space="preserve">
-    <value>Title (Z → A)</value>
+    <value>शीर्षक (Z → A)</value>
   </data>
   <data name="Try switching the status tab or adjusting your label filters." xml:space="preserve">
     <value>स्थिति टैब को बदलने या अपनी लेबल फ़िल्टर समायोजित करने का प्रयास करें।</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>品牌首頁的連結</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -43,7 +42,7 @@
     <value>Anthropic API 端點</value>
   </data>
   <data name="Anthropic API Token" xml:space="preserve">
-    <value>Anthropic API Token</value>
+    <value>Anthropic API 權杖</value>
   </data>
   <data name="Auto Set Due Date" xml:space="preserve">
     <value>自動設定到期日</value>
@@ -100,7 +99,7 @@
     <value>用於驗證嵌入 API 的選填 Bearer 權杖。</value>
   </data>
   <data name="Planned Start Time Advance Days" xml:space="preserve">
-    <value>...translation...</value>
+    <value>計畫開始時間提前天數</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>專案標誌</value>
@@ -138,8 +137,8 @@
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>專案在前端顯示的名稱。</value>
   </data>
-  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user&apos;s name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
-    <value>傳送給 LLM 的系統提示，作為 Kanban AI 代理的角色定義。支援佔位符：{{userContext}} — 在執行階段注入當前使用者的名稱、角色、擁有的看板以及活躍看板的名称/ID。支援 {{currentDateTime}} 以取得目前的 UTC 時間。</value>
+  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user's name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
+    <value>傳送給 LLM 的系統提示詞，作為 Kanban AI 代理的角色定義。支援預留位置：{userContext} — 於執行階段注入目前使用者的名稱、角色、擁有的看板以及使用中看板的名稱/ID。支援 {currentDateTime} 表示目前 UTC 時間。</value>
   </data>
   <data name="The x-api-key token for authenticating with the Anthropic API Endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
     <value>用於與 Anthropic API Endpoint 進行驗證的 x-api-key token。如果該端點不需要驗證，請留空。</value>
@@ -151,7 +150,7 @@
     <value>當自動設定計劃開始時間時，提前的天數（相對於截止日期）。</value>
   </data>
   <data name="When enabled, cards with a due date but no planned start time will automatically have their planned start time set based on the advance days setting." xml:space="preserve">
-    <value>\n當啟用時，具有截止日期但無計劃開始時間的卡片，將根據「提前天數」設定自動設定其計劃開始時間。\n</value>
+    <value>啟用後，具有截止日期但無計畫開始時間的卡片，將根據提前天數設定自動設定其計畫開始時間。</value>
   </data>
   <data name="When enabled, new cards without a due date will automatically be due after the configured number of days." xml:space="preserve">
     <value>啟用後，沒有截止日期的新卡片將自動在設定天數後到期。</value>

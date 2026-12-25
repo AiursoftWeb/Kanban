@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="?" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="?" xml:space="preserve">
     <value>？</value>
   </data>
   <data name="Actions" xml:space="preserve">
@@ -64,7 +63,7 @@
     <value>封存此看板？</value>
   </data>
   <data name="Are you sure you want to delete" xml:space="preserve">
-    <value>你確定要刪除嗎？</value>
+    <value>你確定要刪除</value>
   </data>
   <data name="Are you sure you want to delete the board" xml:space="preserve">
     <value>你確定要刪除看板嗎</value>
@@ -121,7 +120,7 @@
     <value>欄</value>
   </data>
   <data name="Comment" xml:space="preserve">
-    <value>註解</value>
+    <value>評論</value>
   </data>
   <data name="Comment is too long (max 2000 characters)." xml:space="preserve">
     <value>留言過長（上限 2000 個字符）。</value>
@@ -157,7 +156,7 @@
     <value>建立您的第一個看板以開始使用。</value>
   </data>
   <data name="Created" xml:space="preserve">
-    <value>建立</value>
+    <value>建立時間</value>
   </data>
   <data name="Creator" xml:space="preserve">
     <value>建立者</value>
@@ -241,13 +240,13 @@
     <value>更改分類失敗。</value>
   </data>
   <data name="Failed to create card." xml:space="preserve">
-    <value>建立咗卡片失敗。</value>
+    <value>建立卡片失敗。</value>
   </data>
   <data name="Failed to create column." xml:space="preserve">
     <value>建立欄目失敗。</value>
   </data>
   <data name="Failed to delete board." xml:space="preserve">
-    <value>刪除board失敗。</value>
+    <value>刪除看板失敗。</value>
   </data>
   <data name="Failed to delete board:" xml:space="preserve">
     <value>刪除看板失敗：</value>
@@ -355,7 +354,7 @@
     <value>月</value>
   </data>
   <data name="Months" xml:space="preserve">
-    <value>個</value>
+    <value>個月</value>
   </data>
   <data name="Move" xml:space="preserve">
     <value>移動</value>
@@ -391,7 +390,7 @@
     <value>暫無評論。</value>
   </data>
   <data name="No editable target boards are available." xml:space="preserve">
-    <value>冇可編輯嘅目標看板可用。</value>
+    <value>沒有可編輯的目標看板可用。</value>
   </data>
   <data name="No labels yet." xml:space="preserve">
     <value>暫時沒有標籤。</value>
@@ -436,7 +435,7 @@
     <value>重覆</value>
   </data>
   <data name="Recurring" xml:space="preserve">
-    <value>recurring 出現</value>
+    <value>重複</value>
   </data>
   <data name="Recurring task" xml:space="preserve">
     <value>循環任務</value>
@@ -481,7 +480,7 @@
     <value>選擇看板</value>
   </data>
   <data name="Select a column" xml:space="preserve">
-    <value>揀選欄</value>
+    <value>選擇欄位</value>
   </data>
   <data name="Select unit" xml:space="preserve">
     <value>選擇單位</value>
@@ -517,7 +516,7 @@
     <value>此操作無法撤銷。</value>
   </data>
   <data name="This action permanently removes all columns and cards. This cannot be undone." xml:space="preserve">
-    <value>此操作將永久移除所有欄位及卡牌，且無法復原。</value>
+    <value>此操作將永久移除所有欄位及卡片，且無法復原。</value>
   </data>
   <data name="This column contains" xml:space="preserve">
     <value>此欄包含</value>
@@ -604,7 +603,6 @@
     <value>分鐘前</value>
   </data>
   <data name="optional" xml:space="preserve">
-    <value>（選填）</value>
+    <value>選填</value>
   </data>
-
-</root>
+  </root>

@@ -1,5 +1,4 @@
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
-@inject IViewLocalizer Localizer
 @{
     var token = Antiforgery.GetAndStoreTokens(Context).RequestToken;
 }

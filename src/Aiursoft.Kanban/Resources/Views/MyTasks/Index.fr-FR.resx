@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value> - planned end ascending.</value>
   </data>
   <data name=" - planned end descending." xml:space="preserve">
-    <value> - planned end descending.</value>
+    <value> – fin planifiée décroissante.</value>
   </data>
   <data name=" - planned start ascending." xml:space="preserve">
     <value> - planned start ascending.</value>
@@ -61,16 +60,16 @@
     <value> - urgency descending.</value>
   </data>
   <data name="Actual End (newest first)" xml:space="preserve">
-    <value>Actual End (newest first)</value>
+    <value>Fin réelle (plus récente d'abord)</value>
   </data>
   <data name="Actual End (oldest first)" xml:space="preserve">
-    <value>Actual End (oldest first)</value>
+    <value>Fin réelle (plus ancienne d'abord)</value>
   </data>
   <data name="Actual Start (newest first)" xml:space="preserve">
-    <value>Actual Start (newest first)</value>
+    <value>Début réel (plus récent d'abord)</value>
   </data>
   <data name="Actual Start (oldest first)" xml:space="preserve">
-    <value>Actual Start (oldest first)</value>
+    <value>Début réel (plus ancien d'abord)</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Tous</value>
@@ -109,7 +108,7 @@
     <value>Incomplet</value>
   </data>
   <data name="Label mode" xml:space="preserve">
-    <value>Mode d&apos;étiquette</value>
+    <value>Mode d'étiquette</value>
   </data>
   <data name="Low" xml:space="preserve">
     <value>Low</value>
@@ -130,25 +129,25 @@
     <value>Non démarré</value>
   </data>
   <data name="Planned End (newest first)" xml:space="preserve">
-    <value>Planned End (newest first)</value>
+    <value>Fin planifiée (plus récente d'abord)</value>
   </data>
   <data name="Planned End (oldest first)" xml:space="preserve">
-    <value>Planned End (oldest first)</value>
+    <value>Fin planifiée (plus ancienne d'abord)</value>
   </data>
   <data name="Planned Start (newest first)" xml:space="preserve">
-    <value>Planned Start (newest first)</value>
+    <value>Début planifié (plus récent d'abord)</value>
   </data>
   <data name="Planned Start (oldest first)" xml:space="preserve">
-    <value>Planned Start (oldest first)</value>
+    <value>Début planifié (plus ancien d'abord)</value>
   </data>
   <data name="Planned start:" xml:space="preserve">
     <value>Début prévu :</value>
   </data>
   <data name="Priority (high to low)" xml:space="preserve">
-    <value>Priority (high to low)</value>
+    <value>Priorité (décroissante)</value>
   </data>
   <data name="Priority (low to high)" xml:space="preserve">
-    <value>Priority (low to high)</value>
+    <value>Priorité (croissante)</value>
   </data>
   <data name="Return to my tasks" xml:space="preserve">
     <value>Retour à mes tâches</value>
@@ -157,13 +156,13 @@
     <value>Trier</value>
   </data>
   <data name="Title (A → Z)" xml:space="preserve">
-    <value>Title (A → Z)</value>
+    <value>Titre (A → Z)</value>
   </data>
   <data name="Title (Z → A)" xml:space="preserve">
-    <value>Title (Z → A)</value>
+    <value>Titre (Z → A)</value>
   </data>
   <data name="Try switching the status tab or adjusting your label filters." xml:space="preserve">
-    <value>Essayez de changer l&apos;onglet de statut ou de modifier vos filtres de libellés.</value>
+    <value>Essayez de changer l'onglet de statut ou de modifier vos filtres de libellés.</value>
   </data>
   <data name="Urgent" xml:space="preserve">
     <value>Urgent</value>

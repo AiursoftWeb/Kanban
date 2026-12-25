@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -33,11 +32,11 @@
   <data name="Error:" xml:space="preserve">
     <value>錯誤：</value>
   </data>
-  <data name="Hi! I&apos;m your Kanban assistant. I can help you manage cards, columns, and boards." xml:space="preserve">
-    <value>你好！我係你嘅 Kanban 助手。我可以幫你管理卡片、欄同看板。</value>
+  <data name="Hi! I'm your Kanban assistant. I can help you manage cards, columns, and boards." xml:space="preserve">
+    <value>你好！我是您的 Kanban 助理。我可以協助您管理卡片、欄位及看板。</value>
   </data>
-  <data name="Hi! I&apos;m your Kanban assistant. I can help you manage cards, columns, and boards. Try saying &quot;Show me the board&quot; or &quot;Create a card for the login bug.&quot;" xml:space="preserve">
-    <value>你好！我係你嘅 Kanban 助手。我可以幫你管理卡件、欄目同看板。你可以試下講「顯示看板」或者「為登入錯誤創建卡件」。</value>
+  <data name="Hi! I'm your Kanban assistant. I can help you manage cards, columns, and boards. Try saying &quot;Show me the board&quot; or &quot;Create a card for the login bug.&quot;" xml:space="preserve">
+    <value>你好！我是您的 Kanban 助理。我可以協助您管理卡片、欄位及看板。您可以試著說「顯示看板」或「為登入錯誤建立卡片」。</value>
   </data>
   <data name="Kanban AI Assistant" xml:space="preserve">
     <value>看板式人工智能助手</value>

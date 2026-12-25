@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -64,12 +63,12 @@
     <value>Aiursoft Kanban</value>
   </data>
   <data name="Aiursoft Kanban." xml:space="preserve">
-    <value>Aiursoft 看看板。</value>
+    <value>Aiursoft Kanban。</value>
   </data>
   <data name="Aiursoft Template" xml:space="preserve">
     <value>Aiursoft Template</value>
   </data>
-  <data name="Aiursoft Template is our definitive choice for enterprise projects! It&apos;s built for developers and is lightweight yet powerful. We can skip all the boilerplate for authentication and user management." xml:space="preserve">
+  <data name="Aiursoft Template is our definitive choice for enterprise projects! It's built for developers and is lightweight yet powerful. We can skip all the boilerplate for authentication and user management." xml:space="preserve">
     <value>Aiursoft Template 是我們企業級專案的不二之選！它專為開發者打造，輕量卻功能強大。我們可以直接跳過所有身份驗證和使用者管理的樣板程式碼。</value>
   </data>
   <data name="All dependencies are automatically registered and always available via constructor injection." xml:space="preserve">
@@ -145,7 +144,7 @@
     <value>看板</value>
   </data>
   <data name="Build once, run anywhere. Fully containerized architecture." xml:space="preserve">
-    <value>一次建置，随处執行。完全容器化架構。</value>
+    <value>一次建置，隨處執行。完全容器化架構。</value>
   </data>
   <data name="Build your next big thing," xml:space="preserve">
     <value>打造你的下一個大事業，</value>
@@ -294,7 +293,7 @@
   <data name="DevOps Native" xml:space="preserve">
     <value>DevOps 原生</value>
   </data>
-  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user&apos;s local time zone." xml:space="preserve">
+  <data name="Develop exclusively in UTC while the system automatically converts and displays dates in the user's local time zone." xml:space="preserve">
     <value>專注於 UTC 進行開發，而系統會自動將日期轉換並顯示為使用者的本地時間區。</value>
   </data>
   <data name="Developer Experience" xml:space="preserve">
@@ -415,7 +414,7 @@
     <value>完整 RBAC</value>
   </data>
   <data name="Full Stack Open Source" xml:space="preserve">
-    <value>全棧開源</value>
+    <value>全端開源</value>
   </data>
   <data name="Full stack open source. Completely free software, no paid features. Built entirely on open standards." xml:space="preserve">
     <value>全棧開源。完全免費軟體，無付費功能。完全基於開放標準建構。</value>
@@ -471,7 +470,7 @@
   <data name="Here are some of the answers you might be looking for." xml:space="preserve">
     <value>以下是您可能正在尋找的一些解答。</value>
   </data>
-  <data name="Here&apos;s what developers from our community have to say." xml:space="preserve">
+  <data name="Here's what developers from our community have to say." xml:space="preserve">
     <value>以下是我們社群開發者的心得分享。</value>
   </data>
   <data name="High Quality" xml:space="preserve">
@@ -489,7 +488,7 @@
   <data name="How do I deploy my application?" xml:space="preserve">
     <value>我要如何部署我的應用程式？</value>
   </data>
-  <data name="I built Aiursoft Template because I was tired of setting up the same Auth, Log, and CI/CD pipelines for every new enterprise project. This isn&apos;t just a template; it&apos;s the crystallized best practices from years of high-concurrency production environments. It allows my team to skip the boring setup and jump straight to business logic." xml:space="preserve">
+  <data name="I built Aiursoft Template because I was tired of setting up the same Auth, Log, and CI/CD pipelines for every new enterprise project. This isn't just a template; it's the crystallized best practices from years of high-concurrency production environments. It allows my team to skip the boring setup and jump straight to business logic." xml:space="preserve">
     <value>我開發 Aiursoft Template 是因為厭倦了為每一個新的企業專案重複設定相同的 Auth、Log 和 CI/CD 管道。這不僅僅是一個範本；它是多年高併發生產環境中淬煉出的最佳實務。它讓我的團隊可以跳過枯燥的設定，直接專注於業務邏輯。</value>
   </data>
   <data name="IDE Support" xml:space="preserve">
@@ -541,7 +540,7 @@
     <value>K8s / Swarm 準備就緒</value>
   </data>
   <data name="Kanban Assistant" xml:space="preserve">
-    <value>看板上助手</value>
+    <value>看板助手</value>
   </data>
   <data name="Keep task context close to the work with descriptions, comments, and public board views." xml:space="preserve">
     <value>透過描述、評論和公開看板檢視，讓任務上下文緊密貼近工作內容。</value>
@@ -640,7 +639,7 @@
     <value>無需依賴任何雲端供應商。隨時隨地執行。</value>
   </data>
   <data name="No paid tiers, no hosted lock-in, and no hidden workflow limits. Run it yourself and keep ownership of your project data." xml:space="preserve">
-    <value>無付費方案、無託管綁架，亦無隱藏的工作流程限制。自行架設，確保專案資料的所有權。</value>
+    <value>無付費方案、無託管鎖定，亦無隱藏的工作流程限制。自行架設，確保專案資料的所有權。</value>
   </data>
   <data name="OIDC &amp; SSO" xml:space="preserve">
     <value>OIDC &amp; SSO</value>
@@ -762,10 +761,10 @@
   <data name="Smart Configuration Overrides" xml:space="preserve">
     <value>智慧型設定覆蓋</value>
   </data>
-  <data name="Smart dark mode that adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that adapts to the user's system settings." xml:space="preserve">
     <value>智慧型深色模式會根據使用者的系統設定自動調整。</value>
   </data>
-  <data name="Smart dark mode that automatically adapts to the user&apos;s system settings." xml:space="preserve">
+  <data name="Smart dark mode that automatically adapts to the user's system settings." xml:space="preserve">
     <value>智慧深色模式，可自動適應使用者的系統設定。</value>
   </data>
   <data name="Standard OpenID" xml:space="preserve">
@@ -780,7 +779,7 @@
   <data name="Start a new project" xml:space="preserve">
     <value>開始新專案</value>
   </data>
-  <data name="Start with a single &apos;docker run&apos; command." xml:space="preserve">
+  <data name="Start with a single 'docker run' command." xml:space="preserve">
     <value>從單一的「docker run」指令開始。</value>
   </data>
   <data name="Start with the install script or a single Docker container." xml:space="preserve">
@@ -834,7 +833,7 @@
   <data name="The Philosophy" xml:space="preserve">
     <value>哲學</value>
   </data>
-  <data name="The definitive, battle-tested .NET enterprise foundation. From Auth to AI, we&apos;ve solved the hard parts so you don&apos;t have to." xml:space="preserve">
+  <data name="The definitive, battle-tested .NET enterprise foundation. From Auth to AI, we've solved the hard parts so you don't have to." xml:space="preserve">
     <value>最權威、經過實戰考驗的 .NET 企業級基礎架構。從驗證到人工智慧，我們已解決所有困難的問題，讓您無需再煩惱。</value>
   </data>
   <data name="The navigation bar automatically adjusts based on user roles and permissions." xml:space="preserve">
@@ -858,7 +857,7 @@
   <data name="Track assignments, priorities, labels, due dates, overdue work, and active tasks from one dashboard." xml:space="preserve">
     <value>透過單一儀表板追蹤指派事項、優先順序、標籤、到期日、逾期工作及進行中的任務。</value>
   </data>
-  <data name="Trusted by production-grade applications including AnduinOS, StatHub, and Warp. We don&apos;t just share this code; we run our entire business on it." xml:space="preserve">
+  <data name="Trusted by production-grade applications including AnduinOS, StatHub, and Warp. We don't just share this code; we run our entire business on it." xml:space="preserve">
     <value>由包括 AnduinOS、StatHub 和 Warp 在內的生產級應用程式所信賴。我們不僅分享這段程式碼；我們整個事業都建立在這之上。</value>
   </data>
   <data name="Unified Env" xml:space="preserve">
@@ -915,13 +914,13 @@
   <data name="You can get community support via GitHub Discussions. Please visit our" xml:space="preserve">
     <value>您可以透過 GitHub Discussions 獲得社群支援。請造訪我們的</value>
   </data>
-  <data name="You&apos;ll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
+  <data name="You'll need the .NET 10 SDK, npm and your favorite IDE, like Visual Studio or JetBrains Rider. You can find the full setup guide in our documentation." xml:space="preserve">
     <value>您需要安裝 .NET 10 SDK、npm 以及您喜愛的 IDE，例如 Visual Studio 或 JetBrains Rider。您可以在我們的文件中找到完整的設定指南。</value>
   </data>
   <data name="Your Workflow" xml:space="preserve">
     <value>您的工作流程</value>
   </data>
-  <data name="Your enterprise users don&apos;t need to register repeatedly." xml:space="preserve">
+  <data name="Your enterprise users don't need to register repeatedly." xml:space="preserve">
     <value>您的企業使用者無需重複註冊。</value>
   </data>
   <data name="Yubikey &amp; TOTP" xml:space="preserve">

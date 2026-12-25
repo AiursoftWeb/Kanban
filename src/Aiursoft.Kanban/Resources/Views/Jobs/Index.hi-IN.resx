@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -43,7 +42,7 @@
     <value>कार्य नाम</value>
   </data>
   <data name="Last run" xml:space="preserve">
-    <value>अंतिम चाल</value>
+    <value>अंतिम निष्पादन</value>
   </data>
   <data name="Monitor and manage background job queues and their execution status." xml:space="preserve">
     <value>बैकग्राउंड जॉब कतारों और उनके निष्पादन स्थिति को मॉनिटर और प्रबंधित करें।</value>
@@ -85,10 +84,10 @@
     <value>रन करने का समय</value>
   </data>
   <data name="Recent Execution History" xml:space="preserve">
-    <value>नवीन कार्यकारी इतिहास</value>
+    <value>हालिया निष्पादन इतिहास</value>
   </data>
   <data name="Registered Jobs" xml:space="preserve">
-    <value>पंजीकृत नौकरियाँ</value>
+    <value>पंजीकृत जॉब्स</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>स्थिति</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -28,7 +27,7 @@
     <value>संग्रहीत तिथि</value>
   </data>
   <data name="Archived Boards" xml:space="preserve">
-    <value>सं archivized बोर्ड</value>
+    <value>आर्काइव किए गए बोर्ड</value>
   </data>
   <data name="Board" xml:space="preserve">
     <value>बोर्ड</value>
@@ -55,7 +54,7 @@
     <value>मेरी संग्रहीत बोर्ड</value>
   </data>
   <data name="No archived boards" xml:space="preserve">
-    <value>कोई archivied बार्ड नहीं</value>
+    <value>कोई आर्काइव किया गया बोर्ड नहीं है</value>
   </data>
   <data name="Overdue" xml:space="preserve">
     <value>बकाया</value>

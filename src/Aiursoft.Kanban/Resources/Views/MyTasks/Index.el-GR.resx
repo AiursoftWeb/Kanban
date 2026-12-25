@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value> - planned end ascending.</value>
   </data>
   <data name=" - planned end descending." xml:space="preserve">
-    <value> - planned end descending.</value>
+    <value> — προγραμματισμένη λήξη φθίνουσα.</value>
   </data>
   <data name=" - planned start ascending." xml:space="preserve">
     <value> - planned start ascending.</value>
@@ -61,16 +60,16 @@
     <value> - urgency descending.</value>
   </data>
   <data name="Actual End (newest first)" xml:space="preserve">
-    <value>Actual End (newest first)</value>
+    <value>Πραγματική λήξη (νεότερα πρώτα)</value>
   </data>
   <data name="Actual End (oldest first)" xml:space="preserve">
-    <value>Actual End (oldest first)</value>
+    <value>Πραγματική λήξη (παλαιότερα πρώτα)</value>
   </data>
   <data name="Actual Start (newest first)" xml:space="preserve">
-    <value>Actual Start (newest first)</value>
+    <value>Πραγματική έναρξη (νεότερα πρώτα)</value>
   </data>
   <data name="Actual Start (oldest first)" xml:space="preserve">
-    <value>Actual Start (oldest first)</value>
+    <value>Πραγματική έναρξη (παλαιότερα πρώτα)</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Όλα</value>
@@ -106,7 +105,7 @@
     <value>Εν εκτέλεση</value>
   </data>
   <data name="Incomplete" xml:space="preserve">
-    <value>Ανεξέταστα</value>
+    <value>Ημιτελείς</value>
   </data>
   <data name="Label mode" xml:space="preserve">
     <value>Τρόπος ετικετών</value>
@@ -130,25 +129,25 @@
     <value>Δεν έχει ξεκινήσει</value>
   </data>
   <data name="Planned End (newest first)" xml:space="preserve">
-    <value>Planned End (newest first)</value>
+    <value>Προγραμματισμένη λήξη (νεότερα πρώτα)</value>
   </data>
   <data name="Planned End (oldest first)" xml:space="preserve">
-    <value>Planned End (oldest first)</value>
+    <value>Προγραμματισμένη λήξη (παλαιότερα πρώτα)</value>
   </data>
   <data name="Planned Start (newest first)" xml:space="preserve">
-    <value>Planned Start (newest first)</value>
+    <value>Προγραμματισμένη έναρξη (νεότερα πρώτα)</value>
   </data>
   <data name="Planned Start (oldest first)" xml:space="preserve">
-    <value>Planned Start (oldest first)</value>
+    <value>Προγραμματισμένη έναρξη (παλαιότερα πρώτα)</value>
   </data>
   <data name="Planned start:" xml:space="preserve">
     <value>Προγραμματισμένη έναρξη:</value>
   </data>
   <data name="Priority (high to low)" xml:space="preserve">
-    <value>Priority (high to low)</value>
+    <value>Προτεραιότητα (υψηλή προς χαμηλή)</value>
   </data>
   <data name="Priority (low to high)" xml:space="preserve">
-    <value>Priority (low to high)</value>
+    <value>Προτεραιότητα (χαμηλή προς υψηλή)</value>
   </data>
   <data name="Return to my tasks" xml:space="preserve">
     <value>Επιστροφή στις εργασίες μου</value>
@@ -157,10 +156,10 @@
     <value>Ταξινόμηση</value>
   </data>
   <data name="Title (A → Z)" xml:space="preserve">
-    <value>Title (A → Z)</value>
+    <value>Τίτλος (Α → Ω)</value>
   </data>
   <data name="Title (Z → A)" xml:space="preserve">
-    <value>Title (Z → A)</value>
+    <value>Τίτλος (Ω → Α)</value>
   </data>
   <data name="Try switching the status tab or adjusting your label filters." xml:space="preserve">
     <value>Δοκιμάστε να αλλάξετε την καρτέλα κατάστασης ή να προσαρμόσετε τα φίλτρα ετικετών σας.</value>

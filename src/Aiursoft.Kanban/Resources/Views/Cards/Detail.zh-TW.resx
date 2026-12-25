@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,25 +21,25 @@
     <value>操作</value>
   </data>
   <data name="Actual end" xml:space="preserve">
-    <value>实际结束</value>
+    <value>實際結束</value>
   </data>
   <data name="Actual end time cannot be earlier than actual start time." xml:space="preserve">
     <value>實際結束時間不能早於實際開始時間。</value>
   </data>
   <data name="Actual start" xml:space="preserve">
-    <value>实际开始</value>
+    <value>實際開始</value>
   </data>
   <data name="Add" xml:space="preserve">
-    <value>添加</value>
+    <value>新增</value>
   </data>
   <data name="Are you sure you want to copy this card?" xml:space="preserve">
     <value>您確定要複製此卡片嗎？</value>
   </data>
   <data name="Are you sure you want to delete this card? This action cannot be undone." xml:space="preserve">
-    <value>确定要删除此卡片吗？此操作无法撤消。</value>
+    <value>確定要刪除此卡片嗎？此操作無法復原。</value>
   </data>
   <data name="Assignee" xml:space="preserve">
-    <value>负责人</value>
+    <value>負責人</value>
   </data>
   <data name="Back to {0}" xml:space="preserve">
     <value>返回 {0}</value>
@@ -58,16 +57,16 @@
     <value>清除</value>
   </data>
   <data name="Column" xml:space="preserve">
-    <value>列</value>
+    <value>欄位</value>
   </data>
   <data name="Comment is too long (max 2000 characters)." xml:space="preserve">
-    <value>评论过长（最多2000个字符）。</value>
+    <value>留言過長（最多 2000 個字元）。</value>
   </data>
   <data name="Comments will stay with the current card history, and assignee may be re-evaluated on the target board." xml:space="preserve">
-    <value>评论将保留在当前卡片历史中，且负责人可能会在目标看板上重新评估。</value>
+    <value>留言將保留在目前卡片歷程中，且負責人可能會在目標看板上重新評估。</value>
   </data>
   <data name="Context around ownership, status and where this card currently lives." xml:space="preserve">
-    <value>关于所有权、状态以及卡片当前所在位置的上下文。</value>
+    <value>關於所有權、狀態以及此卡片目前所在位置的資訊。</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>複製</value>
@@ -76,34 +75,34 @@
     <value>複製卡片</value>
   </data>
   <data name="Created" xml:space="preserve">
-    <value>创建于</value>
+    <value>建立於</value>
   </data>
   <data name="Creator" xml:space="preserve">
-    <value>创建者</value>
+    <value>建立者</value>
   </data>
   <data name="Days" xml:space="preserve">
     <value>天</value>
   </data>
   <data name="Delete" xml:space="preserve">
-    <value>删除</value>
+    <value>刪除</value>
   </data>
   <data name="Delete card" xml:space="preserve">
-    <value>删除卡片</value>
+    <value>刪除卡片</value>
   </data>
   <data name="Delete comment" xml:space="preserve">
-    <value>删除评论</value>
+    <value>刪除留言</value>
   </data>
   <data name="Description" xml:space="preserve">
     <value>描述</value>
   </data>
   <data name="Drag an image here or paste from clipboard to attach it to the comment." xml:space="preserve">
-    <value>将图片拖放到此处或从剪贴板粘贴以附加到评论中。</value>
+    <value>將圖片拖曳到此處或從剪貼簿貼上，以附加至留言。</value>
   </data>
   <data name="Due" xml:space="preserve">
     <value>到期</value>
   </data>
   <data name="Edit" xml:space="preserve">
-    <value>编辑</value>
+    <value>編輯</value>
   </data>
   <data name="Edit assignee" xml:space="preserve">
     <value>編輯指派人</value>
@@ -115,37 +114,37 @@
     <value>每</value>
   </data>
   <data name="Failed to add comment." xml:space="preserve">
-    <value>添加评论失败。</value>
+    <value>新增留言失敗。</value>
   </data>
   <data name="Failed to add label." xml:space="preserve">
-    <value>添加标签失败。</value>
+    <value>新增標籤失敗。</value>
   </data>
   <data name="Failed to copy card." xml:space="preserve">
     <value>複製卡片失敗。</value>
   </data>
   <data name="Failed to delete card." xml:space="preserve">
-    <value>删除卡片失败。</value>
+    <value>刪除卡片失敗。</value>
   </data>
   <data name="Failed to delete comment." xml:space="preserve">
-    <value>删除评论失败。</value>
+    <value>刪除留言失敗。</value>
   </data>
   <data name="Failed to move card." xml:space="preserve">
-    <value>移动卡片失败。</value>
+    <value>移動卡片失敗。</value>
   </data>
   <data name="Failed to remove label." xml:space="preserve">
-    <value>移除标签失败。</value>
+    <value>移除標籤失敗。</value>
   </data>
   <data name="Failed to save." xml:space="preserve">
-    <value>保存失败。</value>
+    <value>儲存失敗。</value>
   </data>
   <data name="Failed to transfer card." xml:space="preserve">
-    <value>转移卡片失败。</value>
+    <value>轉移卡片失敗。</value>
   </data>
   <data name="Failed to upload image." xml:space="preserve">
-    <value>上传图片失败。</value>
+    <value>上傳圖片失敗。</value>
   </data>
   <data name="Failed to upload pasted image." xml:space="preserve">
-    <value>上传粘贴的图片失败。</value>
+    <value>上傳貼上的圖片失敗。</value>
   </data>
   <data name="High" xml:space="preserve">
     <value>高</value>
@@ -154,7 +153,7 @@
     <value>實際日期或時間無效。</value>
   </data>
   <data name="Labels" xml:space="preserve">
-    <value>标签</value>
+    <value>標籤</value>
   </data>
   <data name="Low" xml:space="preserve">
     <value>低</value>
@@ -163,7 +162,7 @@
     <value>Markdown 檢視模式</value>
   </data>
   <data name="Markdown, Mermaid and KaTeX are all supported." xml:space="preserve">
-    <value>支持 Markdown、Mermaid 和 KaTeX。</value>
+    <value>支援 Markdown、Mermaid 與 KaTeX。</value>
   </data>
   <data name="Markdown, Mermaid and MathJax are all supported." xml:space="preserve">
     <value>支援 Markdown、Mermaid 與 MathJax。</value>
@@ -175,34 +174,34 @@
     <value>月</value>
   </data>
   <data name="Move" xml:space="preserve">
-    <value>移动</value>
+    <value>移動</value>
   </data>
   <data name="Move to column" xml:space="preserve">
-    <value>移至列</value>
+    <value>移至欄位</value>
   </data>
   <data name="Move within this board or transfer ownership to another board." xml:space="preserve">
-    <value>在此看板内移动或转移所有权到另一个看板。</value>
+    <value>在此看板內移動，或將所有權轉移至其他看板。</value>
   </data>
   <data name="No comments yet." xml:space="preserve">
-    <value>暂无评论。</value>
+    <value>尚無留言。</value>
   </data>
   <data name="No description yet. Capture the context, plan, or acceptance notes for this card here." xml:space="preserve">
-    <value>暂无描述。在此记录此卡片的背景、计划或验收说明。</value>
+    <value>尚無描述。在此記錄此卡片的背景、計畫或驗收說明。</value>
   </data>
   <data name="No subscribers" xml:space="preserve">
     <value>沒有訂閱者</value>
   </data>
   <data name="None" xml:space="preserve">
-    <value>无</value>
+    <value>無</value>
   </data>
   <data name="Notice" xml:space="preserve">
     <value>提示</value>
   </data>
   <data name="OK" xml:space="preserve">
-    <value>确定</value>
+    <value>確定</value>
   </data>
   <data name="Overview" xml:space="preserve">
-    <value>概览</value>
+    <value>概覽</value>
   </data>
   <data name="Planned end" xml:space="preserve">
     <value>計劃結束</value>
@@ -211,10 +210,10 @@
     <value>計劃開始</value>
   </data>
   <data name="Preview" xml:space="preserve">
-    <value>预览</value>
+    <value>預覽</value>
   </data>
   <data name="Priority" xml:space="preserve">
-    <value>优先级</value>
+    <value>優先順序</value>
   </data>
   <data name="Recurring cards require a due date, interval and recurrence unit." xml:space="preserve">
     <value>週期性卡片需要設定到期日、間隔和週期單位。</value>
@@ -226,46 +225,46 @@
     <value>週期性任務已返回到 {0}。</value>
   </data>
   <data name="Release to add images" xml:space="preserve">
-    <value>释放以添加图片</value>
+    <value>放開以新增圖片</value>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>保存</value>
+    <value>儲存</value>
   </data>
   <data name="Save actual times" xml:space="preserve">
     <value>儲存實際時間</value>
   </data>
   <data name="Saved" xml:space="preserve">
-    <value>已保存</value>
+    <value>已儲存</value>
   </data>
   <data name="Schedule &amp; status" xml:space="preserve">
-    <value>Schedule &amp; status</value>
+    <value>排程與狀態</value>
   </data>
   <data name="Search assignee..." xml:space="preserve">
-    <value>搜索负责人...</value>
+    <value>搜尋負責人...</value>
   </data>
   <data name="Search or create a label" xml:space="preserve">
-    <value>搜索或创建标签</value>
+    <value>搜尋或建立標籤</value>
   </data>
   <data name="Select board..." xml:space="preserve">
-    <value>选择看板...</value>
+    <value>選擇看板...</value>
   </data>
   <data name="Select column..." xml:space="preserve">
-    <value>选择列...</value>
+    <value>選擇欄位...</value>
   </data>
   <data name="Select unit" xml:space="preserve">
-    <value>选择单位</value>
+    <value>選擇單位</value>
   </data>
   <data name="Send" xml:space="preserve">
-    <value>发送</value>
+    <value>傳送</value>
   </data>
   <data name="Sending..." xml:space="preserve">
-    <value>发送中...</value>
+    <value>傳送中...</value>
   </data>
   <data name="Server error" xml:space="preserve">
-    <value>服务器错误</value>
+    <value>伺服器錯誤</value>
   </data>
   <data name="Start" xml:space="preserve">
-    <value>开始</value>
+    <value>開始</value>
   </data>
   <data name="Subscribe" xml:space="preserve">
     <value>訂閱</value>
@@ -280,19 +279,19 @@
     <value>任務類別</value>
   </data>
   <data name="This action cannot be undone." xml:space="preserve">
-    <value>此操作无法撤消。</value>
+    <value>此操作無法復原。</value>
   </data>
   <data name="This is the planning and execution timeline for the card." xml:space="preserve">
-    <value>这是卡片的计划和执行时间线。</value>
+    <value>這是卡片的規劃與執行時間軸。</value>
   </data>
   <data name="Thread context, decisions, follow-ups and attachments stay with the card." xml:space="preserve">
-    <value>讨论上下文、决策、跟进和附件将保留在卡片中。</value>
+    <value>討論脈絡、決策、追蹤事項與附件將保留在卡片中。</value>
   </data>
   <data name="Tip: paste an image directly into the editor to upload and embed it." xml:space="preserve">
-    <value>提示：将图片直接粘贴到编辑器中即可上传并嵌入。</value>
+    <value>提示：將圖片直接貼上至編輯器即可上傳並嵌入。</value>
   </data>
   <data name="Transfer" xml:space="preserve">
-    <value>转移</value>
+    <value>轉移</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>未分配</value>
@@ -301,49 +300,49 @@
     <value>取消訂閱</value>
   </data>
   <data name="Uploading images..." xml:space="preserve">
-    <value>正在上传图片...</value>
+    <value>正在上傳圖片...</value>
   </data>
   <data name="Urgent" xml:space="preserve">
     <value>緊急</value>
   </data>
   <data name="Use labels to cluster work across the board and the detail page." xml:space="preserve">
-    <value>使用标签在看板和详情页中对工作进行分组。</value>
+    <value>使用標籤在看板與詳細資訊頁面中將工作分組。</value>
   </data>
   <data name="Weeks" xml:space="preserve">
-    <value>周</value>
+    <value>週</value>
   </data>
   <data name="Who is currently on point for this work." xml:space="preserve">
-    <value>当前负责此工作的人员。</value>
+    <value>目前負責此項工作的人員。</value>
   </data>
   <data name="Write a comment... (Ctrl+Enter to send)" xml:space="preserve">
-    <value>写评论...（Ctrl+Enter 发送）</value>
+    <value>撰寫留言...（按 Ctrl+Enter 傳送）</value>
   </data>
   <data name="Years" xml:space="preserve">
     <value>年</value>
   </data>
   <data name="You can drag images here or paste from clipboard." xml:space="preserve">
-    <value>您可以在此拖放图片或从剪贴板粘贴。</value>
+    <value>您可以在此拖放圖片或從剪貼簿貼上。</value>
   </data>
   <data name="[Uploading image...]" xml:space="preserve">
-    <value>[上传图片中...]</value>
+    <value>[正在上傳圖片...]</value>
   </data>
   <data name="comment image" xml:space="preserve">
-    <value>评论图片</value>
+    <value>留言圖片</value>
   </data>
   <data name="comments" xml:space="preserve">
-    <value>条评论</value>
+    <value>則留言</value>
   </data>
   <data name="d ago" xml:space="preserve">
     <value>天前</value>
   </data>
   <data name="h ago" xml:space="preserve">
-    <value>小时前</value>
+    <value>小時前</value>
   </data>
   <data name="just now" xml:space="preserve">
-    <value>刚刚</value>
+    <value>剛剛</value>
   </data>
   <data name="m ago" xml:space="preserve">
-    <value>分钟前</value>
+    <value>分鐘前</value>
   </data>
 
 </root>
