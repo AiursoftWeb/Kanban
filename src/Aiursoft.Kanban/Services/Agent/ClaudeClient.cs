@@ -12,6 +12,12 @@ public class ClaudeClient : IAgentModelClient, ISingletonDependency
     private readonly ILogger<ClaudeClient> _logger;
     private readonly HttpClient _http;
 
+    private static readonly TimeSpan[] ConnectRetryDelays =
+    [
+        TimeSpan.FromMilliseconds(300),
+        TimeSpan.FromMilliseconds(800)
+    ];
+
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
@@ -73,23 +79,7 @@ public class ClaudeClient : IAgentModelClient, ISingletonDependency
         var json = JsonSerializer.Serialize(request, JsonOptions);
         _logger.LogDebug("Claude request ({ModelProfile}): {Json}", modelProfile, json);
 
-        using var httpRequest = new HttpRequestMessage(HttpMethod.Post, endpoint);
-        httpRequest.Content = new StringContent(json, Encoding.UTF8, "application/json");
-        if (streamRequested)
-        {
-            httpRequest.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/event-stream"));
-            httpRequest.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        }
-
-        if (!string.IsNullOrWhiteSpace(token))
-        {
-            httpRequest.Headers.Add("x-api-key", token);
-        }
-
-        var completionOption = streamRequested
-            ? HttpCompletionOption.ResponseHeadersRead
-            : HttpCompletionOption.ResponseContentRead;
-        using var response = await _http.SendAsync(httpRequest, completionOption, ct);
+        using var response = await SendWithConnectRetryAsync(endpoint, model, token, json, streamRequested, ct);
 
         if (!response.IsSuccessStatusCode)
         {
@@ -131,6 +121,54 @@ public class ClaudeClient : IAgentModelClient, ISingletonDependency
         }
 
         return result;
+    }
+
+    private async Task<HttpResponseMessage> SendWithConnectRetryAsync(
+        string endpoint,
+        string model,
+        string token,
+        string json,
+        bool streamRequested,
+        CancellationToken ct)
+    {
+        var endpointAuthority = Uri.TryCreate(endpoint, UriKind.Absolute, out var uri)
+            ? uri.GetLeftPart(UriPartial.Authority)
+            : "(invalid)";
+
+        for (var attempt = 0; ; attempt++)
+        {
+            ct.ThrowIfCancellationRequested();
+            using var httpRequest = new HttpRequestMessage(HttpMethod.Post, endpoint);
+            httpRequest.Content = new StringContent(json, Encoding.UTF8, "application/json");
+            if (streamRequested)
+            {
+                httpRequest.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/event-stream"));
+                httpRequest.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            }
+
+            if (!string.IsNullOrWhiteSpace(token))
+            {
+                httpRequest.Headers.Add("x-api-key", token);
+            }
+
+            try
+            {
+                return await _http.SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, ct);
+            }
+            catch (HttpRequestException ex) when (!ct.IsCancellationRequested && attempt < ConnectRetryDelays.Length)
+            {
+                var delay = ConnectRetryDelays[attempt];
+                _logger.LogWarning(
+                    ex,
+                    "Claude API request failed before receiving response headers (attempt {Attempt}/{MaxAttempts}); retrying in {DelayMs}ms. Endpoint: {Endpoint}; model: {Model}.",
+                    attempt + 1,
+                    ConnectRetryDelays.Length + 1,
+                    (int)delay.TotalMilliseconds,
+                    endpointAuthority,
+                    model);
+                await Task.Delay(delay, ct);
+            }
+        }
     }
 
     private static async Task<ClaudeResponse> ReadAnthropicSseAsync(
