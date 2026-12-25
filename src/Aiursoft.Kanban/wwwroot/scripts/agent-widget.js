@@ -435,6 +435,8 @@
                     headers: csrfOnlyHeaders
                 }).catch(() => {});
             }
+            closeStream();
+            clearStreamingBubble();
             window.clearTimeout(timer);
             generation++;
             conversationId = null;
@@ -671,7 +673,12 @@
             }
             lastRenderSignature = signature;
 
-            const hasContent = messages.length > 0 || pendingAdvice.length > 0 || stateData.State === 'Thinking';
+            const hadStreamingEl = Boolean(streamingEl && streamingEl.parentNode === messagesEl);
+            if (hadStreamingEl) {
+                streamingEl.remove();
+            }
+
+            const hasContent = messages.length > 0 || pendingAdvice.length > 0 || stateData.State === 'Thinking' || Boolean(streamingText);
             if (welcome) welcome.hidden = hasContent;
 
             messagesEl.replaceChildren();
@@ -738,11 +745,169 @@
                 messagesEl.append(createAdviceCard(advice));
             }
 
+            if (hadStreamingEl && streamingEl && streamingText && stateData.State === 'Thinking') {
+                messagesEl.append(streamingEl);
+            }
+
             const effectiveState = (stateData.State === 'AwaitingApproval' && pendingAdvice.length === 0)
                 ? 'Thinking'
                 : stateData.State;
             renderLiveStage(effectiveState);
             scrollToBottom();
+        }
+
+        let activeEventSource = null;
+        let streamingEl = null;
+        let streamingMdEl = null;
+        let streamingText = '';
+        let streamingRenderScheduled = false;
+
+        function closeStream() {
+            if (activeEventSource) {
+                activeEventSource.close();
+                activeEventSource = null;
+            }
+        }
+
+        function clearStreamingBubble() {
+            streamingText = '';
+            streamingRenderScheduled = false;
+            if (streamingEl) {
+                streamingEl.remove();
+                streamingEl = null;
+                streamingMdEl = null;
+            }
+        }
+
+        function ensureStreamingBubble() {
+            if (streamingEl && streamingEl.isConnected) return streamingMdEl;
+            const row = document.createElement('div');
+            row.className = 'kanban-msg kanban-msg-assistant kanban-msg-streaming';
+            row.dataset.streaming = 'true';
+            const bubble = document.createElement('div');
+            bubble.className = 'kanban-msg-bubble';
+            const md = document.createElement('div');
+            md.className = 'kanban-assistant-markdown';
+            bubble.append(md);
+            row.append(bubble);
+            messagesEl.append(row);
+            if (welcome) welcome.hidden = true;
+            streamingEl = row;
+            streamingMdEl = md;
+            return md;
+        }
+
+        function flushStreamingRender() {
+            streamingRenderScheduled = false;
+            if (!streamingText) {
+                clearStreamingBubble();
+                return;
+            }
+            const md = ensureStreamingBubble();
+            renderMarkdownSafe(md, streamingText);
+            scrollToBottom();
+        }
+
+        function applyStreamingDelta(delta, reset) {
+            if (reset) {
+                if (!delta) {
+                    clearStreamingBubble();
+                    return;
+                }
+                streamingText = '';
+            }
+            if (!delta) return;
+            streamingText += delta;
+            if (!streamingRenderScheduled) {
+                streamingRenderScheduled = true;
+                window.requestAnimationFrame(flushStreamingRender);
+            }
+        }
+
+        function applyStateData(stateData, currentGeneration) {
+            if (currentGeneration !== generation) return false;
+            renderConversation(stateData);
+
+            const pendingAdvice = Array.isArray(stateData.PendingAdvice) ? stateData.PendingAdvice : [];
+            const isTransitioningApproval = stateData.State === 'AwaitingApproval' && pendingAdvice.length === 0;
+            if (stateData.State === 'Thinking' || isTransitioningApproval) {
+                setBusy(true);
+                if (typeof stateData.StreamingText === 'string' && stateData.StreamingText.length > streamingText.length) {
+                    streamingText = stateData.StreamingText;
+                    flushStreamingRender();
+                } else if (streamingEl && streamingText && !streamingEl.isConnected) {
+                    messagesEl.append(streamingEl);
+                }
+                return true;
+            }
+
+            clearStreamingBubble();
+            closeStream();
+            setBusy(false);
+            if (!isOpen) {
+                root.classList.add('has-unread');
+            }
+
+            if (stateData.State === 'AwaitingApproval') {
+                setStatusBanner(form.dataset.awaitingApproval);
+            } else if (stateData.State === 'Error') {
+                approvedWriteInFlight = false;
+                setStatusBanner(stateData.ErrorMessage || form.dataset.error);
+            } else if (stateData.State === 'Completed') {
+                if (approvedWriteInFlight) {
+                    if (handleApprovedWriteCompleted()) {
+                        return false;
+                    }
+                } else if (!statusEl.classList.contains('is-success')) {
+                    setStatusBanner('');
+                }
+            }
+
+            void refreshSessions();
+            return false;
+        }
+
+        function openStream(currentGeneration) {
+            if (currentGeneration !== generation || !conversationId) return false;
+            if (typeof window.EventSource !== 'function' || !form.dataset.stream) return false;
+            closeStream();
+            window.clearTimeout(timer);
+
+            const es = new window.EventSource(`${form.dataset.stream}?conversationId=${encodeURIComponent(conversationId)}`);
+            activeEventSource = es;
+
+            es.addEventListener('delta', event => {
+                if (currentGeneration !== generation || activeEventSource !== es) return;
+                try {
+                    const payload = JSON.parse(event.data);
+                    applyStreamingDelta(payload.Text || '', payload.Reset === true);
+                } catch {
+                    // Ignore malformed delta frames.
+                }
+            });
+
+            es.addEventListener('snapshot', event => {
+                if (currentGeneration !== generation || activeEventSource !== es) return;
+                try {
+                    const stateData = JSON.parse(event.data);
+                    const stillRunning = applyStateData(stateData, currentGeneration);
+                    if (!stillRunning) {
+                        closeStream();
+                    }
+                } catch {
+                    // Ignore malformed snapshot frames.
+                }
+            });
+
+            es.onerror = () => {
+                if (currentGeneration !== generation || activeEventSource !== es) return;
+                closeStream();
+                if (busy) {
+                    delay = 900;
+                    schedule(currentGeneration);
+                }
+            };
+            return true;
         }
 
         function handleApprovedWriteCompleted() {
@@ -792,40 +957,15 @@
 
                 backoff = 1000;
                 const stateData = await response.json();
-                if (currentGeneration !== generation) return;
-
-                renderConversation(stateData);
-
-                const pendingAdvice = Array.isArray(stateData.PendingAdvice) ? stateData.PendingAdvice : [];
-                const isTransitioningApproval = stateData.State === 'AwaitingApproval' && pendingAdvice.length === 0;
-                if (stateData.State === 'Thinking' || isTransitioningApproval) {
-                    setBusy(true);
-                    delay = isTransitioningApproval ? 800 : 1500;
-                    schedule(currentGeneration);
-                    return;
-                }
-
-                setBusy(false);
-                if (!isOpen) {
-                    root.classList.add('has-unread');
-                }
-
-                if (stateData.State === 'AwaitingApproval') {
-                    setStatusBanner(form.dataset.awaitingApproval);
-                } else if (stateData.State === 'Error') {
-                    approvedWriteInFlight = false;
-                    setStatusBanner(stateData.ErrorMessage || form.dataset.error);
-                } else if (stateData.State === 'Completed') {
-                    if (approvedWriteInFlight) {
-                        if (handleApprovedWriteCompleted()) {
-                            return;
-                        }
-                    } else if (!statusEl.classList.contains('is-success')) {
-                        setStatusBanner('');
+                const stillRunning = applyStateData(stateData, currentGeneration);
+                if (stillRunning) {
+                    if (!activeEventSource && !openStream(currentGeneration)) {
+                        const pendingAdvice = Array.isArray(stateData.PendingAdvice) ? stateData.PendingAdvice : [];
+                        const isTransitioningApproval = stateData.State === 'AwaitingApproval' && pendingAdvice.length === 0;
+                        delay = isTransitioningApproval ? 800 : 1500;
+                        schedule(currentGeneration);
                     }
                 }
-
-                void refreshSessions();
             } catch {
                 if (currentGeneration === generation) {
                     setStatusBanner(form.dataset.retrying);
@@ -942,9 +1082,12 @@
                 input.value = '';
                 autoResizeTextarea();
                 saveState();
-                delay = 700;
-                backoff = 1000;
-                await poll(currentGeneration);
+                clearStreamingBubble();
+                if (!openStream(currentGeneration)) {
+                    delay = 700;
+                    backoff = 1000;
+                    await poll(currentGeneration);
+                }
             } catch {
                 if (currentGeneration === generation) {
                     optimisticUser.remove();

@@ -7,4 +7,5 @@ public class AgentStatusViewModel
     public List<ChatMessageViewModel> Messages { get; set; } = [];
     public List<AdviceViewModel> PendingAdvice { get; set; } = [];
     public string? ErrorMessage { get; set; }
+    public string? StreamingText { get; set; }
 }

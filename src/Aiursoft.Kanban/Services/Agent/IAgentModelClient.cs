@@ -28,4 +28,26 @@ public interface IAgentModelClient
         CancellationToken cancellationToken = default,
         int maxTokens = 4096,
         AgentModelProfile modelProfile = AgentModelProfile.Chat);
+
+    async Task<ClaudeResponse> SendStreamingAsync(
+        string systemPrompt,
+        List<ClaudeMessage> messages,
+        List<ClaudeTool>? tools,
+        Func<string, bool, CancellationToken, ValueTask>? onTextDelta,
+        CancellationToken cancellationToken = default,
+        int maxTokens = 4096,
+        AgentModelProfile modelProfile = AgentModelProfile.Chat)
+    {
+        var response = await SendAsync(systemPrompt, messages, tools, cancellationToken, maxTokens, modelProfile);
+        if (onTextDelta is not null && response.GetToolUses().Count == 0)
+        {
+            var fullText = response.GetText();
+            if (!string.IsNullOrEmpty(fullText))
+            {
+                await onTextDelta(fullText, true, cancellationToken);
+            }
+        }
+
+        return response;
+    }
 }
