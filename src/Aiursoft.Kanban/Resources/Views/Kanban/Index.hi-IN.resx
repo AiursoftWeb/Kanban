@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="?" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="?" xml:space="preserve">
     <value>?</value>
   </data>
   <data name="Actions" xml:space="preserve">
@@ -190,10 +189,10 @@
     <value>श्रेणी हटाएँ</value>
   </data>
   <data name="Delete category &quot;{0}&quot;? Only empty categories can be deleted." xml:space="preserve">
-    <value>श्रेणी &quot;{0}&quot; को हटाएं? केवल खाली श्रेणियों को हटाया जा सकता है।</value>
+    <value>श्रेणी "{0}" को हटाएं? केवल खाली श्रेणियों को हटाया जा सकता है।</value>
   </data>
   <data name="Delete column" xml:space="preserve">
-    <value>कोलम हटाएं</value>
+    <value>कॉलम हटाएँ</value>
   </data>
   <data name="Delete empty column" xml:space="preserve">
     <value>खाली स्तंभ हटाएँ</value>
@@ -370,7 +369,7 @@
     <value>हो रहा है...</value>
   </data>
   <data name="My Board" xml:space="preserve">
-    <value>मेरी बोर्ड</value>
+    <value>मेरा बोर्ड</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>नाम</value>
@@ -409,7 +408,7 @@
     <value>ठीक है</value>
   </data>
   <data name="Overdue" xml:space="preserve">
-    <value>अतिशील</value>
+    <value>अतिदेय</value>
   </data>
   <data name="Planned" xml:space="preserve">
     <value>योजनाबद्ध</value>
@@ -457,7 +456,7 @@
     <value>श्रेणी का नाम बदलें</value>
   </data>
   <data name="Rename column" xml:space="preserve">
-    <value>सтолम्न का नाम बदलें</value>
+    <value>कॉलम का नाम बदलें</value>
   </data>
   <data name="Review" xml:space="preserve">
     <value>समीक्षा</value>
@@ -499,7 +498,7 @@
     <value>साझा करें</value>
   </data>
   <data name="Start" xml:space="preserve">
-    <value>Start</value>
+    <value>प्रारंभ</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>स्थिति</value>
@@ -517,7 +516,7 @@
     <value>इस कार्य को वापस नहीं किया जा सकता।</value>
   </data>
   <data name="This action permanently removes all columns and cards. This cannot be undone." xml:space="preserve">
-    <value>यह क्रिया सभी कॉलम और कार्ड स्थायी रूप से हटा देता है। इसे पूर्ववत नहीं किया जा सकता।</value>
+    <value>यह क्रिया सभी कॉलम और कार्ड स्थायी रूप से हटा देती है। इसे पूर्ववत नहीं किया जा सकता।</value>
   </data>
   <data name="This column contains" xml:space="preserve">
     <value>इस स्तंभ में शामिल हैं</value>
@@ -544,7 +543,7 @@
     <value>स्थानांतरित हो रहा है...</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
-    <value>अनसंगत</value>
+    <value>असाइन नहीं किया गया</value>
   </data>
   <data name="Unknown error" xml:space="preserve">
     <value>अज्ञात त्रुटि</value>
@@ -577,7 +576,7 @@
     <value>वर्ष</value>
   </data>
   <data name="You are changing the category of &quot;{0}&quot; from &quot;{1}&quot; to &quot;{2}&quot;. Continue?" xml:space="preserve">
-    <value>आप &quot;{0}&quot; की श्रेणी को &quot;{1}&quot; से &quot;{2}&quot; में बदल रहे हैं। जारी रखें?</value>
+    <value>आप "{0}" की श्रेणी को "{1}" से "{2}" में बदल रहे हैं। जारी रखें?</value>
   </data>
   <data name="You can drag images here or paste from clipboard." xml:space="preserve">
     <value>आप यहाँ चित्र खींचकर ला सकते हैं या क्लिपबोर्ड से पेस्ट कर सकते हैं।</value>
@@ -606,5 +605,4 @@
   <data name="optional" xml:space="preserve">
     <value>ऐच्छिक</value>
   </data>
-
-</root>
+  </root>

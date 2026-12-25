@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>ブランドのホームページへのリンク。</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -49,7 +48,7 @@
     <value>締切日の自動設定</value>
   </data>
   <data name="Auto Set Planned Start Time" xml:space="preserve">
-    <value>自動設定計画開始時刻</value>
+    <value>計画開始時刻の自動設定</value>
   </data>
   <data name="Background Task AI Model" xml:space="preserve">
     <value>バックグラウンドタスク用AIモデル</value>
@@ -64,7 +63,7 @@
     <value>チャットAIモデル</value>
   </data>
   <data name="Due Date Advance Days" xml:space="preserve">
-    <value>期限日進捗日数</value>
+    <value>期限日の自動設定日数</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>ダミー選択</value>
@@ -138,8 +137,8 @@
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>フロントエンドに表示されるプロジェクト名</value>
   </data>
-  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user&apos;s name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
-    <value>Kanban AIエージェントのロール定義としてLLMに送信されるシステムプロンプト。プレースホルダーに対応：{{userContext}} — 実行時に現在のユーザー名、役割、所有ボード、アクティブなボードの名前/IDで注入されます。現在のUTC時刻には{{currentDateTime}}を使用します。</value>
+  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user's name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
+    <value>Kanban AIエージェントのロール定義としてLLMに送信されるシステムプロンプト。プレースホルダーに対応：{userContext} — 実行時に現在のユーザー名、役割、所有ボード、アクティブなボードの名前/IDで注入されます。現在のUTC時刻には{currentDateTime}を使用します。</value>
   </data>
   <data name="The x-api-key token for authenticating with the Anthropic API Endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
     <value>Anthropic API エンドポイントとの認証に使用する x-api-key トークン。エンドポイントで認証が必要ない場合は空のままにしてください。</value>
@@ -148,9 +147,7 @@
     <value>自動で期限を設定する場合、カード作成からカードの期限までの日数。</value>
   </data>
   <data name="When auto-setting planned start time, the number of days to advance before the due date." xml:space="preserve">
-    <value>)&quot;.
-
-Thus output something like:</value>
+    <value>計画開始時刻を自動設定する際、期限日より前に前倒しする日数。</value>
   </data>
   <data name="When enabled, cards with a due date but no planned start time will automatically have their planned start time set based on the advance days setting." xml:space="preserve">
     <value>有効にすると、期日があるのに計画開始時間が設定されていないカードについて、自動的に計画開始時間を前倒し日数設定に基づいて設定します。</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -37,7 +36,7 @@
     <value>前往看板</value>
   </data>
   <data name="Kanban AI Assistant" xml:space="preserve">
-    <value>看板 AI 助理</value>
+    <value>看板 AI 助手</value>
   </data>
   <data name="New session" xml:space="preserve">
     <value>新對話</value>
@@ -52,10 +51,10 @@
     <value>請選取上方看板，以啟用能識別看板狀態的工具，例如建立卡片、移動項目及管理欄位。</value>
   </data>
   <data name="Select a board above to start chatting with the AI assistant." xml:space="preserve">
-    <value>喺上面揀一塊看板，即可開始同 AI 助手對話。</value>
+    <value>請在上方選擇看板，即可開始與 AI 助理對話。</value>
   </data>
-  <data name="You don&apos;t have any boards yet. Create one on the Kanban page first." xml:space="preserve">
-    <value>你仲未有任何看板。請先喺看板頁面創建一個。</value>
+  <data name="You don't have any boards yet. Create one on the Kanban page first." xml:space="preserve">
+    <value>您尚未擁有任何看板。請先在看板頁面建立一個。</value>
   </data>
   <data name="— Select a board —" xml:space="preserve">
     <value>— 揀選看板 —</value>

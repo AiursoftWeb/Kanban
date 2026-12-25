@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -43,7 +42,7 @@
     <value>Język używany podczas generowania codziennego planu i raportów podsumowujących.</value>
   </data>
   <data name="When enabled, a weekly report summarizing your completed tasks will be automatically generated every Friday afternoon." xml:space="preserve">
-    <value>Po włączeniu tego选项u co piątkowe podsumowanie ukończonych zadań będzie generowane automatycznie w każdą piątkową południe.</value>
+    <value>Po włączeniu tej opcji co piątek po południu będzie automatycznie generowany raport tygodniowy podsumowujący ukończone zadania.</value>
   </data>
   <data name="When enabled, daily plans (morning) and summaries (afternoon) will be automatically generated for you based on your Kanban boards." xml:space="preserve">
     <value>Po włączeniu, dzienne plany (rano) i podsumowania (popołudniu) będą automatycznie generowane na podstawie Twoich tablic Kanban.</value>

@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="?" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="?" xml:space="preserve">
     <value>؟</value>
   </data>
   <data name="Actions" xml:space="preserve">
@@ -190,7 +189,7 @@
     <value>حذف الفئة</value>
   </data>
   <data name="Delete category &quot;{0}&quot;? Only empty categories can be deleted." xml:space="preserve">
-    <value>هل تريد حذف الفئة &quot;{0}&quot;؟ يمكن حذف الفئات الفارغة فقط.</value>
+    <value>هل تريد حذف الفئة "{0}"؟ يمكن حذف الفئات الفارغة فقط.</value>
   </data>
   <data name="Delete column" xml:space="preserve">
     <value>حذف العمود</value>
@@ -499,7 +498,7 @@
     <value>مشاركة</value>
   </data>
   <data name="Start" xml:space="preserve">
-    <value>Start</value>
+    <value>البدء</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>الحالة</value>
@@ -577,7 +576,7 @@
     <value>سنوات</value>
   </data>
   <data name="You are changing the category of &quot;{0}&quot; from &quot;{1}&quot; to &quot;{2}&quot;. Continue?" xml:space="preserve">
-    <value>أنت تقوم بتغيير فئة &quot;{0}&quot; من &quot;{1}&quot; إلى &quot;{2}&quot;. هل تريد المتابعة؟</value>
+    <value>أنت تقوم بتغيير فئة "{0}" من "{1}" إلى "{2}". هل تريد المتابعة؟</value>
   </data>
   <data name="You can drag images here or paste from clipboard." xml:space="preserve">
     <value>يمكنك سحب الصور إلى هنا أو لصقها من الحافظة.</value>
@@ -592,19 +591,18 @@
     <value>عمود</value>
   </data>
   <data name="d ago" xml:space="preserve">
-    <value>د قبل</value>
+    <value>ي مضت</value>
   </data>
   <data name="h ago" xml:space="preserve">
-    <value>ساعات مضت</value>
+    <value>س مضت</value>
   </data>
   <data name="just now" xml:space="preserve">
     <value>الآن فقط</value>
   </data>
   <data name="m ago" xml:space="preserve">
-    <value>م قبل</value>
+    <value>د مضت</value>
   </data>
   <data name="optional" xml:space="preserve">
     <value>اختياري</value>
   </data>
-
-</root>
+  </root>

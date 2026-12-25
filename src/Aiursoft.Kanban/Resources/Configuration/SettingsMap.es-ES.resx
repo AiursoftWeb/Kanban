@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>El enlace a la página principal de la marca.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -31,7 +30,7 @@
     <value>Modelo de IA</value>
   </data>
   <data name="Agent System Prompt" xml:space="preserve">
-    <value>Promt de sistema del agente</value>
+    <value>Prompt del sistema del agente</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
     <value>Permitir al usuario modificar el apodo</value>
@@ -138,8 +137,8 @@
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>El nombre del proyecto mostrado en la interfaz de usuario.</value>
   </data>
-  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user&apos;s name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
-    <value>El mensaje del sistema enviado al LLM como definición de rol para el agente de IA Kanban. Admite marcador de posición: {{userContext}} — se inyecta en tiempo de ejecución con el nombre del usuario actual, los roles, los tableros que posee y el nombre/ID del tablero activo. Admite {{currentDateTime}} para la hora UTC actual.</value>
+  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user's name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
+    <value>El mensaje del sistema enviado al LLM como definición de rol para el agente de IA Kanban. Admite marcador de posición: {userContext} — se inyecta en tiempo de ejecución con el nombre del usuario actual, los roles, los tableros que posee y el nombre/ID del tablero activo. Admite {currentDateTime} para la hora UTC actual.</value>
   </data>
   <data name="The x-api-key token for authenticating with the Anthropic API Endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
     <value>El token x-api-key para autenticarse con el extremo de la API de Anthropic. Déjelo vacío si el extremo no requiere autenticación.</value>

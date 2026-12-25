@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,9 +21,9 @@
     <value>請輸入 UTC 時間。</value>
   </data>
   <data name="This local time does not exist because the clocks change. Choose another time." xml:space="preserve">
-    <value>此本地時間因時鐘調整而唔存在，請選擇其他時間。</value>
+    <value>此本地時間因夏令時間調整而不存在，請選擇其他時間。</value>
   </data>
-  <data name="Times are in your device&apos;s time zone." xml:space="preserve">
+  <data name="Times are in your device's time zone." xml:space="preserve">
     <value>時間為你裝置的時區。</value>
   </data>
 

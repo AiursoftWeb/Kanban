@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,10 +21,10 @@
     <value>所有看板</value>
   </data>
   <data name="Applying all approved actions…" xml:space="preserve">
-    <value>正在套用所有已核准嘅操作…</value>
+    <value>正在套用所有已核准的操作…</value>
   </data>
   <data name="Applying approved action…" xml:space="preserve">
-    <value>正在套用已核准嘅操作…</value>
+    <value>正在套用已核准的操作…</value>
   </data>
   <data name="Approve" xml:space="preserve">
     <value>批准</value>
@@ -40,7 +39,7 @@
     <value>查詢此看板或管理卡片…</value>
   </data>
   <data name="Ask about this card or manage tasks on this board…" xml:space="preserve">
-    <value>查詢呢張卡片或管理呢個看板嘅任務…</value>
+    <value>查詢此卡片或管理此看板的任務…</value>
   </data>
   <data name="Ask across your boards or manage tasks…" xml:space="preserve">
     <value>向所有看板提問或管理任務…</value>
@@ -97,13 +96,13 @@
     <value>我可以查詢優先級及逾期任務、建立或移動卡片、整理分類，或從 .xlsx 檔案匯入任務——所有寫入操作均會等待您確認後才執行。</value>
   </data>
   <data name="I can search your tasks across all accessible boards, summarize weekly progress, or batch-create cards from an .xlsx spreadsheet." xml:space="preserve">
-    <value>我可以喺所有你可存取嘅看板中搜尋任務、總結每週進度，或者由 .xlsx 試算表批量建立卡片。</value>
+    <value>我可以在您所有可存取的看板中搜尋任務、總結每週進度，或從 .xlsx 試算表批次建立卡片。</value>
   </data>
   <data name="Kanban Assistant" xml:space="preserve">
     <value>看板助手</value>
   </data>
   <data name="List my current tasks sorted by priority" xml:space="preserve">
-    <value>按優先順序列出我目前嘅任務</value>
+    <value>按優先順序列出我目前的任務</value>
   </data>
   <data name="List unassigned cards on this board" xml:space="preserve">
     <value>列出此看板中未分配的卡片</value>
@@ -175,16 +174,16 @@
     <value>已停止生成。</value>
   </data>
   <data name="Stopping the current turn…" xml:space="preserve">
-    <value>正在停止目前嘅回合…</value>
+    <value>正在停止目前的回合…</value>
   </data>
   <data name="Summarize the current progress of this board" xml:space="preserve">
-    <value>總結呢個板嘅目前進度</value>
+    <value>總結此看板的目前進度</value>
   </data>
   <data name="Summarize the tasks I completed this week" xml:space="preserve">
-    <value>總結我本週完成嘅任務</value>
+    <value>總結我本週完成的任務</value>
   </data>
   <data name="Summarize this card and check related tasks on this board" xml:space="preserve">
-    <value>總結呢張卡並檢查呢個板上面相關嘅任務</value>
+    <value>總結此卡片並檢查此看板上相關的任務</value>
   </data>
   <data name="The request could not be completed. Please try again." xml:space="preserve">
     <value>請求無法完成。請再試一次。</value>

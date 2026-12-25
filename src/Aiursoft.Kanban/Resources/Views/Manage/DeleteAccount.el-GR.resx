@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -46,7 +45,7 @@
     <value>Αυτή η ενέργεια θα διαγράψει οριστικά το προφίλ σας και θα αφαιρεθείτε από όλα τα κοινά πίνακες. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</value>
   </data>
   <data name="To prevent disrupting your team members, you must first manually delete these boards or transfer their ownership before you can delete your account." xml:space="preserve">
-    <value>Για να αποφύγετε την ενοχλήmentation των μελών της ομάδας σας, πρέπει πρώτα να διαγράψετε χειροκίνητα αυτά τα πίνακες ή να μεταφέρετε την ιδιοκτησία τους πριν μπορέσετε να διαγράψετε τον λογαριασμό σας.</value>
+    <value>Για να αποφύγετε την αναστάτωση των μελών της ομάδας σας, πρέπει πρώτα να διαγράψετε χειροκίνητα αυτούς τους πίνακες ή να μεταφέρετε την ιδιοκτησία τους προτού μπορέσετε να διαγράψετε τον λογαριασμό σας.</value>
   </data>
   <data name="Yes, delete my account" xml:space="preserve">
     <value>Ναι, διαγράψτε τον λογαριασμό μου</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -31,7 +30,7 @@
     <value>允許在「所有看板」管理頁面中瀏覽、重新命名及永久刪除任何看板。</value>
   </data>
   <data name="Allows managing sharing and visibility settings for any board." xml:space="preserve">
-    <value>允許管理任何板塊的分享和可見性設定。</value>
+    <value>允許管理任何看板的共享及可見性設定。</value>
   </data>
   <data name="Allows manually editing actual card start and end times on editable boards." xml:space="preserve">
     <value>允許在可編輯的看板上手動編輯卡片的實際開始及結束時間。</value>
@@ -52,7 +51,7 @@
     <value>允許查看及管理所有用戶的每日計劃和總結。</value>
   </data>
   <data name="Allows viewing and managing weekly reports for all users." xml:space="preserve">
-    <value>允許查看所有用戶的每週報告及管理。</value>
+    <value>允許查看及管理所有用戶的每週報告。</value>
   </data>
   <data name="Allows viewing and modifying global application settings." xml:space="preserve">
     <value>容許檢視及修改應用程式的全域設定。</value>
@@ -97,19 +96,19 @@
     <value>編輯用戶資料</value>
   </data>
   <data name="Grants permission to create new roles." xml:space="preserve">
-    <value>授予創建新角色嘅權限。</value>
+    <value>授予建立新角色的權限。</value>
   </data>
   <data name="Grants permission to create new user accounts." xml:space="preserve">
     <value>授予建立新用戶帳戶的權限。</value>
   </data>
   <data name="Grants permission to restart the application instance. May cause availability interruptions but all settings and cache will be reloaded." xml:space="preserve">
-    <value>授予重啟應用程式實例嘅權限。可能會導致服務中斷，但所有設定同快取將會重新載入。</value>
+    <value>授予重啟應用程式實例的權限。可能會導致服務中斷，但所有設定及快取將會重新載入。</value>
   </data>
   <data name="Manage Any Board" xml:space="preserve">
     <value>管理任何看板</value>
   </data>
   <data name="Manage Any Board Share" xml:space="preserve">
-    <value>管理任何版面共享</value>
+    <value>管理任何看板共享</value>
   </data>
   <data name="Manage Any Daily Report" xml:space="preserve">
     <value>管理所有日報</value>

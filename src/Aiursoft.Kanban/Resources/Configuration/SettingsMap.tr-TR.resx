@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>Markanın ana sayfasına bağlantı</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -55,7 +54,7 @@
     <value>Arka Plan Görevi AI Modeli</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>Marka Ana Sayfa URL&apos;si</value>
+    <value>Marka Ana Sayfa URL'si</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Marka Adı</value>
@@ -94,10 +93,10 @@
     <value>ICP Numarası</value>
   </data>
   <data name="Maximum number of query embeddings to cache in the database. Defaults to 2000." xml:space="preserve">
-    <value>Veritabanında önbelleğe alınacak maksimum sorgu gömme sayısı. Varsayılan olarak 2000&apos;dir.</value>
+    <value>Veritabanında önbelleğe alınacak maksimum sorgu gömme sayısı. Varsayılan olarak 2000'dir.</value>
   </data>
   <data name="Optional Bearer token for authenticating with the embedding API." xml:space="preserve">
-    <value>Gömme API&apos;si ile kimlik doğrulama için isteğe bağlı Bearer belirteci.</value>
+    <value>Gömme API'si ile kimlik doğrulama için isteğe bağlı Bearer belirteci.</value>
   </data>
   <data name="Planned Start Time Advance Days" xml:space="preserve">
     <value>Planlanan Başlangıç Zamanı İleri Gün Sayısı</value>
@@ -115,7 +114,7 @@
     <value>Çin ana karasında kullanıcılar için ICP lisans numarası. Gizlemek için boş bırakın.</value>
   </data>
   <data name="The LLM model name used for Kanban background tasks (daily planning, daily summary, and weekly report generation), e.g. aiursoft-localization:latest. Leave empty to fall back to the Chat AI Model above." xml:space="preserve">
-    <value>Kanban arka plan görevleri (günlük planlama, günlük özet ve haftalık rapor oluşturma) için kullanılan LLM model adı, örn. aiursoft-localization:latest. Yukarıdaki Sohbet AI Modeli&apos;ne geri dönebilmek için boş bırakın.</value>
+    <value>Kanban arka plan görevleri (günlük planlama, günlük özet ve haftalık rapor oluşturma) için kullanılan LLM model adı, örn. aiursoft-localization:latest. Yukarıdaki Sohbet AI Modeli'ne geri dönebilmek için boş bırakın.</value>
   </data>
   <data name="The LLM model name used for direct user chat with the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
     <value>Kanban AI ajanıyla doğrudan kullanıcı sohbeti için kullanılan LLM model adı, örn. aiursoft-instruct:latest, claude-sonnet-4-5 veya deepseek-chat. Yukarıdaki Anthropic API Uç noktasında kullanılabilir olmalıdır.</value>
@@ -124,13 +123,13 @@
     <value>Kanban AI ajanı için kullanılan LLM model adı, örn. aiursoft-instruct:latest, claude-sonnet-4-5 veya deepseek-chat. Yukarıdaki Anthropic API Uç Noktasında bulunması gerekir.</value>
   </data>
   <data name="The base URL of the embedding API (e.g. Ollama). Must not include path, e.g. http://localhost:11434. Leave empty to disable." xml:space="preserve">
-    <value>Gömme API&apos;sinin temel URL&apos;si (ör. Ollama). Yol içermemelidir, örn. http://localhost:11434. Devre dışı bırakmak için boş bırakın.</value>
+    <value>Gömme API'sinin temel URL'si (ör. Ollama). Yol içermemelidir, örn. http://localhost:11434. Devre dışı bırakmak için boş bırakın.</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
-    <value>Footer&apos;da gösterilen marka adı.</value>
+    <value>Footer'da gösterilen marka adı.</value>
   </data>
   <data name="The logo of the project displayed in the navbar and footer. Support jpg, png, svg." xml:space="preserve">
-    <value>Projenin logosu navbar ve footer&apos;da gösterilir. jpg, png, svg desteklenir.</value>
+    <value>Projenin logosu navbar ve footer'da gösterilir. jpg, png, svg desteklenir.</value>
   </data>
   <data name="The model name used for embeddings, e.g. bge-m3:latest. Requires dimensions to match the float32 array serialization (1024 for bge-m3)." xml:space="preserve">
     <value>Gömüntüler için kullanılan model adı, örn. bge-m3:latest. float32 dizi serileştirmesiyle boyutların eşleşmesini gerektirir (bge-m3 için 1024).</value>
@@ -138,8 +137,8 @@
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Frontende görüntülenen proje adı.</value>
   </data>
-  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user&apos;s name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
-    <value>LLM&apos;ye Kanban AI ajanı için rol tanımı olarak gönderilen sistem prompt&apos;u. Yer tutucuyu destekler: {{userContext}} — çalışma zamanında mevcut kullanıcının adı, rolleri, sahip olduğu panolar ve aktif pano adı/ID&apos;si ile enjekte edilir. Mevcut UTC saati için {{currentDateTime}}&apos;i destekler.</value>
+  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user's name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
+    <value>LLM'ye Kanban AI ajanı için rol tanımı olarak gönderilen sistem prompt'u. Yer tutucuyu destekler: {userContext} — çalışma zamanında mevcut kullanıcının adı, rolleri, sahip olduğu panolar ve aktif pano adı/ID'si ile enjekte edilir. Mevcut UTC saati için {currentDateTime}'i destekler.</value>
   </data>
   <data name="The x-api-key token for authenticating with the Anthropic API Endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
     <value>Anthropic API Uç noktasıyla kimlik doğrulama için x-api-key belirteci. Uç nokta kimlik doğrulamayı gerektirmiyorsa boş bırakın.</value>

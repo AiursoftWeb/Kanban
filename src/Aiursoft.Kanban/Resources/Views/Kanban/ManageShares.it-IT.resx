@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -22,7 +21,7 @@
     <value>(Nessuno - usa il ruolo sottostante)</value>
   </data>
   <data name="(None - use user above)" xml:space="preserve">
-    <value>(Nessuno - usa l&apos;utente sopra)</value>
+    <value>(Nessuno - usa l'utente sopra)</value>
   </data>
   <data name="About access" xml:space="preserve">
     <value>Informazioni sull’accesso</value>
@@ -49,7 +48,7 @@
     <value>Chiunque abbia il link può visualizzare questa bacheca.</value>
   </data>
   <data name="Anyone with the link can view without signing in." xml:space="preserve">
-    <value>Chiunque disponga del link può visualizzare il contenuto senza effettuare l&apos;accesso.</value>
+    <value>Chiunque disponga del link può visualizzare il contenuto senza effettuare l'accesso.</value>
   </data>
   <data name="Anyone — view only" xml:space="preserve">
     <value>Chiunque — solo visualizzazione</value>
@@ -112,7 +111,7 @@
     <value>Nessun utente o ruolo aggiunto.</value>
   </data>
   <data name="Not saved. The link above still uses the current access setting." xml:space="preserve">
-    <value>Non salvato. Il link sopra continua a utilizzare l&apos;impostazione di accesso corrente.</value>
+    <value>Non salvato. Il link sopra continua a utilizzare l'impostazione di accesso corrente.</value>
   </data>
   <data name="Only authorized people can access." xml:space="preserve">
     <value>Solo le persone autorizzate possono accedere.</value>
@@ -214,7 +213,7 @@
     <value>Chi può utilizzare il link?</value>
   </data>
   <data name="{0} and {1} other user" xml:space="preserve">
-    <value>{0} e un altro utente</value>
+    <value>{0} e {1} altro utente</value>
   </data>
   <data name="{0} and {1} other users" xml:space="preserve">
     <value>{0} e altri {1} utenti</value>

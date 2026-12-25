@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,8 +17,8 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
-    <value>Le lien vers la page d&apos;accueil de la marque.</value>
+      <data name=" The link to the brand's home page." xml:space="preserve">
+    <value>Le lien vers la page d'accueil de la marque.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
     <value>Un choix factice à des fins de test.</value>
@@ -28,34 +27,34 @@
     <value>Un nombre fictif à des fins de test.</value>
   </data>
   <data name="AI Model" xml:space="preserve">
-    <value>Modèle d&apos;IA</value>
+    <value>Modèle d'IA</value>
   </data>
   <data name="Agent System Prompt" xml:space="preserve">
-    <value>Invite système de l&apos;agent</value>
+    <value>Invite système de l'agent</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>Autoriser l&apos;utilisateur à modifier son surnom</value>
+    <value>Autoriser l'utilisateur à modifier son surnom</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>Autoriser les utilisateurs à modifier leur surnom sur la page de gestion du profil.</value>
   </data>
   <data name="Anthropic API Endpoint" xml:space="preserve">
-    <value>Point de terminaison de l&apos;API Anthropic</value>
+    <value>Point de terminaison de l'API Anthropic</value>
   </data>
   <data name="Anthropic API Token" xml:space="preserve">
     <value>Clé API Anthropic</value>
   </data>
   <data name="Auto Set Due Date" xml:space="preserve">
-    <value>Définir automatiquement la date d&apos;échéance</value>
+    <value>Définir automatiquement la date d'échéance</value>
   </data>
   <data name="Auto Set Planned Start Time" xml:space="preserve">
-    <value>Définir automatiquement l&apos;heure de début planifiée</value>
+    <value>Définir automatiquement l'heure de début planifiée</value>
   </data>
   <data name="Background Task AI Model" xml:space="preserve">
     <value>Modèle IA pour tâches en arrière-plan</value>
   </data>
   <data name="Brand Home URL" xml:space="preserve">
-    <value>URL de la page d&apos;accueil de la marque</value>
+    <value>URL de la page d'accueil de la marque</value>
   </data>
   <data name="Brand Name" xml:space="preserve">
     <value>Nom de marque</value>
@@ -64,7 +63,7 @@
     <value>Modèle IA de chat</value>
   </data>
   <data name="Due Date Advance Days" xml:space="preserve">
-    <value>Jours d&apos;avance de l&apos;échéance</value>
+    <value>Jours d'avance de l'échéance</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>Choix fictif</value>
@@ -73,34 +72,34 @@
     <value>Numéro fictif</value>
   </data>
   <data name="Embedding API Endpoint" xml:space="preserve">
-    <value>Point de terminaison de l&apos;API d&apos;intégration</value>
+    <value>Point de terminaison de l'API d'intégration</value>
   </data>
   <data name="Embedding API Token" xml:space="preserve">
-    <value>Jeton d&apos;API d&apos;incorporation</value>
+    <value>Jeton d'API d'incorporation</value>
   </data>
   <data name="Embedding Model Name" xml:space="preserve">
-    <value>Nom du modèle d&apos;embedding</value>
+    <value>Nom du modèle d'embedding</value>
   </data>
   <data name="Embedding Query Cache Limit" xml:space="preserve">
-    <value>Limite de la mise en cache des requêtes d&apos;embedding</value>
+    <value>Limite de la mise en cache des requêtes d'embedding</value>
   </data>
   <data name="Enable Embedding-based Search" xml:space="preserve">
     <value>Activer la recherche par intégration</value>
   </data>
   <data name="Enable semantic vector search powered by an embedding model. Fallbacks to plain text search if disabled or unavailable." xml:space="preserve">
-    <value>Activez la recherche vectorielle sémantique alimentée par un modèle d&apos;embedding. Reviendra à une recherche textuelle simple si désactivé ou indisponible.</value>
+    <value>Activez la recherche vectorielle sémantique alimentée par un modèle d'embedding. Reviendra à une recherche textuelle simple si désactivé ou indisponible.</value>
   </data>
   <data name="ICP Number" xml:space="preserve">
     <value>Numéro ICP</value>
   </data>
   <data name="Maximum number of query embeddings to cache in the database. Defaults to 2000." xml:space="preserve">
-    <value>Nombre maximal d&apos;incrustations de requête à mettre en cache dans la base de données. La valeur par défaut est 2000.</value>
+    <value>Nombre maximal d'incrustations de requête à mettre en cache dans la base de données. La valeur par défaut est 2000.</value>
   </data>
   <data name="Optional Bearer token for authenticating with the embedding API." xml:space="preserve">
-    <value>Jeton Bearer facultatif pour l&apos;authentification auprès de l&apos;API d&apos;embedding.</value>
+    <value>Jeton Bearer facultatif pour l'authentification auprès de l'API d'embedding.</value>
   </data>
   <data name="Planned Start Time Advance Days" xml:space="preserve">
-    <value>Jours d&apos;avance du temps de démarrage planifié</value>
+    <value>Jours d'avance du temps de démarrage planifié</value>
   </data>
   <data name="Project Logo" xml:space="preserve">
     <value>Logo du projet</value>
@@ -109,7 +108,7 @@
     <value>Nom du projet</value>
   </data>
   <data name="The Anthropic Messages API endpoint used by the Kanban AI agent. Must be the full URL including /v1/messages, e.g. https://ollama.example.com/v1/messages. Leave empty to disable the AI agent." xml:space="preserve">
-    <value>Le point de terminaison de l&apos;API Messages Anthropic utilisé par l&apos;agent IA Kanban. Doit être l&apos;URL complète incluant /v1/messages, par ex. https://ollama.example.com/v1/messages. Laissez vide pour désactiver l&apos;agent IA.</value>
+    <value>Le point de terminaison de l'API Messages Anthropic utilisé par l'agent IA Kanban. Doit être l'URL complète incluant /v1/messages, par ex. https://ollama.example.com/v1/messages. Laissez vide pour désactiver l'agent IA.</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>Le numéro de licence ICP pour les utilisateurs du continent chinois. Laissez vide pour masquer.</value>
@@ -118,13 +117,13 @@
     <value>Nom du modèle LLM utilisé pour les tâches en arrière-plan de Kanban (planification quotidienne, résumé quotidien et génération du rapport hebdomadaire), par ex. aiursoft-localization:latest. Laisser vide pour utiliser le modèle IA de chat ci-dessus.</value>
   </data>
   <data name="The LLM model name used for direct user chat with the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
-    <value>Nom du modèle LLM utilisé pour la discussion directe avec l&apos;agent IA Kanban, par ex. aiursoft-instruct:latest, claude-sonnet-4-5 ou deepseek-chat. Doit être disponible sur le point de terminaison API Anthropic ci-dessus.</value>
+    <value>Nom du modèle LLM utilisé pour la discussion directe avec l'agent IA Kanban, par ex. aiursoft-instruct:latest, claude-sonnet-4-5 ou deepseek-chat. Doit être disponible sur le point de terminaison API Anthropic ci-dessus.</value>
   </data>
   <data name="The LLM model name used for the Kanban AI agent, e.g. aiursoft-instruct:latest, claude-sonnet-4-5, or deepseek-chat. Must be available at the Anthropic API Endpoint above." xml:space="preserve">
-    <value>Le nom du modèle LLM utilisé pour l&apos;agent IA Kanban, par ex. aiursoft-instruct:latest, claude-sonnet-4-5 ou deepseek-chat. Doit être disponible au point de terminaison API Anthropic ci-dessus.</value>
+    <value>Le nom du modèle LLM utilisé pour l'agent IA Kanban, par ex. aiursoft-instruct:latest, claude-sonnet-4-5 ou deepseek-chat. Doit être disponible au point de terminaison API Anthropic ci-dessus.</value>
   </data>
   <data name="The base URL of the embedding API (e.g. Ollama). Must not include path, e.g. http://localhost:11434. Leave empty to disable." xml:space="preserve">
-    <value>L&apos;URL de base de l&apos;API d&apos;intégration (par ex. Ollama). Ne doit pas inclure de chemin, par ex. http://localhost:11434. Laissez vide pour désactiver.</value>
+    <value>L'URL de base de l'API d'intégration (par ex. Ollama). Ne doit pas inclure de chemin, par ex. http://localhost:11434. Laissez vide pour désactiver.</value>
   </data>
   <data name="The brand name displayed in the footer." xml:space="preserve">
     <value>Le nom de la marque affiché dans le pied de page.</value>
@@ -136,25 +135,25 @@
     <value>Nom du modèle utilisé pour les embeddings, par ex. bge-m3:latest. Les dimensions doivent correspondre à la sérialisation du tableau float32 (1024 pour bge-m3).</value>
   </data>
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
-    <value>Le nom du projet affiché dans l&apos;interface utilisateur.</value>
+    <value>Le nom du projet affiché dans l'interface utilisateur.</value>
   </data>
-  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user&apos;s name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
-    <value>Le prompt système envoyé au LLM en tant que définition du rôle pour l&apos;agent Kanban IA. Prend en charge le placeholder : {{userContext}} — injecté au moment de l&apos;exécution avec le nom, les rôles, les tableaux possédés et le nom/l&apos;ID du tableau actif de l&apos;utilisateur actuel. Prend en charge {{currentDateTime}} pour l&apos;heure UTC actuelle.</value>
+  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user's name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
+    <value>Le prompt système envoyé au LLM en tant que définition du rôle pour l'agent Kanban IA. Prend en charge le placeholder : {userContext} — injecté au moment de l'exécution avec le nom, les rôles, les tableaux possédés et le nom/l'ID du tableau actif de l'utilisateur actuel. Prend en charge {currentDateTime} pour l'heure UTC actuelle.</value>
   </data>
   <data name="The x-api-key token for authenticating with the Anthropic API Endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
-    <value>Le jeton x-api-key utilisé pour l&apos;authentification auprès du point de terminaison de l&apos;API Anthropic. Laissez ce champ vide si le point de terminaison ne nécessite pas d&apos;authentification.</value>
+    <value>Le jeton x-api-key utilisé pour l'authentification auprès du point de terminaison de l'API Anthropic. Laissez ce champ vide si le point de terminaison ne nécessite pas d'authentification.</value>
   </data>
   <data name="When auto-setting a due date, the number of days after card creation when the card will be due." xml:space="preserve">
-    <value>Lors de la configuration automatique d&apos;une date d&apos;échéance, le nombre de jours après la création de la carte à la date de laquelle la carte sera échue.</value>
+    <value>Lors de la configuration automatique d'une date d'échéance, le nombre de jours après la création de la carte à la date de laquelle la carte sera échue.</value>
   </data>
   <data name="When auto-setting planned start time, the number of days to advance before the due date." xml:space="preserve">
-    <value>When auto-setting planned start time, the number of days to advance before the due date.</value>
+    <value>Lors de la définition automatique de l'heure de début planifiée, nombre de jours d'avance avant la date d'échéance.</value>
   </data>
   <data name="When enabled, cards with a due date but no planned start time will automatically have their planned start time set based on the advance days setting." xml:space="preserve">
-    <value>Lorsqu&apos;elle est activée, les cartes avec une date d&apos;échéance mais sans heure de début planifiée se voient attribuer automatiquement une heure de début planifiée en fonction du paramètre de jours d&apos;avance.</value>
+    <value>Lorsqu'elle est activée, les cartes avec une date d'échéance mais sans heure de début planifiée se voient attribuer automatiquement une heure de début planifiée en fonction du paramètre de jours d'avance.</value>
   </data>
   <data name="When enabled, new cards without a due date will automatically be due after the configured number of days." xml:space="preserve">
-    <value>Lorsqu&apos;elle est activée, les nouvelles cartes sans date d&apos;échéance seront automatiquement échues après le nombre de jours configuré.</value>
+    <value>Lorsqu'elle est activée, les nouvelles cartes sans date d'échéance seront automatiquement échues après le nombre de jours configuré.</value>
   </data>
 
 </root>

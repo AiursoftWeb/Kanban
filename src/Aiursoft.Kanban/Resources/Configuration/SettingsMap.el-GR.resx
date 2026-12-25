@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>Ο σύνδεσμος προς την αρχική σελίδα της εταιρείας.</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -138,8 +137,8 @@
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>Το όνομα του έργου που εμφανίζεται στον προβολέα</value>
   </data>
-  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user&apos;s name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
-    <value>Το σύστημα prompt που αποστέλλεται στο LLM ως ορισμός ρόλου για τον AI πράκτορα Kanban. Υποστηρίζει τοποθετητή: {{userContext}} — παρεμβάλλεται κατά τη λειτουργία με το όνομα του τρέχοντος χρήστη, τους ρόλους, τις ιδιόκτητες επιτροπές και το όνομα/ID της ενεργής επιτροπής. Υποστηρίζει το {{currentDateTime}} για την τρέχουσα ώρα UTC.</value>
+  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user's name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
+    <value>Η προτροπή συστήματος που αποστέλλεται στο LLM ως ορισμός ρόλου για τον πράκτορα Kanban AI. Υποστηρίζει το {userContext} — εισάγεται κατά την εκτέλεση με το όνομα, τους ρόλους, τους ιδιόκτητους πίνακες και το όνομα/ID του ενεργού πίνακα. Υποστηρίζει το {currentDateTime} για την τρέχουσα ώρα UTC.</value>
   </data>
   <data name="The x-api-key token for authenticating with the Anthropic API Endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
     <value>Το token x-api-key για την αυθεντικοποίηση με το Anthropic API Endpoint. Αφήστε κενό εάν το endpoint δεν απαιτεί αυθεντικοποίηση.</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -169,10 +168,7 @@
     <value>Izbriši kategoriju</value>
   </data>
   <data name="Delete category &quot;{0}&quot;? Only empty categories can be deleted." xml:space="preserve">
-    <value>Brisati kategoriju &quot;{0}&quot;? Samo prazne kategorije se mogu obrisati.</value>
-  </data>
-  <data name="Delete comment" xml:space="preserve">
-    <value>Obriši komentar</value>
+    <value>Brisati kategoriju "{0}"? Samo prazne kategorije se mogu obrisati.</value>
   </data>
   <data name="Description" xml:space="preserve">
     <value>Opis</value>
@@ -287,9 +283,6 @@
   </data>
   <data name="Months" xml:space="preserve">
     <value>Mjeseci</value>
-  </data>
-  <data name="Move card" xml:space="preserve">
-    <value>Pomakni karticu</value>
   </data>
   <data name="My Board" xml:space="preserve">
     <value>Moja ploča</value>
@@ -460,7 +453,7 @@
     <value>Godine</value>
   </data>
   <data name="You are changing the category of &quot;{0}&quot; from &quot;{1}&quot; to &quot;{2}&quot;. Continue?" xml:space="preserve">
-    <value>Mijenjate kategoriju za &quot;{0}&quot; iz &quot;{1}&quot; u &quot;{2}&quot;. Nastaviti?</value>
+    <value>Mijenjate kategoriju za "{0}" iz "{1}" u "{2}". Nastaviti?</value>
   </data>
   <data name="You can drag images here or paste from clipboard." xml:space="preserve">
     <value>Možete povući slike ovdje ili zalijepiti iz međuspremnika.</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value> - planned end ascending.</value>
   </data>
   <data name=" - planned end descending." xml:space="preserve">
-    <value> - planned end descending.</value>
+    <value> – geplantes Ende absteigend.</value>
   </data>
   <data name=" - planned start ascending." xml:space="preserve">
     <value> - planned start ascending.</value>
@@ -61,16 +60,16 @@
     <value> - urgency descending.</value>
   </data>
   <data name="Actual End (newest first)" xml:space="preserve">
-    <value>Actual End (newest first)</value>
+    <value>Tatsächliches Ende (neueste zuerst)</value>
   </data>
   <data name="Actual End (oldest first)" xml:space="preserve">
-    <value>Actual End (oldest first)</value>
+    <value>Tatsächliches Ende (älteste zuerst)</value>
   </data>
   <data name="Actual Start (newest first)" xml:space="preserve">
-    <value>Actual Start (newest first)</value>
+    <value>Tatsächlicher Start (neueste zuerst)</value>
   </data>
   <data name="Actual Start (oldest first)" xml:space="preserve">
-    <value>Actual Start (oldest first)</value>
+    <value>Tatsächlicher Start (älteste zuerst)</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Alle</value>
@@ -97,7 +96,7 @@
     <value>Alles, was diesem Benutzer zugewiesen ist</value>
   </data>
   <data name="Everything assigned to you" xml:space="preserve">
-    <value>Alles, was dir zugewiesen wurde</value>
+    <value>Alles, was Ihnen zugewiesen wurde</value>
   </data>
   <data name="High" xml:space="preserve">
     <value>High</value>
@@ -130,25 +129,25 @@
     <value>Nicht begonnen</value>
   </data>
   <data name="Planned End (newest first)" xml:space="preserve">
-    <value>Planned End (newest first)</value>
+    <value>Geplantes Ende (neueste zuerst)</value>
   </data>
   <data name="Planned End (oldest first)" xml:space="preserve">
-    <value>Planned End (oldest first)</value>
+    <value>Geplantes Ende (älteste zuerst)</value>
   </data>
   <data name="Planned Start (newest first)" xml:space="preserve">
-    <value>Planned Start (newest first)</value>
+    <value>Geplanter Start (neueste zuerst)</value>
   </data>
   <data name="Planned Start (oldest first)" xml:space="preserve">
-    <value>Planned Start (oldest first)</value>
+    <value>Geplanter Start (älteste zuerst)</value>
   </data>
   <data name="Planned start:" xml:space="preserve">
     <value>Geplante Start:</value>
   </data>
   <data name="Priority (high to low)" xml:space="preserve">
-    <value>Priority (high to low)</value>
+    <value>Priorität (hoch nach niedrig)</value>
   </data>
   <data name="Priority (low to high)" xml:space="preserve">
-    <value>Priority (low to high)</value>
+    <value>Priorität (niedrig nach hoch)</value>
   </data>
   <data name="Return to my tasks" xml:space="preserve">
     <value>Zu meinen Aufgaben zurückkehren</value>
@@ -157,10 +156,10 @@
     <value>Sortieren</value>
   </data>
   <data name="Title (A → Z)" xml:space="preserve">
-    <value>Title (A → Z)</value>
+    <value>Titel (A → Z)</value>
   </data>
   <data name="Title (Z → A)" xml:space="preserve">
-    <value>Title (Z → A)</value>
+    <value>Titel (Z → A)</value>
   </data>
   <data name="Try switching the status tab or adjusting your label filters." xml:space="preserve">
     <value>Versuchen Sie, den Status-Tab zu wechseln oder Ihre Etikettenfilter anzupassen.</value>

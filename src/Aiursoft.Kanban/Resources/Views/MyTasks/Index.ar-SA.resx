@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value> - planned end ascending.</value>
   </data>
   <data name=" - planned end descending." xml:space="preserve">
-    <value> - planned end descending.</value>
+    <value> — حسب النهاية المخططة تنازليًا.</value>
   </data>
   <data name=" - planned start ascending." xml:space="preserve">
     <value> - planned start ascending.</value>
@@ -61,16 +60,16 @@
     <value> - urgency descending.</value>
   </data>
   <data name="Actual End (newest first)" xml:space="preserve">
-    <value>Actual End (newest first)</value>
+    <value>النهاية الفعلية (الأحدث أولًا)</value>
   </data>
   <data name="Actual End (oldest first)" xml:space="preserve">
-    <value>Actual End (oldest first)</value>
+    <value>النهاية الفعلية (الأقدم أولًا)</value>
   </data>
   <data name="Actual Start (newest first)" xml:space="preserve">
-    <value>Actual Start (newest first)</value>
+    <value>البداية الفعلية (الأحدث أولًا)</value>
   </data>
   <data name="Actual Start (oldest first)" xml:space="preserve">
-    <value>Actual Start (oldest first)</value>
+    <value>البداية الفعلية (الأقدم أولًا)</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>الكل</value>
@@ -130,25 +129,25 @@
     <value>لم يبدأ</value>
   </data>
   <data name="Planned End (newest first)" xml:space="preserve">
-    <value>Planned End (newest first)</value>
+    <value>النهاية المخططة (الأحدث أولًا)</value>
   </data>
   <data name="Planned End (oldest first)" xml:space="preserve">
-    <value>Planned End (oldest first)</value>
+    <value>النهاية المخططة (الأقدم أولًا)</value>
   </data>
   <data name="Planned Start (newest first)" xml:space="preserve">
-    <value>Planned Start (newest first)</value>
+    <value>البداية المخططة (الأحدث أولًا)</value>
   </data>
   <data name="Planned Start (oldest first)" xml:space="preserve">
-    <value>Planned Start (oldest first)</value>
+    <value>البداية المخططة (الأقدم أولًا)</value>
   </data>
   <data name="Planned start:" xml:space="preserve">
     <value>بدء مخطط:</value>
   </data>
   <data name="Priority (high to low)" xml:space="preserve">
-    <value>Priority (high to low)</value>
+    <value>الأولوية (من الأعلى إلى الأقل)</value>
   </data>
   <data name="Priority (low to high)" xml:space="preserve">
-    <value>Priority (low to high)</value>
+    <value>الأولوية (من الأقل إلى الأعلى)</value>
   </data>
   <data name="Return to my tasks" xml:space="preserve">
     <value>العودة إلى مهامي</value>
@@ -157,10 +156,10 @@
     <value>ترتيب</value>
   </data>
   <data name="Title (A → Z)" xml:space="preserve">
-    <value>Title (A → Z)</value>
+    <value>العنوان (A → Z)</value>
   </data>
   <data name="Title (Z → A)" xml:space="preserve">
-    <value>Title (Z → A)</value>
+    <value>العنوان (Z → A)</value>
   </data>
   <data name="Try switching the status tab or adjusting your label filters." xml:space="preserve">
     <value>يمكنك محاولة التبديل إلى علامة تبويب الحالة أو تعديل عوامل تصفية التسميات الخاصة بك.</value>

@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -40,7 +39,7 @@
     <value>कैंबन एआई सहायक</value>
   </data>
   <data name="New session" xml:space="preserve">
-    <value>नई सत्र</value>
+    <value>नया सत्र</value>
   </data>
   <data name="No conversations yet" xml:space="preserve">
     <value>अभी तक कोई संवाद नहीं</value>
@@ -51,7 +50,7 @@
   <data name="Select a board above to enable board-aware tools like creating cards, moving items, and managing columns." xml:space="preserve">
     <value>कार्ड बनाने, आइटम हिलाने और कॉलम प्रबंधित करने जैसी बोर्ड-अनुकूल उपकरणों को सक्षम करने के लिए ऊपर एक बोर्ड चुनें।</value>
   </data>
-  <data name="You don&apos;t have any boards yet. Create one on the Kanban page first." xml:space="preserve">
+  <data name="You don't have any boards yet. Create one on the Kanban page first." xml:space="preserve">
     <value>अभी तक आपके पास कोई बोर्ड नहीं है। सबसे पहले कानबन पेज पर एक बनाएं।</value>
   </data>
   <data name="— Select a board —" xml:space="preserve">

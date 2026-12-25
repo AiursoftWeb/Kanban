@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -70,7 +69,7 @@
     <value>Доступ предоставлен</value>
   </data>
   <data name="Shared with Me" xml:space="preserve">
-    <value>Поделиться со мной</value>
+    <value>Доступные мне</value>
   </data>
   <data name="Unassigned" xml:space="preserve">
     <value>Без назначения</value>
@@ -82,7 +81,7 @@
     <value>Просмотр</value>
   </data>
   <data name="When someone shares a board with you or your role, it will appear here." xml:space="preserve">
-    <value>Когда кто-либо поделится со вами доской или вашим назначением, она появится здесь.</value>
+    <value>Когда кто-то поделится доской с вами или вашей ролью, она появится здесь.</value>
   </data>
 
 </root>

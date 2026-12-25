@@ -1,24 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>1.3</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-    </resheader>
-      <data name="?" xml:space="preserve">
+        </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="?" xml:space="preserve">
     <value>?</value>
   </data>
   <data name="Actions" xml:space="preserve">
@@ -190,7 +189,7 @@
     <value>ลบหมวดหมู่</value>
   </data>
   <data name="Delete category &quot;{0}&quot;? Only empty categories can be deleted." xml:space="preserve">
-    <value>ลบหมวดหมู่ &quot;{0}&quot; หรือไม่? สามารถลบได้เฉพาะหมวดหมู่ที่ว่างเท่านั้น</value>
+    <value>ลบหมวดหมู่ "{0}" หรือไม่? สามารถลบได้เฉพาะหมวดหมู่ที่ว่างเท่านั้น</value>
   </data>
   <data name="Delete column" xml:space="preserve">
     <value>ลบคอลัมน์</value>
@@ -274,7 +273,7 @@
     <value>การโหลดเป้าหมายการโอนล้มเหลว</value>
   </data>
   <data name="Failed to move card." xml:space="preserve">
-    <value>ล้มเหลวในการย้ายบัตร</value>
+    <value>ย้ายการ์ดไม่สำเร็จ</value>
   </data>
   <data name="Failed to move card:" xml:space="preserve">
     <value>การย้ายการ์ดล้มเหลว:</value>
@@ -298,7 +297,7 @@
     <value>บันทึกไม่สำเร็จ:</value>
   </data>
   <data name="Failed to transfer card." xml:space="preserve">
-    <value>ไม่สามารถโอนย้ายบัตรได้</value>
+    <value>โอนย้ายการ์ดไม่สำเร็จ</value>
   </data>
   <data name="Failed to transfer card:" xml:space="preserve">
     <value>ไม่สามารถย้ายการ์ดได้:</value>
@@ -382,7 +381,7 @@
     <value>คอลัมน์ถัดไป</value>
   </data>
   <data name="No boards yet" xml:space="preserve">
-    <value>ยังไม่มีกระดานเลยครับ</value>
+    <value>ยังไม่มีบอร์ด</value>
   </data>
   <data name="No cards match the current filters." xml:space="preserve">
     <value>ไม่พบการ์ดที่ตรงกับตัวกรองปัจจุบัน</value>
@@ -439,7 +438,7 @@
     <value>เกิดขึ้นซ้ำ</value>
   </data>
   <data name="Recurring task" xml:space="preserve">
-    <value>งานที่ повторяется</value>
+    <value>งานที่เกิดซ้ำ</value>
   </data>
   <data name="Recurring task has been returned to {0}." xml:space="preserve">
     <value>งานซ้ำได้ถูกส่งกลับไปยัง {0} แล้ว.</value>
@@ -499,7 +498,7 @@
     <value>แชร์</value>
   </data>
   <data name="Start" xml:space="preserve">
-    <value>Start</value>
+    <value>เริ่มต้น</value>
   </data>
   <data name="Status" xml:space="preserve">
     <value>สถานะ</value>
@@ -556,7 +555,7 @@
     <value>เร่งด่วน</value>
   </data>
   <data name="View" xml:space="preserve">
-    <value>มุมมอง</value>
+    <value>ดู</value>
   </data>
   <data name="Week" xml:space="preserve">
     <value>สัปดาห์</value>
@@ -577,10 +576,10 @@
     <value>ปี</value>
   </data>
   <data name="You are changing the category of &quot;{0}&quot; from &quot;{1}&quot; to &quot;{2}&quot;. Continue?" xml:space="preserve">
-    <value>คุณกำลังเปลี่ยนหมวดหมู่ของ &quot;{0}&quot; จาก &quot;{1}&quot; เป็น &quot;{2}&quot; ดำเนินการต่อหรือไม่?</value>
+    <value>คุณกำลังเปลี่ยนหมวดหมู่ของ "{0}" จาก "{1}" เป็น "{2}" ดำเนินการต่อหรือไม่?</value>
   </data>
   <data name="You can drag images here or paste from clipboard." xml:space="preserve">
-    <value>คุณสามารถลากภาพ сюда หรือวางจากคลิปบอร์ดได้</value>
+    <value>คุณสามารถลากภาพมาวางที่นี่ หรือวางจากคลิปบอร์ดได้</value>
   </data>
   <data name="auto" xml:space="preserve">
     <value>อัตโนมัติ</value>
@@ -601,10 +600,9 @@
     <value>เมื่อสักครู่</value>
   </data>
   <data name="m ago" xml:space="preserve">
-    <value>mที่แล้ว</value>
+    <value>นาทีที่แล้ว</value>
   </data>
   <data name="optional" xml:space="preserve">
     <value>ไม่บังคับ</value>
   </data>
-
-</root>
+  </root>

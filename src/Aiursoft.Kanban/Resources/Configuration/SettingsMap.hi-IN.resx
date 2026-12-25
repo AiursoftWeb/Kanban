@@ -1,11 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema id="root">
+        <xs:element name="root" ns1:IsDataSet="true">
 
-<root>
-    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-        <xsd:element name="root" msdata:IsDataSet="true">
-
-        </xsd:element>
-    </xsd:schema>
+        </xs:element>
+    </xs:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -18,7 +17,7 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-      <data name=" The link to the brand&apos;s home page." xml:space="preserve">
+      <data name=" The link to the brand's home page." xml:space="preserve">
     <value>ब्रांड के होम पेज का लिंक</value>
   </data>
   <data name="A dummy choice for testing." xml:space="preserve">
@@ -34,7 +33,7 @@
     <value>एजेंट सिस्टम प्रॉम्प्ट</value>
   </data>
   <data name="Allow User Adjust Nickname" xml:space="preserve">
-    <value>उपयोगकर्ता नाम समायोजित करने की अनुमति दें</value>
+    <value>उपयोगकर्ता को निकनेम बदलने की अनुमति दें</value>
   </data>
   <data name="Allow users to adjust their nickname in the profile management page." xml:space="preserve">
     <value>प्रोफ़ाइल प्रबंधन पृष्ठ पर उपयोगकर्ताओं को अपना निकनेम समायोजित करने की अनुमति दें।</value>
@@ -64,7 +63,7 @@
     <value>चैट AI मॉडल</value>
   </data>
   <data name="Due Date Advance Days" xml:space="preserve">
-    <value>मददारी की अगली तिथि</value>
+    <value>नियत तिथि अग्रिम दिन</value>
   </data>
   <data name="Dummy Choice" xml:space="preserve">
     <value>डमी चयन</value>
@@ -109,7 +108,7 @@
     <value>प्रोजेक्ट नाम</value>
   </data>
   <data name="The Anthropic Messages API endpoint used by the Kanban AI agent. Must be the full URL including /v1/messages, e.g. https://ollama.example.com/v1/messages. Leave empty to disable the AI agent." xml:space="preserve">
-    <value>काबन AI एजेंट द्वारा उपयोग किए जाने वाले Anthropic Messages API अंतर्बिंदु। /v1/messages सहित पूर्ण URL होना आवश्यक है, उदा. https://ollama.example.com/v1/messages। AI एजेंट को निष्क्रिय करने के लिए खाली छोड़ दें।</value>
+    <value>Kanban AI एजेंट द्वारा उपयोग किया जाने वाला Anthropic Messages API एंडपॉइंट। /v1/messages सहित पूर्ण URL होना आवश्यक है, जैसे https://ollama.example.com/v1/messages। AI एजेंट को अक्षम करने के लिए खाली छोड़ दें।</value>
   </data>
   <data name="The ICP license number for China mainland users. Leave empty to hide." xml:space="preserve">
     <value>चीन मुख्यभूमि के उपयोगकर्ताओं के लिए ICP लाइसेंस संख्या। छिपाने के लिए खाली छोड़ दें।</value>
@@ -138,11 +137,11 @@
   <data name="The name of the project displayed in the frontend." xml:space="preserve">
     <value>फ्रंटएंड में प्रदर्शित प्रोजेक्ट का नाम।</value>
   </data>
-  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user&apos;s name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
-    <value>Karbon AI एजेंट के लिए भूमिका परिभाषा के रूप में LLM को भेजी जाने वाली सिस्टम प्रॉम्प्ट। प्लेसहोल्डर का समर्थन करता है: {{userContext}} — रनटाइम पर वर्तमान उपयोगकर्ता के नाम, भूमिकाओं, स्वामित्व वाले बोर्ड और सक्रिय बोर्ड के नाम/ID के साथ इंजेक्ट किया जाता है। वर्तमान UTC समय के लिए {{currentDateTime}} का समर्थन करता है।</value>
+  <data name="The system prompt sent to the LLM as the role definition for the Kanban AI agent. Supports placeholder: {userContext} — injected at runtime with the current user's name, roles, owned boards, and the active board name/ID. Supports {currentDateTime} for the current UTC time." xml:space="preserve">
+    <value>Kanban AI एजेंट की भूमिका परिभाषा के रूप में LLM को भेजा जाने वाला सिस्टम प्रॉम्प्ट। प्लेसहोल्डर समर्थित: {userContext} — रनटाइम पर वर्तमान उपयोगकर्ता का नाम, भूमिकाएँ, स्वामित्व वाले बोर्ड और सक्रिय बोर्ड का नाम/ID। वर्तमान UTC समय के लिए {currentDateTime} समर्थित है।</value>
   </data>
   <data name="The x-api-key token for authenticating with the Anthropic API Endpoint. Leave empty if the endpoint does not require authentication." xml:space="preserve">
-    <value>प्रमाणीकरण के लिए एक्स-एपीआई-की टोकन। यदि अंतर्बिंदु को प्रमाणीकरण की आवश्यकता नहीं है, तो खाली छोड़ें।</value>
+    <value>Anthropic API एंडपॉइंट के साथ प्रमाणीकरण के लिए x-api-key टोकन। यदि एंडपॉइंट को प्रमाणीकरण की आवश्यकता नहीं है, तो खाली छोड़ें।</value>
   </data>
   <data name="When auto-setting a due date, the number of days after card creation when the card will be due." xml:space="preserve">
     <value>जब स्वतः गंतव्य तिथि सेट की जा रही है, तो कार्ड निर्माण के बाद कार्ड के गंतव्य तिथि बनने के लिए दिन की संख्या।</value>
