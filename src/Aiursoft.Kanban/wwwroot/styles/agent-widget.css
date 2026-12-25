@@ -927,6 +927,117 @@ html[data-bs-theme="dark"] .kanban-assistant-mode-pill.is-editable {
     font-weight: 500;
 }
 
+.kanban-msg-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+.kanban-msg-copy-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ka-text-muted);
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.kanban-msg-copy-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.kanban-msg-copy-btn:hover {
+    background: var(--ka-surface-subtle);
+    color: var(--ka-text);
+    opacity: 1;
+}
+
+.kanban-msg-copy-btn.is-copied {
+    color: #10b981;
+    opacity: 1;
+}
+
+.kanban-assistant-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kanban-assistant-status[hidden] {
+    display: none;
+}
+
+.kanban-assistant-status-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.kanban-assistant-retry-btn {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.kanban-assistant-retry-btn svg {
+    width: 13px;
+    height: 13px;
+}
+
+.kanban-assistant-retry-btn:hover {
+    opacity: 1;
+    transform: rotate(-20deg);
+}
+
+.kanban-scroll-bottom-btn {
+    position: absolute;
+    right: 16px;
+    bottom: 84px;
+    z-index: 6;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid var(--ka-border);
+    background: var(--ka-surface);
+    color: var(--ka-text);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.kanban-scroll-bottom-btn[hidden] {
+    display: none;
+}
+
+.kanban-scroll-bottom-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.kanban-scroll-bottom-btn:hover {
+    color: var(--ka-accent);
+    transform: translateY(1px);
+}
+
 .kanban-trail-item {
     display: flex;
     flex-wrap: wrap;

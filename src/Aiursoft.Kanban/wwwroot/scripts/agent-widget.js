@@ -175,6 +175,7 @@
         let delay = 1200;
         let backoff = 1000;
         let lastRenderSignature = '';
+        let lastSubmittedPrompt = '';
 
         function loadSavedState() {
             try {
@@ -233,10 +234,86 @@
             updateSendDisabled();
         }
 
+        function createRetryIconSvg() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 16 16');
+            svg.setAttribute('fill', 'none');
+            const path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', 'M13.2 8A5.2 5.2 0 1 1 11.7 4.3M13.2 2.8V5.6H10.4');
+            path.setAttribute('stroke', 'currentColor');
+            path.setAttribute('stroke-width', '1.5');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            svg.append(path);
+            return svg;
+        }
+
+        function createCopyIconSvg() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 16 16');
+            svg.setAttribute('fill', 'none');
+            const rect = document.createElementNS(ns, 'rect');
+            rect.setAttribute('x', '5.2');
+            rect.setAttribute('y', '5.2');
+            rect.setAttribute('width', '7.6');
+            rect.setAttribute('height', '8.2');
+            rect.setAttribute('rx', '1.5');
+            rect.setAttribute('stroke', 'currentColor');
+            rect.setAttribute('stroke-width', '1.4');
+            const back = document.createElementNS(ns, 'path');
+            back.setAttribute('d', 'M3.2 10.6V3.7C3.2 2.9 3.9 2.2 4.7 2.2H10.6');
+            back.setAttribute('stroke', 'currentColor');
+            back.setAttribute('stroke-width', '1.4');
+            back.setAttribute('stroke-linecap', 'round');
+            svg.append(rect, back);
+            return svg;
+        }
+
+        function createDownArrowIconSvg() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 16 16');
+            svg.setAttribute('fill', 'none');
+            const path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', 'M8 3.2V12.2M4.3 8.8L8 12.5L11.7 8.8');
+            path.setAttribute('stroke', 'currentColor');
+            path.setAttribute('stroke-width', '1.6');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            svg.append(path);
+            return svg;
+        }
+
+        const scrollBottomBtn = document.createElement('button');
+        scrollBottomBtn.type = 'button';
+        scrollBottomBtn.className = 'kanban-scroll-bottom-btn';
+        scrollBottomBtn.hidden = true;
+        scrollBottomBtn.setAttribute('aria-label', 'Scroll to bottom');
+        scrollBottomBtn.append(createDownArrowIconSvg());
+        scrollBottomBtn.addEventListener('click', () => {
+            viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'smooth' });
+            scrollBottomBtn.hidden = true;
+        });
+        viewport.insertAdjacentElement('afterend', scrollBottomBtn);
+
+        function isNearBottom() {
+            return viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight < 88;
+        }
+
+        function syncScrollBottomBtn() {
+            const dist = viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
+            scrollBottomBtn.hidden = dist <= 120;
+        }
+
+        viewport.addEventListener('scroll', syncScrollBottomBtn, { passive: true });
+
         function setStatusBanner(message, options = {}) {
             if (!statusEl) return;
             const isSuccess = options.isSuccess === true;
             const showRefresh = options.showRefresh === true;
+            const showRetry = options.showRetry === true;
             statusEl.classList.toggle('is-success', isSuccess);
             statusEl.replaceChildren();
             if (!message) {
@@ -244,6 +321,7 @@
                 return;
             }
             const textSpan = document.createElement('span');
+            textSpan.className = 'kanban-assistant-status-text';
             textSpan.textContent = message;
             statusEl.append(textSpan);
             if (showRefresh) {
@@ -256,6 +334,20 @@
                     window.location.reload();
                 });
                 statusEl.append(refreshBtn);
+            }
+            if (showRetry && lastSubmittedPrompt && !busy) {
+                const retryBtn = document.createElement('button');
+                retryBtn.type = 'button';
+                retryBtn.className = 'kanban-assistant-retry-btn';
+                retryBtn.setAttribute('aria-label', 'Retry');
+                retryBtn.title = 'Retry';
+                retryBtn.append(createRetryIconSvg());
+                retryBtn.addEventListener('click', () => {
+                    const prompt = lastSubmittedPrompt;
+                    if (!prompt || busy) return;
+                    void sendMessageText(prompt);
+                });
+                statusEl.append(retryBtn);
             }
             statusEl.hidden = false;
         }
@@ -272,9 +364,12 @@
             if (fileChip) fileChip.hidden = false;
         }
 
-        function scrollToBottom() {
+        function scrollToBottom(force = false) {
             window.requestAnimationFrame(() => {
-                viewport.scrollTop = viewport.scrollHeight;
+                if (force || isNearBottom()) {
+                    viewport.scrollTop = viewport.scrollHeight;
+                }
+                syncScrollBottomBtn();
             });
         }
 
@@ -298,7 +393,7 @@
             if (nextOpen) {
                 window.setTimeout(() => {
                     input.focus();
-                    scrollToBottom();
+                    scrollToBottom(true);
                 }, 140);
             }
         }
@@ -443,6 +538,7 @@
             approvedWriteInFlight = false;
             decidingAdvice = false;
             lastRenderSignature = '';
+            lastSubmittedPrompt = '';
             clearExcelFile();
             setBusy(false);
             setStatusBanner('');
@@ -774,8 +870,35 @@
                     md.className = 'kanban-assistant-markdown';
                     renderMarkdownSafe(md, msg.Content || '');
                     bubble.append(md);
+
+                    if (msg.Content && msg.Content.trim().length > 0) {
+                        const actionsRow = document.createElement('div');
+                        actionsRow.className = 'kanban-msg-actions';
+                        const copyBtn = document.createElement('button');
+                        copyBtn.type = 'button';
+                        copyBtn.className = 'kanban-msg-copy-btn';
+                        copyBtn.setAttribute('aria-label', 'Copy');
+                        copyBtn.title = 'Copy';
+                        copyBtn.append(createCopyIconSvg());
+                        copyBtn.addEventListener('click', async () => {
+                            try {
+                                await navigator.clipboard.writeText(msg.Content || '');
+                                copyBtn.classList.add('is-copied');
+                                copyBtn.replaceChildren(createCheckIconSvg());
+                                window.setTimeout(() => {
+                                    copyBtn.classList.remove('is-copied');
+                                    copyBtn.replaceChildren(createCopyIconSvg());
+                                }, 1800);
+                            } catch {
+                                // Clipboard permission denied.
+                            }
+                        });
+                        actionsRow.append(copyBtn);
+                        bubble.append(actionsRow);
+                    }
                 } else {
                     pendingToolTrail = [];
+                    lastSubmittedPrompt = (msg.Content || '').trim() || lastSubmittedPrompt;
                     bubble.textContent = msg.Content || '';
                 }
 
@@ -914,7 +1037,7 @@
                 setStatusBanner(form.dataset.awaitingApproval);
             } else if (stateData.State === 'Error') {
                 approvedWriteInFlight = false;
-                setStatusBanner(stateData.ErrorMessage || form.dataset.error);
+                setStatusBanner(stateData.ErrorMessage || form.dataset.error, { showRetry: true });
             } else if (stateData.State === 'Completed') {
                 if (approvedWriteInFlight) {
                     if (handleApprovedWriteCompleted()) {
@@ -1091,6 +1214,7 @@
         async function sendMessageText(rawText) {
             const message = (rawText || '').trim();
             if (!message || busy || uploadingExcel) return;
+            lastSubmittedPrompt = message;
 
             const currentGeneration = ++generation;
             setHistoryOpen(false);
@@ -1106,7 +1230,7 @@
             optimisticUser.append(optimisticBubble);
             messagesEl.append(optimisticUser);
             renderLiveStage('Thinking');
-            scrollToBottom();
+            scrollToBottom(true);
 
             const payload = {
                 BoardId: pageBoardId,
@@ -1133,7 +1257,7 @@
                 if (!response.ok) {
                     optimisticUser.remove();
                     liveEl.hidden = true;
-                    setStatusBanner(result.Error || result.ErrorMessage || form.dataset.error);
+                    setStatusBanner(result.Error || result.ErrorMessage || form.dataset.error, { showRetry: true });
                     setBusy(false);
                     return;
                 }
@@ -1154,7 +1278,7 @@
                 if (currentGeneration === generation) {
                     optimisticUser.remove();
                     liveEl.hidden = true;
-                    setStatusBanner(form.dataset.error);
+                    setStatusBanner(form.dataset.error, { showRetry: true });
                     setBusy(false);
                 }
             }
