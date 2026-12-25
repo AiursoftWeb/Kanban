@@ -460,6 +460,53 @@
             }
         }
 
+        function createCheckIconSvg() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', '0 0 16 16');
+            svg.setAttribute('fill', 'none');
+            const path = document.createElementNS(ns, 'path');
+            path.setAttribute('d', 'M3.5 8.4L6.6 11.4L12.5 4.8');
+            path.setAttribute('stroke', 'currentColor');
+            path.setAttribute('stroke-width', '1.8');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            svg.append(path);
+            return svg;
+        }
+
+        function renderKanbanTimelineList(toolNames, activeTrailingText = null) {
+            const list = document.createElement('ol');
+            list.className = 'kanban-timeline';
+            for (const name of toolNames || []) {
+                const li = document.createElement('li');
+                li.className = 'kanban-timeline-step is-done';
+                const dot = document.createElement('span');
+                dot.className = 'kanban-timeline-dot';
+                dot.append(createCheckIconSvg());
+                const label = document.createElement('span');
+                label.className = 'kanban-timeline-text';
+                label.textContent = String(name).replace(/_/g, ' ');
+                li.append(dot, label);
+                list.append(li);
+            }
+            if (activeTrailingText) {
+                const li = document.createElement('li');
+                li.className = 'kanban-timeline-step is-active';
+                const dot = document.createElement('span');
+                dot.className = 'kanban-timeline-dot';
+                const spinner = document.createElement('span');
+                spinner.className = 'kanban-timeline-spinner';
+                dot.append(spinner);
+                const label = document.createElement('span');
+                label.className = 'kanban-timeline-text';
+                label.textContent = activeTrailingText;
+                li.append(dot, label);
+                list.append(li);
+            }
+            return list;
+        }
+
         function createToolTrailElement(toolNames) {
             if (!toolNames || toolNames.length === 0) return null;
             const details = document.createElement('details');
@@ -467,21 +514,27 @@
 
             const summary = document.createElement('summary');
             summary.className = 'kanban-trail-summary';
-            summary.textContent = `${form.dataset.trailTools || 'Tool activity'} (${toolNames.length})`;
+            const summaryLabel = document.createElement('span');
+            summaryLabel.textContent = `${form.dataset.trailTools || 'Tool activity'} (${toolNames.length})`;
+            const ns = 'http://www.w3.org/2000/svg';
+            const chevron = document.createElementNS(ns, 'svg');
+            chevron.setAttribute('viewBox', '0 0 16 16');
+            chevron.setAttribute('fill', 'none');
+            chevron.setAttribute('class', 'kanban-trail-chevron');
+            const chevPath = document.createElementNS(ns, 'path');
+            chevPath.setAttribute('d', 'M4.5 6.2L8 9.7L11.5 6.2');
+            chevPath.setAttribute('stroke', 'currentColor');
+            chevPath.setAttribute('stroke-width', '1.5');
+            chevPath.setAttribute('stroke-linecap', 'round');
+            chevPath.setAttribute('stroke-linejoin', 'round');
+            chevron.append(chevPath);
+            summary.append(summaryLabel, chevron);
             details.append(summary);
 
-            const list = document.createElement('div');
-            list.className = 'kanban-trail-list';
-            for (const name of toolNames) {
-                const item = document.createElement('div');
-                item.className = 'kanban-trail-item';
-                const badge = document.createElement('span');
-                badge.className = 'kanban-trail-tool-name';
-                badge.textContent = name;
-                item.append(badge);
-                list.append(item);
-            }
-            details.append(list);
+            const body = document.createElement('div');
+            body.className = 'kanban-trail-list';
+            body.append(renderKanbanTimelineList(toolNames));
+            details.append(body);
             return details;
         }
 
@@ -627,7 +680,7 @@
             }
         }
 
-        function renderLiveStage(state) {
+        function renderLiveStage(state, activeToolNames = []) {
             if (state !== 'Thinking') {
                 liveEl.hidden = true;
                 liveEl.replaceChildren();
@@ -656,14 +709,23 @@
             const progress = document.createElement('div');
             progress.className = 'kanban-live-progress';
             liveEl.append(progress);
+
+            if (Array.isArray(activeToolNames) && activeToolNames.length > 0) {
+                const stream = document.createElement('div');
+                stream.className = 'kanban-live-stream';
+                stream.append(renderKanbanTimelineList(activeToolNames, headline.textContent));
+                liveEl.append(stream);
+            }
         }
 
         function renderConversation(stateData) {
             const messages = Array.isArray(stateData.Messages) ? stateData.Messages : [];
             const pendingAdvice = Array.isArray(stateData.PendingAdvice) ? stateData.PendingAdvice : [];
+            const toolCallCount = messages.reduce((sum, m) => sum + (Array.isArray(m?.ToolCalls) ? m.ToolCalls.length : 0), 0);
             const signature = JSON.stringify({
                 state: stateData.State,
                 msgCount: messages.length,
+                toolCallCount,
                 lastContent: messages.length > 0 ? messages[messages.length - 1].Content : '',
                 adviceIds: pendingAdvice.map(a => `${a.AdviceId}:${a.Status}`)
             });
@@ -752,7 +814,7 @@
             const effectiveState = (stateData.State === 'AwaitingApproval' && pendingAdvice.length === 0)
                 ? 'Thinking'
                 : stateData.State;
-            renderLiveStage(effectiveState);
+            renderLiveStage(effectiveState, pendingToolTrail);
             scrollToBottom();
         }
 
