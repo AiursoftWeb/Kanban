@@ -817,12 +817,114 @@ html[data-bs-theme="dark"] .kanban-assistant-mode-pill.is-editable {
     display: none;
 }
 
+.kanban-trail-chevron {
+    width: 13px;
+    height: 13px;
+    margin-left: auto;
+    transition: transform 180ms ease;
+}
+
+.kanban-trail-details[open] .kanban-trail-chevron {
+    transform: rotate(180deg);
+}
+
 .kanban-trail-list {
     padding: 6px 10px 8px;
     border-top: 1px solid var(--ka-border);
     display: flex;
     flex-direction: column;
     gap: 5px;
+}
+
+.kanban-live-stream {
+    margin-top: 8px;
+}
+
+.kanban-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 2px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kanban-timeline-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--ka-text);
+}
+
+.kanban-timeline-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 7.5px;
+    top: 17px;
+    bottom: -7px;
+    width: 1.5px;
+    background: var(--ka-border);
+}
+
+.kanban-timeline-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.kanban-timeline-dot svg {
+    width: 11px;
+    height: 11px;
+}
+
+.kanban-timeline-step.is-done .kanban-timeline-dot {
+    background: rgba(16, 185, 129, 0.14);
+    color: #10b981;
+}
+
+.kanban-timeline-step.is-active .kanban-timeline-dot {
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.kanban-timeline-spinner {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 1.8px solid var(--ka-accent-border);
+    border-top-color: var(--ka-accent);
+    animation: kanbanTimelineSpin 0.75s linear infinite;
+}
+
+@keyframes kanbanTimelineSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.kanban-timeline-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kanban-timeline-step.is-done .kanban-timeline-text {
+    color: var(--ka-text-muted);
+}
+
+.kanban-timeline-step.is-active .kanban-timeline-text {
+    color: var(--ka-text);
+    font-weight: 500;
 }
 
 .kanban-trail-item {
