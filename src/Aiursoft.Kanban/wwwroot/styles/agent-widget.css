@@ -1460,11 +1460,15 @@ html[data-bs-theme="dark"] .kanban-advice-btn-reject {
     padding: 3px 2px;
     resize: none;
     outline: none;
+    overflow-y: hidden;
     scrollbar-width: thin;
 }
 
 .kanban-assistant-textarea::placeholder {
     color: var(--ka-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .kanban-assistant-composer-btns {
