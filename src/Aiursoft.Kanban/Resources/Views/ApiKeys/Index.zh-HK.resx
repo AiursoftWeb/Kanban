@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -44,7 +45,7 @@
   <data name="An API key has the same permissions as its owner. Send it using Authorization: Bearer." xml:space="preserve">
     <value>API 金鑰具有與其擁有者相同的權限。請使用 Authorization: Bearer 傳送。</value>
   </data>
-  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key's expiration time (up to 100 years) without changing the secret." xml:space="preserve">
+  <data name="An API key inherits your current account permissions and board access. Send it using Authorization: Bearer. You can adjust any key&apos;s expiration time (up to 100 years) without changing the secret." xml:space="preserve">
     <value>API 金鑰會繼承你目前帳戶的權限及看板存取權。請使用 Authorization: Bearer 傳送。你可以調整任何金鑰的到期時間（最長 100 年），而無需更改金鑰值。</value>
   </data>
   <data name="Automate your boards with personal API keys" xml:space="preserve">
