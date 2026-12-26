@@ -147,9 +147,7 @@
     <value>When automatically setting a due date, the number of days after card creation when the card will be due.</value>
   </data>
   <data name="When auto-setting planned start time, the number of days to advance before the due date." xml:space="preserve">
-    <value>)".
-
-Thus answer should be:</value>
+    <value>When auto-setting planned start time, the number of days to advance before the due date.</value>
   </data>
   <data name="When enabled, cards with a due date but no planned start time will automatically have their planned start time set based on the advance days setting." xml:space="preserve">
     <value>When enabled, cards with a due date but no planned start time will automatically have their planned start time set based on the advance days setting.</value>
