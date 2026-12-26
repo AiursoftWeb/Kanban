@@ -46,7 +46,7 @@
     <value>你有 &lt;strong&gt;{0}&lt;/strong&gt; 個未讀通知。</value>
   </data>
   <data name="You have no unread notifications." xml:space="preserve">
-    <value>你冇未讀通知。</value>
+    <value>您沒有未讀通知。</value>
   </data>
 
 </root>
