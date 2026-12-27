@@ -298,6 +298,8 @@ public class DailyReportTests : TestBase
                 });
             }
 
+            var todayStart = now.Date;
+            var elapsedSinceMidnight = now - todayStart;
             for (var i = 0; i < 50; i++)
             {
                 db.KanbanCards.Add(new KanbanCard
@@ -307,7 +309,9 @@ public class DailyReportTests : TestBase
                     Category = category,
                     AssignedUserId = userId,
                     Priority = Priority.Medium,
-                    ActualEndTime = now.AddMinutes(-i)
+                    // Keep all 50 timestamps within [todayStart, now] in descending order
+                    // so the test does not cross UTC midnight when run between 00:00 and 00:49 UTC.
+                    ActualEndTime = todayStart.AddTicks(elapsedSinceMidnight.Ticks * (50 - i) / 50)
                 });
             }
 
