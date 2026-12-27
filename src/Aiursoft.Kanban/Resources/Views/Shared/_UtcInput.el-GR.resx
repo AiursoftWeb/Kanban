@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -23,7 +24,7 @@
   <data name="This local time does not exist because the clocks change. Choose another time." xml:space="preserve">
     <value>Αυτή η τοπική ώρα δεν υπάρχει λόγω της αλλαγής ώρας. Επιλέξτε άλλη ώρα.</value>
   </data>
-  <data name="Times are in your device's time zone." xml:space="preserve">
+  <data name="Times are in your device&apos;s time zone." xml:space="preserve">
     <value>Οι ώρες εμφανίζονται στη ζώνη ώρας της συσκευής σας.</value>
   </data>
 

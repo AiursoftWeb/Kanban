@@ -1,10 +1,11 @@
-<?xml version='1.0' encoding='utf-8'?>
-<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <xs:schema id="root">
-        <xs:element name="root" ns1:IsDataSet="true">
+<?xml version="1.0" encoding="utf-8"?>
 
-        </xs:element>
-    </xs:schema>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+
+        </xsd:element>
+    </xsd:schema>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -53,7 +54,7 @@
   <data name="Select a board above to start chatting with the AI assistant." xml:space="preserve">
     <value>위에서 보드를 선택하여 AI 어시스턴트와 채팅을 시작하세요.</value>
   </data>
-  <data name="You don't have any boards yet. Create one on the Kanban page first." xml:space="preserve">
+  <data name="You don&apos;t have any boards yet. Create one on the Kanban page first." xml:space="preserve">
     <value>아직 보드가 없습니다. 먼저 칸반 페이지에서 보드를 생성하세요.</value>
   </data>
   <data name="— Select a board —" xml:space="preserve">
