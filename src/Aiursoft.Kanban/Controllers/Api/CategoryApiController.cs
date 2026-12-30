@@ -60,7 +60,18 @@ public sealed class CategoryApiController(
             Order = maxOrder + 1
         };
         db.KanbanCategories.Add(category);
-        await db.SaveChangesAsync();
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            if (await db.KanbanCategories.AnyAsync(c => c.BoardId == boardId && c.Name == name))
+            {
+                return InvalidInput("A category with this name already exists.");
+            }
+            throw;
+        }
 
         return this.Protocol(new CategoryResponse
         {
@@ -100,7 +111,18 @@ public sealed class CategoryApiController(
         if (changed)
         {
             category.Name = name;
-            await db.SaveChangesAsync();
+            try
+            {
+                await db.SaveChangesAsync();
+            }
+            catch (DbUpdateException)
+            {
+                if (await db.KanbanCategories.AnyAsync(c => c.BoardId == category.BoardId && c.Name == name && c.Id != categoryId))
+                {
+                    return InvalidInput("A category with this name already exists.");
+                }
+                throw;
+            }
         }
 
         return this.Protocol(new CategoryResponse
