@@ -58,6 +58,11 @@ public abstract class KanbanCommandHandler : ExecutableCommandHandlerBuilder
             return;
         }
         output.WriteLine(response.Message);
+        WriteText(output, response);
+    }
+
+    protected virtual void WriteText(TextWriter output, AiurResponse response)
+    {
         switch (response)
         {
             case BoardListResponse boards:
@@ -73,12 +78,16 @@ public abstract class KanbanCommandHandler : ExecutableCommandHandlerBuilder
                         output.WriteLine($"  {card.Id}  {card.Title}  {card.Priority}");
                 }
                 break;
+            case CategoryResponse category:
+                output.WriteLine(
+                    $"{category.Category.Id}  {category.Category.Name}  Order: {category.Category.Order}{(category.Category.IsDefault ? "  (Default)" : string.Empty)}");
+                break;
             case CardResponse card:
-                output.WriteLine($"{card.Card.Id}  {card.Card.Title}  Column: {card.Card.ColumnId}");
+                output.WriteLine($"{card.Card.Id}  {card.Card.Title}  Column: {card.Card.ColumnId}  Category: {card.Card.CategoryId}");
                 break;
             case CardDetailsResponse details:
                 output.WriteLine($"{details.Card.Id}  {details.Card.Title}  {details.Card.Priority}");
-                output.WriteLine($"Board: {details.Card.BoardId}  Column: {details.Card.ColumnId}");
+                output.WriteLine($"Board: {details.Card.BoardId}  Column: {details.Card.ColumnId}  Category: {details.Card.CategoryId}");
                 output.WriteLine(details.Card.Description);
                 foreach (var comment in details.Card.Comments)
                     output.WriteLine($"Comment {comment.Id}  {comment.Author.DisplayName}: {comment.Content}");

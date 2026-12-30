@@ -81,6 +81,26 @@ public sealed class KanbanApiClient(
             new AiurApiPayload(new { }), HttpMethod.Delete, BodyFormat.HttpJsonBody,
             headers: await AuthorizationHeadersAsync());
 
+    public async Task<CategoryResponse> CreateCategoryAsync(int boardId, CreateCategoryRequest request) =>
+        await http.Post<CategoryResponse>(Endpoint($"/api/v1/boards/{boardId}/categories"),
+            new AiurApiPayload(request), BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync());
+
+    public async Task<CategoryResponse> UpdateCategoryAsync(int categoryId, UpdateCategoryRequest request) =>
+        await http.Put<CategoryResponse>(Endpoint($"/api/v1/categories/{categoryId}"),
+            new AiurApiPayload(request), BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync());
+
+    public async Task<CategoryResponse> MoveCategoryAsync(int categoryId, int order) =>
+        await http.Put<CategoryResponse>(Endpoint($"/api/v1/categories/{categoryId}/position"),
+            new AiurApiPayload(new MoveCategoryRequest { Order = order }), BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync());
+
+    public async Task<AiurResponse> DeleteCategoryAsync(int categoryId) =>
+        await http.Http<AiurResponse>(Endpoint($"/api/v1/categories/{categoryId}"),
+            new AiurApiPayload(new { }), HttpMethod.Delete, BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync());
+
     public async Task<BoardSharingResponse> GetBoardSharingAsync(int boardId) =>
         await http.Get<BoardSharingResponse>(Endpoint($"/api/v1/boards/{boardId}/sharing"),
             headers: await AuthorizationHeadersAsync());
@@ -106,6 +126,10 @@ public sealed class KanbanApiClient(
 
     public async Task<CardResponse> MoveCardAsync(int cardId, MoveCardRequest request) =>
         await http.Put<CardResponse>(Endpoint($"/api/v1/cards/{cardId}/position"), new AiurApiPayload(request), BodyFormat.HttpJsonBody,
+            headers: await AuthorizationHeadersAsync());
+
+    public async Task<CardResponse> SetCardCategoryAsync(int cardId, SetCardCategoryRequest request) =>
+        await http.Put<CardResponse>(Endpoint($"/api/v1/cards/{cardId}/category"), new AiurApiPayload(request), BodyFormat.HttpJsonBody,
             headers: await AuthorizationHeadersAsync());
 
     public async Task<CardTransferTargetsResponse> GetCardTransferTargetsAsync(int cardId) =>

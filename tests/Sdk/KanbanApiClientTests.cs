@@ -980,6 +980,52 @@ public sealed class KanbanApiClientTests
         Assert.AreEqual("Bearer", handler.AuthorizationScheme);
     }
 
+    [TestMethod]
+    public async Task CategoryEndpointsAndSetCardCategoryUseScopedAiurProtocolRoutes()
+    {
+        var handler = new RecordingHandler(
+            """{"code":2,"message":"Category created.","protocolVersion":"10.0.37","category":{"id":67,"name":"Legal","order":1,"isDefault":false}}""",
+            """{"code":2,"message":"Category updated.","protocolVersion":"10.0.37","category":{"id":67,"name":"Corporate Legal","order":1,"isDefault":false}}""",
+            """{"code":2,"message":"Category moved.","protocolVersion":"10.0.37","category":{"id":67,"name":"Corporate Legal","order":0,"isDefault":false}}""",
+            """{"code":2,"message":"Card category updated.","protocolVersion":"10.0.37","card":{"id":99,"columnId":192,"categoryId":67,"categoryOrder":0,"title":"Audit"}}""",
+            """{"code":2,"message":"Category deleted.","protocolVersion":"10.0.37"}""");
+        await using var provider = BuildProvider(handler, "access-token");
+        var client = provider.GetRequiredService<KanbanApiClient>();
+
+        var created = await client.CreateCategoryAsync(57, new CreateCategoryRequest { Name = "Legal" });
+        Assert.AreEqual(67, created.Category.Id);
+        Assert.AreEqual(HttpMethod.Post, handler.Method);
+        Assert.AreEqual("https://kanban.example/api/v1/boards/57/categories", handler.RequestUri?.ToString());
+        StringAssert.Contains(handler.Body ?? string.Empty, "Legal");
+        Assert.AreEqual("Bearer", handler.AuthorizationScheme);
+
+        var updated = await client.UpdateCategoryAsync(67, new UpdateCategoryRequest { Name = "Corporate Legal" });
+        Assert.AreEqual("Corporate Legal", updated.Category.Name);
+        Assert.AreEqual(HttpMethod.Put, handler.Method);
+        Assert.AreEqual("https://kanban.example/api/v1/categories/67", handler.RequestUri?.ToString());
+
+        var moved = await client.MoveCategoryAsync(67, 0);
+        Assert.AreEqual(0, moved.Category.Order);
+        Assert.AreEqual(HttpMethod.Put, handler.Method);
+        Assert.AreEqual("https://kanban.example/api/v1/categories/67/position", handler.RequestUri?.ToString());
+        StringAssert.Contains(handler.Body ?? string.Empty, "\"order\":0");
+
+        var card = await client.SetCardCategoryAsync(99, new SetCardCategoryRequest { CategoryId = 67, Order = 0 });
+        Assert.AreEqual(67, card.Card.CategoryId);
+        Assert.AreEqual(0, card.Card.CategoryOrder);
+        Assert.AreEqual(HttpMethod.Put, handler.Method);
+        Assert.AreEqual("https://kanban.example/api/v1/cards/99/category", handler.RequestUri?.ToString());
+        StringAssert.Contains(handler.Body ?? string.Empty, "\"categoryId\":67");
+
+        await client.DeleteCategoryAsync(67);
+        Assert.AreEqual(HttpMethod.Delete, handler.Method);
+        Assert.AreEqual("https://kanban.example/api/v1/categories/67", handler.RequestUri?.ToString());
+
+        await Assert.ThrowsAsync<AiurBadApiInputException>(() =>
+            client.CreateCategoryAsync(57, new CreateCategoryRequest()));
+        Assert.AreEqual(5, handler.CallCount);
+    }
+
     private static ServiceProvider BuildProvider(RecordingHandler handler, string? token)
     {
         var services = new ServiceCollection();
