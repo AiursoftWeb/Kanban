@@ -48,6 +48,11 @@ public sealed class BoardResponse : AiurResponse
     public BoardDto Board { get; set; } = new();
 }
 
+public sealed class CategoryResponse : AiurResponse
+{
+    public CategoryDto Category { get; set; } = new();
+}
+
 public sealed class ArchivedBoardListResponse : AiurResponse
 {
     public List<ArchivedBoardDto> OwnedBoards { get; set; } = [];
@@ -633,6 +638,33 @@ public sealed class MoveColumnRequest
 {
     [Range(0, int.MaxValue)]
     public int NewOrder { get; set; }
+}
+
+public sealed class CreateCategoryRequest
+{
+    [Required, StringLength(100, MinimumLength = 1)]
+    public string Name { get; set; } = string.Empty;
+}
+
+public sealed class UpdateCategoryRequest
+{
+    [Required, StringLength(100, MinimumLength = 1)]
+    public string Name { get; set; } = string.Empty;
+}
+
+public sealed class MoveCategoryRequest
+{
+    [Range(0, int.MaxValue)]
+    public int Order { get; set; }
+}
+
+public sealed class SetCardCategoryRequest
+{
+    [Range(1, int.MaxValue)]
+    public int CategoryId { get; set; }
+
+    [Range(0, int.MaxValue)]
+    public int? Order { get; set; }
 }
 
 public sealed class CreateCardRequest

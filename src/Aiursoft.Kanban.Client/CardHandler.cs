@@ -11,7 +11,7 @@ public sealed class CardHandler : NavigationCommandHandlerBuilder
     protected override string Name => "card";
     protected override string Description => "Read, create, update, move and comment on cards.";
     protected override CommandHandlerBuilder[] GetSubCommandHandlers() =>
-        [new GetHandler(), new CreateHandler(), new UpdateHandler(), new MoveHandler(), new CommentHandler()];
+        [new GetHandler(), new CreateHandler(), new UpdateHandler(), new MoveHandler(), new SetCategoryHandler(), new CommentHandler()];
 
     private sealed class GetHandler : KanbanCommandHandler
     {
@@ -30,11 +30,14 @@ public sealed class CardHandler : NavigationCommandHandlerBuilder
         private readonly Option<int> _columnId = new("--column-id") { Required = true };
         private readonly Option<string> _title = new("--title") { Required = true };
         private readonly Option<string?> _description = new("--description");
-        protected override IEnumerable<Option> CommandOptions() => [_columnId, _title, _description];
+        private readonly Option<int?> _categoryId = new("--category-id") { Description = "Category ID within the board." };
+        protected override IEnumerable<Option> CommandOptions() => [_columnId, _title, _description, _categoryId];
         protected override async Task<AiurResponse> InvokeAsync(KanbanApiClient client, ParseResult context) =>
             await client.CreateCardAsync(context.GetValue(_columnId), new CreateCardRequest
             {
-                Title = context.GetValue(_title)!, Description = context.GetValue(_description)
+                Title = context.GetValue(_title)!,
+                Description = context.GetValue(_description),
+                CategoryId = context.GetValue(_categoryId)
             });
     }
 
@@ -49,14 +52,16 @@ public sealed class CardHandler : NavigationCommandHandlerBuilder
         private readonly Option<string?> _assignee = new("--assigned-user-id") { Description = "User ID; pass an empty string to unassign." };
         private readonly Option<DateTimeOffset?> _plannedStart = new("--planned-start") { Description = "ISO 8601 timestamp with UTC offset." };
         private readonly Option<DateTimeOffset?> _dueDate = new("--due-date") { Description = "ISO 8601 timestamp with UTC offset." };
+        private readonly Option<int?> _categoryId = new("--category-id") { Description = "Category ID within the board." };
         protected override IEnumerable<Option> CommandOptions() =>
-            [_id, _title, _description, _priority, _assignee, _plannedStart, _dueDate];
+            [_id, _title, _description, _priority, _assignee, _plannedStart, _dueDate, _categoryId];
         protected override async Task<AiurResponse> InvokeAsync(KanbanApiClient client, ParseResult context)
         {
             var id = context.GetValue(_id);
             var current = (await client.GetCardDetailsAsync(id)).Card;
             return await client.UpdateCardAsync(id, new UpdateCardRequest
             {
+                CategoryId = context.GetValue(_categoryId),
                 Title = context.GetValue(_title) ?? current.Title,
                 Description = context.GetValue(_description) ?? current.Description,
                 Priority = context.GetValue(_priority) ?? current.Priority,
@@ -81,6 +86,22 @@ public sealed class CardHandler : NavigationCommandHandlerBuilder
             await client.MoveCardAsync(context.GetValue(_id), new MoveCardRequest
             {
                 TargetColumnId = context.GetValue(_columnId), NewOrder = context.GetValue(_order)
+            });
+    }
+
+    private sealed class SetCategoryHandler : KanbanCommandHandler
+    {
+        protected override string Name => "set-category";
+        protected override string Description => "Move a card to a category without modifying its other fields.";
+        private readonly Option<int> _cardId = new("--card-id", "--id") { Description = "Card ID.", Required = true };
+        private readonly Option<int> _categoryId = new("--category-id") { Description = "Target category ID within the board.", Required = true };
+        private readonly Option<int?> _order = new("--order") { Description = "Optional zero-based position within the target category." };
+        protected override IEnumerable<Option> CommandOptions() => [_cardId, _categoryId, _order];
+        protected override async Task<AiurResponse> InvokeAsync(KanbanApiClient client, ParseResult context) =>
+            await client.SetCardCategoryAsync(context.GetValue(_cardId), new SetCardCategoryRequest
+            {
+                CategoryId = context.GetValue(_categoryId),
+                Order = context.GetValue(_order)
             });
     }
 

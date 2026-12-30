@@ -92,6 +92,82 @@ public sealed class KanbanCliTests : TestBase
     }
 
     [TestMethod]
+    public async Task CliManagesCategoriesAndCardCategoryAssignment()
+    {
+        await RegisterAndLoginAsync();
+        var key = await CreateKeyAsync();
+        var boardId = await CreateBoardAsync(key);
+        var board = ReadJson(await RunCli(key, "board", "get", "--id", boardId.ToString(), "--json"))["board"]!;
+        var columnId = board["columns"]!.First().Value<int>("id");
+        var defaultCategoryId = board["categories"]!.Single().Value<int>("id");
+
+        // Create two categories.
+        var legal = ReadJson(await RunCli(key, "category", "create", "--board-id", boardId.ToString(), "--name", "Legal", "--json"))["category"]!;
+        var legalId = legal.Value<int>("id");
+        var finance = ReadJson(await RunCli(key, "category", "create", "--board-id", boardId.ToString(), "--name", "Finance", "--json"))["category"]!;
+        var financeId = finance.Value<int>("id");
+
+        // Rename and move category.
+        var renamed = ReadJson(await RunCli(key, "category", "rename", "--id", legalId.ToString(), "--name", "Corporate Legal", "--json"))["category"]!;
+        Assert.AreEqual("Corporate Legal", renamed.Value<string>("name"));
+        var movedCat = ReadJson(await RunCli(key, "category", "move", "--id", financeId.ToString(), "--order", "0", "--json"))["category"]!;
+        Assert.AreEqual(0, movedCat.Value<int>("order"));
+
+        // List categories in both JSON and text modes.
+        var listedJson = ReadJson(await RunCli(key, "category", "list", "--board-id", boardId.ToString(), "--json"));
+        CollectionAssert.AreEqual(
+            new[] { financeId, defaultCategoryId, legalId },
+            listedJson["board"]!["categories"]!.Select(c => c.Value<int>("id")).ToArray());
+        var listedText = await RunCli(key, "category", "list", "--board-id", boardId.ToString());
+        Assert.AreEqual(0, listedText.ProgramReturn, listedText.StdErr);
+        Assert.Contains("Corporate Legal", listedText.StdOut);
+        Assert.Contains("Finance", listedText.StdOut);
+        Assert.Contains("(Default)", listedText.StdOut);
+
+        // Create card with --category-id, then move via card set-category without overwriting description.
+        var card = ReadJson(await RunCli(key, "card", "create",
+            "--column-id", columnId.ToString(),
+            "--title", "Tax filing",
+            "--description", "Keep untouched",
+            "--category-id", legalId.ToString(),
+            "--json"))["card"]!;
+        var cardId = card.Value<int>("id");
+        Assert.AreEqual(legalId, card.Value<int>("categoryId"));
+
+        var reassigned = ReadJson(await RunCli(key, "card", "set-category",
+            "--card-id", cardId.ToString(),
+            "--category-id", financeId.ToString(),
+            "--order", "0",
+            "--json"))["card"]!;
+        Assert.AreEqual(financeId, reassigned.Value<int>("categoryId"));
+        Assert.AreEqual(0, reassigned.Value<int>("categoryOrder"));
+        Assert.AreEqual("Keep untouched", reassigned.Value<string>("description"));
+
+        // Cannot delete non-empty Finance or Default category.
+        var deletePopulated = await RunCli(key, "category", "delete", "--id", financeId.ToString(), "--json");
+        Assert.AreNotEqual(0, deletePopulated.ProgramReturn);
+        Assert.Contains("InvalidInput", deletePopulated.StdErr);
+
+        var deleteDefault = await RunCli(key, "category", "delete", "--id", defaultCategoryId.ToString(), "--json");
+        Assert.AreNotEqual(0, deleteDefault.ProgramReturn);
+        Assert.Contains("InvalidInput", deleteDefault.StdErr);
+
+        // Update card with --category-id back to Default, then delete now-empty Corporate Legal and Finance.
+        var updated = ReadJson(await RunCli(key, "card", "update",
+            "--id", cardId.ToString(),
+            "--category-id", defaultCategoryId.ToString(),
+            "--json"))["card"]!;
+        Assert.AreEqual(defaultCategoryId, updated.Value<int>("categoryId"));
+        Assert.AreEqual("Keep untouched", updated.Value<string>("description"));
+
+        ReadJson(await RunCli(key, "category", "delete", "--id", legalId.ToString(), "--json"));
+        ReadJson(await RunCli(key, "category", "delete", "--id", financeId.ToString(), "--json"));
+        var finalList = ReadJson(await RunCli(key, "category", "list", "--board-id", boardId.ToString(), "--json"));
+        Assert.AreEqual(1, finalList["board"]!["categories"]!.Count());
+        Assert.DoesNotContain(key, listedText.StdOut + listedText.StdErr + deletePopulated.StdErr + deleteDefault.StdErr);
+    }
+
+    [TestMethod]
     public async Task CliRespectsPrivateReadOnlyEditableAndArchivedBoardAccess()
     {
         var (email, _) = await RegisterAndLoginAsync();
