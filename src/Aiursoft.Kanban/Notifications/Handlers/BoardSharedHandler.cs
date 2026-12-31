@@ -1,11 +1,10 @@
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Events;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.Kanban.Notifications.Handlers;
 
-public class BoardSharedHandler(TemplateDbContext db) : INotificationHandler<BoardSharedEvent>
+public class BoardSharedHandler(TemplateDbContext db) : IEventHandler<BoardSharedEvent>
 {
     public async Task Handle(BoardSharedEvent e, CancellationToken ct)
     {

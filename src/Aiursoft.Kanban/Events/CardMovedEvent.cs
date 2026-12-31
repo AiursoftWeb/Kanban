@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record CardMovedEvent(
@@ -11,4 +9,4 @@ public record CardMovedEvent(
     string ToColumnName,
     int NewOrder,
     bool NotifyUsers = true
-) : INotification;
+) : IEvent;

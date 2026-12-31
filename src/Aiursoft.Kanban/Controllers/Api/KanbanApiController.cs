@@ -7,7 +7,6 @@ using Aiursoft.Kanban.Events;
 using Aiursoft.Kanban.SDK.Models;
 using Aiursoft.Kanban.Services;
 using Aiursoft.Kanban.Services.Authentication;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -25,7 +24,7 @@ public sealed class KanbanApiController(
     KanbanApiAccessService access,
     CardCreationDefaultsService cardCreationDefaults,
     IOptions<AppSettings> appSettings,
-    IMediator mediator,
+    IEventPublisher mediator,
     ILogger<KanbanApiController> logger) : ControllerBase
 {
     [HttpGet("config")]
@@ -441,7 +440,7 @@ public sealed class KanbanApiController(
     }
 
     private async Task PublishSafelyAsync<TNotification>(TNotification notification)
-        where TNotification : INotification
+        where TNotification : IEvent
     {
         try
         {

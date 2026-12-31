@@ -4,7 +4,6 @@ using Aiursoft.Kanban.Events;
 using Aiursoft.Kanban.Models.AccountViewModels;
 using Aiursoft.Kanban.Services;
 using Aiursoft.WebTools.Attributes;
-using MediatR;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Authorization;
@@ -25,7 +24,7 @@ public class AccountController(
     IOptions<AppSettings> appSettings,
     UserManager<User> userManager,
     SignInManager<User> signInManager,
-    IMediator mediator,
+    IEventPublisher mediator,
     ILogger<AccountController> logger)
     : Controller
 {

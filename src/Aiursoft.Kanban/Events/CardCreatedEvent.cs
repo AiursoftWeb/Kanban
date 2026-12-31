@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record CardCreatedEvent(
@@ -8,4 +6,4 @@ public record CardCreatedEvent(
     int ColumnId,
     int BoardId,
     string ActorUserId
-) : INotification;
+) : IEvent;

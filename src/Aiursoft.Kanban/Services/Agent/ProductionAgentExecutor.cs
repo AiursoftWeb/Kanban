@@ -1,6 +1,5 @@
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Events;
-using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ModelContextProtocol.Server;
@@ -565,7 +564,7 @@ public class ProductionAgentExecutor(
             !resultText.StartsWith("Error:", StringComparison.OrdinalIgnoreCase))
         {
             var user = await scope.ServiceProvider.GetRequiredService<UserManager<User>>().FindByIdAsync(userId);
-            await scope.ServiceProvider.GetRequiredService<IMediator>().Publish(new AgentToolExecutedEvent(
+            await scope.ServiceProvider.GetRequiredService<IEventPublisher>().Publish(new AgentToolExecutedEvent(
                 ToolName: tool.ProtocolTool.Name,
                 UserId: userId,
                 UserName: user?.DisplayName ?? user?.UserName ?? userId,

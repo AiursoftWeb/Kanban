@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record CardCommentDeletedEvent(
@@ -8,4 +6,4 @@ public record CardCommentDeletedEvent(
     string ActorUserId,
     string CardTitle,
     string BoardName
-) : INotification;
+) : IEvent;

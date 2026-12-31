@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record ColumnCreatedEvent(
@@ -7,4 +5,4 @@ public record ColumnCreatedEvent(
     string ColumnName,
     int BoardId,
     string ActorUserId
-) : INotification;
+) : IEvent;

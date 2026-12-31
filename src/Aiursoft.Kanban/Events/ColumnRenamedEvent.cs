@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record ColumnRenamedEvent(
@@ -8,4 +6,4 @@ public record ColumnRenamedEvent(
     string NewName,
     int BoardId,
     string ActorUserId
-) : INotification;
+) : IEvent;

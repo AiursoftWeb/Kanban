@@ -8,7 +8,6 @@ using Aiursoft.Kanban.Notifications;
 using Aiursoft.Kanban.SDK.Models;
 using Aiursoft.Kanban.Services;
 using Aiursoft.Kanban.Services.Authentication;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -25,7 +24,7 @@ public sealed class BoardManagementApiController(
     UserManager<User> userManager,
     KanbanApiAccessService access,
     IAuthorizationService authorizationService,
-    IMediator mediator,
+    IEventPublisher mediator,
     ILogger<BoardManagementApiController> logger) : ControllerBase
 {
     [HttpGet("boards/{boardId:int}/gantt")]
@@ -499,7 +498,7 @@ public sealed class BoardManagementApiController(
     };
 
     private async Task PublishSafelyAsync<TNotification>(TNotification notification)
-        where TNotification : INotification
+        where TNotification : IEvent
     {
         try
         {

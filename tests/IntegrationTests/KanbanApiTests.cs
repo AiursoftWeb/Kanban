@@ -10,7 +10,7 @@ using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Services;
 using Aiursoft.Kanban.Services.Agent;
 using Aiursoft.Kanban.SDK.Models;
-using MediatR;
+using Aiursoft.Kanban.Events;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -759,7 +759,7 @@ public sealed class KanbanApiTests : TestBase
             services.GetRequiredService<KanbanApiAccessService>(),
             services.GetRequiredService<CardCreationDefaultsService>(),
             services.GetRequiredService<IOptions<AppSettings>>(),
-            services.GetRequiredService<IMediator>(),
+            services.GetRequiredService<IEventPublisher>(),
             services.GetRequiredService<ILogger<KanbanApiController>>())
         {
             ControllerContext = new ControllerContext
@@ -875,7 +875,7 @@ public sealed class KanbanApiTests : TestBase
             services.GetRequiredService<KanbanApiAccessService>(),
             services.GetRequiredService<CardCreationDefaultsService>(),
             services.GetRequiredService<IOptions<AppSettings>>(),
-            services.GetRequiredService<IMediator>(),
+            services.GetRequiredService<IEventPublisher>(),
             services.GetRequiredService<ILogger<KanbanApiController>>())
         {
             ControllerContext = new ControllerContext

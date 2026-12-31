@@ -5,6 +5,7 @@ using Aiursoft.Canon.ScheduledTasks;
 using Aiursoft.DbTools.Switchable;
 using Aiursoft.Scanner;
 using Aiursoft.Kanban.Configuration;
+using Aiursoft.Kanban.Events;
 using Aiursoft.WebTools.Abstractions.Models;
 using Aiursoft.Kanban.InMemory;
 using Aiursoft.Kanban.MySql;
@@ -63,7 +64,7 @@ public class Startup : IWebStartup
         services.AddHttpClient();
         services.AddHttpContextAccessor();
         services.AddAssemblyDependencies(typeof(Startup).Assembly);
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Startup).Assembly));
+        services.AddInProcessEvents(typeof(Startup).Assembly);
         services.AddSingleton<NavigationState<Startup>>();
 
         // Agent infrastructure
