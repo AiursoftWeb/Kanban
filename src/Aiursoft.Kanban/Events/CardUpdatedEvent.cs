@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record CardUpdatedEvent(
@@ -7,7 +5,7 @@ public record CardUpdatedEvent(
     string ActorUserId,
     IReadOnlyList<string> ChangedFields,
     CardActualTimeChange? ActualTimeChange = null
-) : INotification;
+) : IEvent;
 
 public record CardActualTimeChange(
     DateTime? OldStartTime,

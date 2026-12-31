@@ -1,6 +1,4 @@
 using Aiursoft.Kanban.Entities;
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record CardPriorityUpdatedEvent(
@@ -8,4 +6,4 @@ public record CardPriorityUpdatedEvent(
     string ActorUserId,
     Priority OldPriority,
     Priority NewPriority
-) : INotification;
+) : IEvent;

@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record LabelAddedEvent(
@@ -9,4 +7,4 @@ public record LabelAddedEvent(
     string LabelColor,
     int BoardId,
     string ActorUserId
-) : INotification;
+) : IEvent;

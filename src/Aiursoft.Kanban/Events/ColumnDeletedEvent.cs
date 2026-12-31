@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record ColumnDeletedEvent(
@@ -7,4 +5,4 @@ public record ColumnDeletedEvent(
     string ColumnName,
     int BoardId,
     string ActorUserId
-) : INotification;
+) : IEvent;

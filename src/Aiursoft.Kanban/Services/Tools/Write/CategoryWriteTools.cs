@@ -5,7 +5,6 @@ using Aiursoft.Kanban.Events;
 using Aiursoft.Kanban.Services.Access;
 using Aiursoft.Kanban.Services.Agent;
 using Aiursoft.Scanner.Abstractions;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using ModelContextProtocol.Server;
 
@@ -16,7 +15,7 @@ public class CategoryWriteTools(
     TemplateDbContext db,
     KanbanAccessService access,
     CurrentUserService currentUser,
-    IMediator mediator,
+    IEventPublisher mediator,
     ILogger<CategoryWriteTools> logger) : IScopedDependency
 {
     private async Task<bool> CanEditAsync(KanbanBoard board) =>

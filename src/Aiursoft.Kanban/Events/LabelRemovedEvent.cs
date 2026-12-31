@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record LabelRemovedEvent(
@@ -8,4 +6,4 @@ public record LabelRemovedEvent(
     string LabelName,
     int BoardId,
     string ActorUserId
-) : INotification;
+) : IEvent;

@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record CardAssignedEvent(
@@ -7,4 +5,4 @@ public record CardAssignedEvent(
     string ActorUserId,
     string? OldAssigneeId,
     string? NewAssigneeId
-) : INotification;
+) : IEvent;

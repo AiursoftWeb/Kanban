@@ -8,7 +8,6 @@ using Aiursoft.Kanban.Notifications;
 using Aiursoft.Kanban.SDK.Models;
 using Aiursoft.Kanban.Services;
 using Aiursoft.Kanban.Services.Authentication;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -26,7 +25,7 @@ public sealed class CardApiController(
     IAuthorizationService authorizationService,
     KanbanApiAccessService access,
     CardCopyService cardCopyService,
-    IMediator mediator,
+    IEventPublisher mediator,
     ILogger<CardApiController> logger) : ControllerBase
 {
     private static readonly string[] LabelColors =
@@ -792,7 +791,7 @@ public sealed class CardApiController(
     }
 
     private async Task PublishSafelyAsync<TNotification>(TNotification notification)
-        where TNotification : INotification
+        where TNotification : IEvent
     {
         try
         {

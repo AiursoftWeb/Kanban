@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record ColumnStatusUpdatedEvent(
@@ -9,4 +7,4 @@ public record ColumnStatusUpdatedEvent(
     int NewStatus,
     int BoardId,
     string ActorUserId
-) : INotification;
+) : IEvent;

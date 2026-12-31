@@ -1,11 +1,10 @@
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Events;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.Kanban.Notifications.Handlers;
 
-public class CardMovedHandler(TemplateDbContext db) : INotificationHandler<CardMovedEvent>
+public class CardMovedHandler(TemplateDbContext db) : IEventHandler<CardMovedEvent>
 {
     public async Task Handle(CardMovedEvent e, CancellationToken ct)
     {

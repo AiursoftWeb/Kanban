@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record AgentToolExecutedEvent(
@@ -8,4 +6,4 @@ public record AgentToolExecutedEvent(
     string UserName,
     string Summary,
     IReadOnlyDictionary<string, object?> Arguments
-) : INotification;
+) : IEvent;

@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record BoardMovedEvent(
@@ -8,4 +6,4 @@ public record BoardMovedEvent(
     int OldOrder,
     int NewOrder,
     string ActorUserId
-) : INotification;
+) : IEvent;

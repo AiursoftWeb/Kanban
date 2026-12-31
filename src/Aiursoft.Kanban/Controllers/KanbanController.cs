@@ -8,7 +8,6 @@ using Aiursoft.Kanban.Services;
 using Aiursoft.Kanban.Services.FileStorage;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -25,7 +24,7 @@ public class KanbanController(
     IAuthorizationService authorizationService,
     CardCopyService cardCopyService,
     CardCreationDefaultsService cardCreationDefaults,
-    IMediator mediator,
+    IEventPublisher mediator,
     ILogger<KanbanController> logger) : Controller
 {
     private static readonly string[] LabelColors =
@@ -1786,7 +1785,7 @@ public class KanbanController(
     }
 
     private async Task PublishNotificationEventAsync<TNotification>(TNotification notification)
-        where TNotification : INotification
+        where TNotification : IEvent
     {
         try
         {

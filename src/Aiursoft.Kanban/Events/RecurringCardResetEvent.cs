@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record RecurringCardResetEvent(
@@ -10,4 +8,4 @@ public record RecurringCardResetEvent(
     int ToColumnId,
     string ToColumnName,
     int NewOrder
-) : INotification;
+) : IEvent;

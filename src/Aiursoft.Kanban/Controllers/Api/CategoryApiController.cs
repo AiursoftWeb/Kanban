@@ -7,7 +7,6 @@ using Aiursoft.Kanban.Events;
 using Aiursoft.Kanban.SDK.Models;
 using Aiursoft.Kanban.Services;
 using Aiursoft.Kanban.Services.Authentication;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -23,7 +22,7 @@ public sealed class CategoryApiController(
     TemplateDbContext db,
     UserManager<User> userManager,
     KanbanApiAccessService access,
-    IMediator mediator,
+    IEventPublisher mediator,
     ILogger<CategoryApiController> logger) : ControllerBase
 {
     [HttpPost("boards/{boardId:int}/categories")]

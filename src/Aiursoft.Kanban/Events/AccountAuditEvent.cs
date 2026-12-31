@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record AccountAuditEvent(
@@ -8,4 +6,4 @@ public record AccountAuditEvent(
     string? UserId,
     string? UserName,
     string Source = "Web"
-) : INotification;
+) : IEvent;

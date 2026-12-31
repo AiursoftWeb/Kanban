@@ -1,6 +1,5 @@
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Events;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace Aiursoft.Kanban.Services.Auditing;
@@ -8,31 +7,31 @@ namespace Aiursoft.Kanban.Services.Auditing;
 public class AuditEventHandlers(
     TemplateDbContext db,
     AuditLogService auditLogService) :
-    INotificationHandler<AccountAuditEvent>,
-    INotificationHandler<AgentToolExecutedEvent>,
-    INotificationHandler<BoardCreatedEvent>,
-    INotificationHandler<BoardDeletedEvent>,
-    INotificationHandler<BoardMovedEvent>,
-    INotificationHandler<BoardRenamedEvent>,
-    INotificationHandler<BoardSharedEvent>,
-    INotificationHandler<CardAssignedEvent>,
-    INotificationHandler<CardCommentAddedEvent>,
-    INotificationHandler<CardCommentDeletedEvent>,
-    INotificationHandler<CardCreatedEvent>,
-    INotificationHandler<CardDeletedEvent>,
-    INotificationHandler<CardMovedEvent>,
-    INotificationHandler<CardPriorityUpdatedEvent>,
-    INotificationHandler<CardTransferredEvent>,
-    INotificationHandler<CardUpdatedEvent>,
-    INotificationHandler<RecurringCardResetEvent>,
-    INotificationHandler<ColumnCreatedEvent>,
-    INotificationHandler<ColumnDeletedEvent>,
-    INotificationHandler<ColumnMovedEvent>,
-    INotificationHandler<ColumnRenamedEvent>,
-    INotificationHandler<ColumnStatusUpdatedEvent>,
-    INotificationHandler<LabelAddedEvent>,
-    INotificationHandler<LabelColorUpdatedEvent>,
-    INotificationHandler<LabelRemovedEvent>
+    IEventHandler<AccountAuditEvent>,
+    IEventHandler<AgentToolExecutedEvent>,
+    IEventHandler<BoardCreatedEvent>,
+    IEventHandler<BoardDeletedEvent>,
+    IEventHandler<BoardMovedEvent>,
+    IEventHandler<BoardRenamedEvent>,
+    IEventHandler<BoardSharedEvent>,
+    IEventHandler<CardAssignedEvent>,
+    IEventHandler<CardCommentAddedEvent>,
+    IEventHandler<CardCommentDeletedEvent>,
+    IEventHandler<CardCreatedEvent>,
+    IEventHandler<CardDeletedEvent>,
+    IEventHandler<CardMovedEvent>,
+    IEventHandler<CardPriorityUpdatedEvent>,
+    IEventHandler<CardTransferredEvent>,
+    IEventHandler<CardUpdatedEvent>,
+    IEventHandler<RecurringCardResetEvent>,
+    IEventHandler<ColumnCreatedEvent>,
+    IEventHandler<ColumnDeletedEvent>,
+    IEventHandler<ColumnMovedEvent>,
+    IEventHandler<ColumnRenamedEvent>,
+    IEventHandler<ColumnStatusUpdatedEvent>,
+    IEventHandler<LabelAddedEvent>,
+    IEventHandler<LabelColorUpdatedEvent>,
+    IEventHandler<LabelRemovedEvent>
 {
     public Task Handle(AccountAuditEvent e, CancellationToken ct)
     {

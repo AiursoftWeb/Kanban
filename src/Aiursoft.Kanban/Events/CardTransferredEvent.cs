@@ -1,5 +1,3 @@
-using MediatR;
-
 namespace Aiursoft.Kanban.Events;
 
 public record CardTransferredEvent(
@@ -9,4 +7,4 @@ public record CardTransferredEvent(
     int OriginalCardId,
     string SourceBoardName,
     string SourceColumnName
-) : INotification;
+) : IEvent;

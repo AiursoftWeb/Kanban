@@ -1,7 +1,6 @@
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Events;
 using Aiursoft.Kanban.Services;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -15,7 +14,7 @@ public class CategoriesController(
     TemplateDbContext db,
     UserManager<User> userManager,
     KanbanApiAccessService access,
-    IMediator mediator,
+    IEventPublisher mediator,
     ILogger<CategoriesController> logger) : Controller
 {
     [HttpPost]
