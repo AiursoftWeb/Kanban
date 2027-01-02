@@ -1635,7 +1635,8 @@ public sealed class KanbanApiTests : TestBase
         Assert.IsNotNull(visible);
         Assert.IsTrue(visible.IsPublic);
         Assert.EndsWith($"/{created.Id}", visible.PublicUrl);
-        Assert.IsTrue(visible.AvailableUsers.Any(user => user.Id == targetUserId));
+        Assert.IsEmpty(visible.AvailableUsers);
+        Assert.IsEmpty(visible.AvailableRoles);
 
         using var addShareResponse = await Http.PostAsync(
             $"/api/v1/boards/{created.Id}/shares",

@@ -3,6 +3,7 @@ using Aiursoft.AiurProtocol.Server;
 using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.SDK.Models;
+using Aiursoft.Kanban.Services.Access;
 using Aiursoft.Kanban.Services.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -54,6 +55,7 @@ public sealed class DashboardApiController(
             .Select(share => ToBoardDto(share.Board, now, share.Permission))
             .ToList();
 
+        var readableBoardIds = await KanbanAccessService.GetReadableBoardIdsAsync(db, userId);
         var assignedTasksQuery = db.KanbanCards
             .Include(card => card.CardLabels)
                 .ThenInclude(link => link.Label)
@@ -61,6 +63,7 @@ public sealed class DashboardApiController(
                 .ThenInclude(column => column.Board)
             .Include(card => card.AssignedUser)
             .Where(card => card.AssignedUserId == userId &&
+                readableBoardIds.Contains(card.Column.BoardId) &&
                 card.Column.ColumnStatus != ColumnStatus.Completed);
         var assignedTaskCount = await assignedTasksQuery.CountAsync();
         var overdueTaskCount = await assignedTasksQuery

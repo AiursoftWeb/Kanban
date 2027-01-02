@@ -7,6 +7,8 @@ public class AddShareViewModel
 {
     public string? TargetUserId { get; set; }
 
+    public string? TargetUserIdentifier { get; set; }
+
     public string? TargetRoleId { get; set; }
 
     [Required]

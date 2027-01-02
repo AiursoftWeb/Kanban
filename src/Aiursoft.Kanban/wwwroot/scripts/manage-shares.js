@@ -7,7 +7,10 @@
     const addForm = document.getElementById('add-share-form');
     const roleSelect = document.getElementById('roleSelect');
     const userId = document.getElementById('selectedUserId');
-    const recipientPrompt = () => (userId.disabled ? roleSelect : userId).options[0].textContent;
+    const recipientPrompt = () => {
+        const active = (roleSelect && !roleSelect.disabled) ? roleSelect : userId;
+        return active?.options?.[0]?.textContent ?? text('noUsers', 'No users found. Try another name or email.');
+    };
     const visibilityForm = document.getElementById('visibility-form');
     const linkAccess = document.getElementById('link-access');
 
@@ -20,10 +23,11 @@
     }
 
     page.querySelectorAll('input[name="shareType"]').forEach(radio => radio.addEventListener('change', () => {
-        const isUser = document.getElementById('shareTypeUser').checked;
-        document.getElementById('role-selection').hidden = isUser;
+        const isUser = document.getElementById('shareTypeUser')?.checked ?? true;
+        const roleSection = document.getElementById('role-selection');
+        if (roleSection) roleSection.hidden = isUser;
         document.getElementById('user-selection').hidden = !isUser;
-        roleSelect.disabled = isUser;
+        if (roleSelect) roleSelect.disabled = isUser;
         userId.disabled = !isUser;
     }));
 
@@ -37,10 +41,10 @@
     page.querySelectorAll('form').forEach(form => form.addEventListener('submit', async event => {
         event.preventDefault();
         if (form.dataset.busy === 'true') return;
-        if (form === addForm && ((!roleSelect.disabled && !roleSelect.value) ||
-            (!userId.disabled && !userId.value))) {
+        if (form === addForm && ((roleSelect && !roleSelect.disabled && !roleSelect.value) ||
+            (!userId.disabled && !userId.value.trim()))) {
             showError(form, recipientPrompt());
-            (userId.disabled ? roleSelect : userId).focus();
+            ((roleSelect && !roleSelect.disabled) ? roleSelect : userId).focus();
             return;
         }
         if (form.classList.contains('remove-share-form') && !window.confirm(text('remove', 'Remove this share? Other access may still apply.'))) return;

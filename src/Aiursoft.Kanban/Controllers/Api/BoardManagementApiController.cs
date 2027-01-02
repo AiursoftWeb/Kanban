@@ -401,25 +401,36 @@ public sealed class BoardManagementApiController(
         var roleNames = await db.Roles
             .Where(role => roleIds.Contains(role.Id))
             .ToDictionaryAsync(role => role.Id, role => role.Name ?? role.Id);
-        var availableUsers = await db.Users
-            .Where(user => user.Id != userId)
-            .OrderBy(user => user.DisplayName)
-            .Select(user => new ShareTargetDto
-            {
-                Id = user.Id,
-                Name = user.UserName == null
-                    ? user.DisplayName
-                    : user.DisplayName + " (" + user.UserName + ")"
-            })
-            .ToListAsync();
-        var availableRoles = await db.Roles
-            .OrderBy(role => role.Name)
-            .Select(role => new ShareTargetDto
-            {
-                Id = role.Id,
-                Name = role.Name ?? role.Id
-            })
-            .ToListAsync();
+        var canManageAnyBoardShare =
+            (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanManageAnyBoardShare)).Succeeded;
+        var canReadUsers = canManageAnyBoardShare ||
+            (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanReadUsers)).Succeeded;
+        var canReadRoles = canManageAnyBoardShare ||
+            (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanReadRoles)).Succeeded;
+
+        var availableUsers = canReadUsers
+            ? await db.Users
+                .Where(user => user.Id != userId)
+                .OrderBy(user => user.DisplayName)
+                .Select(user => new ShareTargetDto
+                {
+                    Id = user.Id,
+                    Name = user.UserName == null
+                        ? user.DisplayName
+                        : user.DisplayName + " (" + user.UserName + ")"
+                })
+                .ToListAsync()
+            : [];
+        var availableRoles = canReadRoles
+            ? await db.Roles
+                .OrderBy(role => role.Name)
+                .Select(role => new ShareTargetDto
+                {
+                    Id = role.Id,
+                    Name = role.Name ?? role.Id
+                })
+                .ToListAsync()
+            : [];
 
         return new BoardSharingResponse
         {

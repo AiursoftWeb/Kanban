@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using Aiursoft.Canon.BackgroundJobs;
 using Aiursoft.Kanban.Entities;
+using Aiursoft.Kanban.Services.Access;
 using Aiursoft.Kanban.Services.Agent.Subagent;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -195,9 +196,11 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
                 .AnyAsync(r => r.UserId == userId && r.WeekStart == weekStart);
             if (hasReport) continue;
 
-            // Check if user has completed cards this week
+            // Check if user has completed cards this week on boards they can still read
+            var readableBoardIds = await KanbanAccessService.GetReadableBoardIdsAsync(_db, userId);
             var hasCompletedCards = await _db.KanbanCards
                 .AnyAsync(c => c.AssignedUserId == userId
+                            && readableBoardIds.Contains(c.Column.BoardId)
                             && c.Column.ColumnStatus == ColumnStatus.Completed
                             && c.ActualEndTime >= weekStart
                             && c.ActualEndTime < weekEnd);
@@ -240,10 +243,12 @@ public class WeeklyReportBackgroundJob : IBackgroundJob
         sb.AppendLine("GetMyTasks, GetUserBoards, or GetCardsByDateRange.");
         sb.AppendLine();
 
+        var readableBoardIds = await KanbanAccessService.GetReadableBoardIdsAsync(db, userId);
         var completedCards = await db.KanbanCards
             .Include(c => c.Category)
             .Include(c => c.Column).ThenInclude(col => col.Board)
             .Where(c => c.AssignedUserId == userId
+                && readableBoardIds.Contains(c.Column.BoardId)
                 && c.Column.ColumnStatus == ColumnStatus.Completed
                 && c.ActualEndTime >= weekStart
                 && c.ActualEndTime < weekEnd)

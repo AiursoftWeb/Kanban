@@ -72,6 +72,59 @@ public class KanbanAccessService : IScopedDependency
         return (await GetAccessibleBoardUserIdsAsync(board)).Contains(assignedUserId);
     }
 
+    public static async Task<HashSet<int>> GetReadableBoardIdsAsync(
+        TemplateDbContext db, string userId, CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(userId)) return [];
+
+        var userRoleIds = await db.UserRoles
+            .Where(ur => ur.UserId == userId)
+            .Select(ur => ur.RoleId)
+            .ToListAsync(ct);
+
+        var ownedOrPublicIds = await db.KanbanBoards
+            .Where(b => b.UserId == userId || b.IsPublic)
+            .Select(b => b.Id)
+            .ToListAsync(ct);
+
+        var sharedIds = await db.BoardShares
+            .Where(s => s.SharedWithUserId == userId ||
+                        (s.SharedWithRoleId != null && userRoleIds.Contains(s.SharedWithRoleId)))
+            .Select(s => s.BoardId)
+            .Distinct()
+            .ToListAsync(ct);
+
+        var readable = new HashSet<int>(ownedOrPublicIds);
+        readable.UnionWith(sharedIds);
+        return readable;
+    }
+
+    public static HashSet<int> GetReadableBoardIds(TemplateDbContext db, string userId)
+    {
+        if (string.IsNullOrWhiteSpace(userId)) return [];
+
+        var userRoleIds = db.UserRoles
+            .Where(ur => ur.UserId == userId)
+            .Select(ur => ur.RoleId)
+            .ToList();
+
+        var ownedOrPublicIds = db.KanbanBoards
+            .Where(b => b.UserId == userId || b.IsPublic)
+            .Select(b => b.Id)
+            .ToList();
+
+        var sharedIds = db.BoardShares
+            .Where(s => s.SharedWithUserId == userId ||
+                        (s.SharedWithRoleId != null && userRoleIds.Contains(s.SharedWithRoleId)))
+            .Select(s => s.BoardId)
+            .Distinct()
+            .ToList();
+
+        var readable = new HashSet<int>(ownedOrPublicIds);
+        readable.UnionWith(sharedIds);
+        return readable;
+    }
+
     public static string? GetUserDisplayName(User? user)
     {
         return user == null ? null : string.IsNullOrWhiteSpace(user.DisplayName)

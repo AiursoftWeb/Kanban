@@ -1,5 +1,6 @@
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Events;
+using Aiursoft.Kanban.Services.Access;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ModelContextProtocol.Server;
@@ -118,7 +119,7 @@ public class ProductionAgentExecutor(
 
                         if (isWrite && !options.AutoApproveWrites)
                         {
-                            var advice = await CreateAdvice(sp, conversationId, tu);
+                            var advice = await CreateAdvice(sp, conversationId, conversation.UserId, tu);
                             cancellationToken.ThrowIfCancellationRequested();
                             adviceIds.Add(advice.Id);
                             continue;
@@ -250,13 +251,14 @@ public class ProductionAgentExecutor(
     private async Task<Advice> CreateAdvice(
         IServiceProvider sp,
         Guid conversationId,
+        string userId,
         ClaudeContentBlock toolUse)
     {
         var tool = _toolRegistry.GetTool(toolUse.Name ?? "");
         var displayName = tool?.ProtocolTool.Title ?? toolUse.Name ?? "";
         var description = tool?.ProtocolTool.Description ?? "";
         var args = toolUse.Input ?? new Dictionary<string, object?>();
-        var result = await BuildParameterDisplay(sp, toolUse.Name ?? "", args);
+        var result = await BuildParameterDisplay(sp, userId, toolUse.Name ?? "", args);
         var advice = _adviceService.Create(
             conversationId: conversationId,
             toolName: toolUse.Name ?? "",
@@ -622,6 +624,7 @@ public class ProductionAgentExecutor(
 
     private static async Task<ParameterDisplayResult> BuildParameterDisplay(
         IServiceProvider sp,
+        string userId,
         string toolName,
         Dictionary<string, object?> args)
     {
@@ -679,11 +682,11 @@ public class ProductionAgentExecutor(
             });
         }
 
-        // Batch-load entity names for better readability
+        // Batch-load entity names for better readability (strictly scoped to caller's readable boards)
         string? resolvedName = null;
         try
         {
-            resolvedName = await ResolveDisplayName(sp, toolName, args);
+            resolvedName = await ResolveDisplayName(sp, userId, toolName, args);
         }
         catch
         {
@@ -704,10 +707,18 @@ public class ProductionAgentExecutor(
     /// <summary>
     /// Looks up entity names for IDs used in tool arguments,
     /// producing a human-readable summary line (e.g. 'Card "Fix login" on Board "Sprint 1" → Column "Done"').
-    /// Returns null when no names could be resolved.
+    /// Only resolves entities belonging to boards the caller can currently read, preventing cross-tenant IDOR.
+    /// Returns null when no authorized names could be resolved.
     /// </summary>
-    private static async Task<string?> ResolveDisplayName(IServiceProvider sp, string toolName, Dictionary<string, object?> args)
+    internal static async Task<string?> ResolveDisplayName(
+        IServiceProvider sp,
+        string userId,
+        string toolName,
+        Dictionary<string, object?> args)
     {
+        if (string.IsNullOrWhiteSpace(userId))
+            return null;
+
         // Only resolve for tools where the context helps
         var relevantTools = new HashSet<string>
         {
@@ -723,17 +734,24 @@ public class ProductionAgentExecutor(
 
         await using var scope = sp.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
+        var access = scope.ServiceProvider.GetRequiredService<KanbanAccessService>();
+        var readableBoardIds = await KanbanAccessService.GetReadableBoardIdsAsync(db, userId);
 
         var parts = new List<string>();
+        KanbanBoard? authorizedContextBoard = null;
 
         // Resolve cardId
         if (args.TryGetValue("cardId", out var cardIdObj) && cardIdObj != null)
         {
             if (int.TryParse(cardIdObj.ToString(), out var cardId) && cardId > 0)
             {
-                var card = await db.KanbanCards.FindAsync(cardId);
-                if (card != null)
+                var card = await db.KanbanCards
+                    .Include(c => c.Column)
+                        .ThenInclude(col => col.Board)
+                    .FirstOrDefaultAsync(c => c.Id == cardId);
+                if (card != null && readableBoardIds.Contains(card.Column.BoardId))
                 {
+                    authorizedContextBoard ??= card.Column.Board;
                     parts.Add($"Card \"{card.Title}\"");
                 }
             }
@@ -751,13 +769,28 @@ public class ProductionAgentExecutor(
                         cardIds.Add(cid);
                 }
             }
+            else if (cardIdsObj is IEnumerable<object?> enumerable)
+            {
+                foreach (var item in enumerable)
+                {
+                    if (item != null && int.TryParse(item.ToString(), out var cid))
+                        cardIds.Add(cid);
+                }
+            }
         }
         if (cardIds.Count > 0)
         {
-            var cards = await db.KanbanCards.Where(c => cardIds.Contains(c.Id)).ToListAsync();
-            var titles = cards.Select(c => $"\"{c.Title}\"").ToList();
-            if (titles.Count > 0)
+            var cards = await db.KanbanCards
+                .Include(c => c.Column)
+                    .ThenInclude(col => col.Board)
+                .Where(c => cardIds.Contains(c.Id) && readableBoardIds.Contains(c.Column.BoardId))
+                .ToListAsync();
+            if (cards.Count > 0)
+            {
+                authorizedContextBoard ??= cards[0].Column.Board;
+                var titles = cards.Select(c => $"\"{c.Title}\"").ToList();
                 parts.Add($"Cards: {string.Join(", ", titles)}");
+            }
         }
 
         // Resolve columnId
@@ -765,9 +798,12 @@ public class ProductionAgentExecutor(
         {
             if (int.TryParse(colIdObj.ToString(), out var colId) && colId > 0)
             {
-                var col = await db.KanbanColumns.FindAsync(colId);
-                if (col != null)
+                var col = await db.KanbanColumns
+                    .Include(c => c.Board)
+                    .FirstOrDefaultAsync(c => c.Id == colId);
+                if (col != null && readableBoardIds.Contains(col.BoardId))
                 {
+                    authorizedContextBoard ??= col.Board;
                     parts.Add($"Column \"{col.Name}\"");
                 }
             }
@@ -778,9 +814,12 @@ public class ProductionAgentExecutor(
         {
             if (int.TryParse(tgtColIdObj.ToString(), out var tgtColId) && tgtColId > 0)
             {
-                var col = await db.KanbanColumns.FindAsync(tgtColId);
-                if (col != null)
+                var col = await db.KanbanColumns
+                    .Include(c => c.Board)
+                    .FirstOrDefaultAsync(c => c.Id == tgtColId);
+                if (col != null && readableBoardIds.Contains(col.BoardId))
                 {
+                    authorizedContextBoard ??= col.Board;
                     parts.Add($"Target \"{col.Name}\"");
                 }
             }
@@ -792,15 +831,16 @@ public class ProductionAgentExecutor(
             if (int.TryParse(boardIdObj.ToString(), out var boardId) && boardId > 0)
             {
                 var board = await db.KanbanBoards.FindAsync(boardId);
-                if (board != null)
+                if (board != null && readableBoardIds.Contains(board.Id))
                 {
+                    authorizedContextBoard ??= board;
                     parts.Add($"Board \"{board.Name}\"");
                 }
             }
         }
 
-        // Resolve labelId
-        if (args.TryGetValue("labelId", out var labelIdObj) && labelIdObj != null)
+        // Resolve labelId only when tied to an authorized board context
+        if (authorizedContextBoard != null && args.TryGetValue("labelId", out var labelIdObj) && labelIdObj != null)
         {
             if (int.TryParse(labelIdObj.ToString(), out var labelId) && labelId > 0)
             {
@@ -817,26 +857,34 @@ public class ProductionAgentExecutor(
         {
             if (int.TryParse(catIdObj.ToString(), out var catId) && catId > 0)
             {
-                var category = await db.KanbanCategories.FindAsync(catId);
-                if (category != null)
+                var category = await db.KanbanCategories
+                    .Include(c => c.Board)
+                    .FirstOrDefaultAsync(c => c.Id == catId);
+                if (category != null && readableBoardIds.Contains(category.BoardId))
                 {
+                    authorizedContextBoard ??= category.Board;
                     parts.Add($"Category \"{category.Name}\"");
                 }
             }
         }
 
-        // Resolve assignedUserId → user name
+        // Resolve assignedUserId → user name only for self or assignable members of the authorized board
         if (args.TryGetValue("assignedUserId", out var assigneeIdObj) && assigneeIdObj != null)
         {
             var assigneeId = assigneeIdObj.ToString();
             if (!string.IsNullOrWhiteSpace(assigneeId))
             {
-                var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
-                var user = await userManager.FindByIdAsync(assigneeId);
-                if (user != null)
+                var canResolveAssignee = assigneeId == userId ||
+                    (authorizedContextBoard != null && await access.CanAssignUserToBoardAsync(authorizedContextBoard, assigneeId));
+                if (canResolveAssignee)
                 {
-                    var displayName = user.UserName ?? user.Email ?? assigneeId;
-                    parts.Add($"Assignee \"{displayName}\"");
+                    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+                    var user = await userManager.FindByIdAsync(assigneeId);
+                    if (user != null)
+                    {
+                        var displayName = KanbanAccessService.GetUserDisplayName(user) ?? assigneeId;
+                        parts.Add($"Assignee \"{displayName}\"");
+                    }
                 }
             }
         }

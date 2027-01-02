@@ -4,6 +4,7 @@ using Aiursoft.AiurProtocol.Server.Attributes;
 using Aiursoft.Kanban.Authorization;
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.SDK.Models;
+using Aiursoft.Kanban.Services.Access;
 using Aiursoft.Kanban.Services.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -49,13 +50,14 @@ public sealed class TaskApiController(
         var normalizedLabelMode = NormalizeLabelMode(labelMode);
         var normalizedSort = NormalizeSort(sort);
         var selectedLabelIds = ParseLabelIds(labelIds);
+        var readableBoardIds = await KanbanAccessService.GetReadableBoardIdsAsync(db, queryUserId);
         var cardsQuery = db.KanbanCards
             .Include(card => card.CardLabels)
                 .ThenInclude(link => link.Label)
             .Include(card => card.Column)
                 .ThenInclude(column => column.Board)
             .Include(card => card.AssignedUser)
-            .Where(card => card.AssignedUserId == queryUserId);
+            .Where(card => card.AssignedUserId == queryUserId && readableBoardIds.Contains(card.Column.BoardId));
 
         cardsQuery = normalizedStatus switch
         {

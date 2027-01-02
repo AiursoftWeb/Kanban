@@ -33,7 +33,7 @@
     {
         var shares = Model.ExistingShares.Where(share => share.Permission == permission).ToList();
         var roles = DescribeRecipients(shares.Where(share => share.SharedWithRoleId != null).DistinctBy(share => share.SharedWithRoleId)
-            .Select(share => Model.AvailableRoles.FirstOrDefault(role => role.Id == share.SharedWithRoleId)?.Name ?? share.SharedWithRoleId!), true);
+            .Select(share => Model.ExistingShareRoleNames.GetValueOrDefault(share.SharedWithRoleId!) ?? Model.AvailableRoles.FirstOrDefault(role => role.Id == share.SharedWithRoleId)?.Name ?? share.SharedWithRoleId!), true);
         var users = DescribeRecipients(shares.Where(share => share.SharedWithUserId != null).DistinctBy(share => share.SharedWithUserId)
             .Select(share => share.SharedWithUser?.DisplayName ?? share.SharedWithUserId!), false);
         var recipients = string.IsNullOrEmpty(roles) ? users : string.IsNullOrEmpty(users) ? roles : string.Format(@Localizer["{0}, {1}"].Value, roles, users);
@@ -112,7 +112,7 @@
                                     <span class="d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;"><i class="align-middle" data-lucide="@(share.SharedWithUserId != null ? "user" : "users")" aria-hidden="true"></i></span>
                                 }
                                 <div>
-                                    <div class="fw-semibold">@(share.SharedWithUserId != null ? share.SharedWithUser?.DisplayName ?? share.SharedWithUserId : Model.AvailableRoles.FirstOrDefault(r => r.Id == share.SharedWithRoleId)?.Name ?? share.SharedWithRoleId)</div>
+                                    <div class="fw-semibold">@(share.SharedWithUserId != null ? share.SharedWithUser?.DisplayName ?? share.SharedWithUserId : Model.ExistingShareRoleNames.GetValueOrDefault(share.SharedWithRoleId!) ?? Model.AvailableRoles.FirstOrDefault(r => r.Id == share.SharedWithRoleId)?.Name ?? share.SharedWithRoleId)</div>
                                     <div class="small text-muted">
                                         @if (share.SharedWithUserId != null)
                                         {
@@ -153,36 +153,49 @@
             <details id="add-share-details" class="mt-3 border-top pt-3">
                 <summary class="fw-semibold">@Localizer["Add access"]</summary>
                 <form asp-action="AddShare" asp-route-id="@Model.BoardId" method="post" id="add-share-form" class="mt-3">
-                    <fieldset class="mb-3">
-                        <legend class="form-label fs-6">@Localizer["Share with"]</legend>
-                        <div class="btn-group" role="group" aria-label="@Localizer["Share with"]">
-                            <input type="radio" class="btn-check" name="shareType" id="shareTypeRole" value="role" checked>
-                            <label class="btn btn-outline-primary" for="shareTypeRole">@Localizer["Role"]</label>
-                            <input type="radio" class="btn-check" name="shareType" id="shareTypeUser" value="user">
-                            <label class="btn btn-outline-primary" for="shareTypeUser">@Localizer["User"]</label>
-                        </div>
-                    </fieldset>
+                    @if (Model.CanBrowseRoles)
+                    {
+                        <fieldset class="mb-3">
+                            <legend class="form-label fs-6">@Localizer["Share with"]</legend>
+                            <div class="btn-group" role="group" aria-label="@Localizer["Share with"]">
+                                <input type="radio" class="btn-check" name="shareType" id="shareTypeRole" value="role" checked>
+                                <label class="btn btn-outline-primary" for="shareTypeRole">@Localizer["Role"]</label>
+                                <input type="radio" class="btn-check" name="shareType" id="shareTypeUser" value="user">
+                                <label class="btn btn-outline-primary" for="shareTypeUser">@Localizer["User"]</label>
+                            </div>
+                        </fieldset>
+                    }
                     <div class="row g-3 align-items-end">
                         <div class="col-md-7">
-                            <div id="role-selection">
-                                <label class="form-label" for="roleSelect">@Localizer["Role"]</label>
-                                <select class="form-select" name="TargetRoleId" id="roleSelect" required>
-                                    <option value="">@Localizer["Select a role..."]</option>
-                                    @foreach (var role in Model.AvailableRoles)
-                                    {
-                                        <option value="@role.Id">@role.Name</option>
-                                    }
-                                </select>
-                            </div>
-                            <div id="user-selection" hidden>
+                            @if (Model.CanBrowseRoles)
+                            {
+                                <div id="role-selection">
+                                    <label class="form-label" for="roleSelect">@Localizer["Role"]</label>
+                                    <select class="form-select" name="TargetRoleId" id="roleSelect" required>
+                                        <option value="">@Localizer["Select a role..."]</option>
+                                        @foreach (var role in Model.AvailableRoles)
+                                        {
+                                            <option value="@role.Id">@role.Name</option>
+                                        }
+                                    </select>
+                                </div>
+                            }
+                            <div id="user-selection" hidden="@Model.CanBrowseRoles">
                                 <label class="form-label" for="selectedUserId">@Localizer["User"]</label>
-                                <select class="form-select" name="TargetUserId" id="selectedUserId" disabled required>
-                                    <option value="">@Localizer["Select a user..."]</option>
-                                    @foreach (var user in Model.AvailableUsers)
-                                    {
-                                        <option value="@user.Id">@user.DisplayName (@user.Email)</option>
-                                    }
-                                </select>
+                                @if (Model.CanBrowseUsers)
+                                {
+                                    <select class="form-select" name="TargetUserId" id="selectedUserId" disabled="@Model.CanBrowseRoles" required>
+                                        <option value="">@Localizer["Select a user..."]</option>
+                                        @foreach (var user in Model.AvailableUsers)
+                                        {
+                                            <option value="@user.Id">@(string.IsNullOrWhiteSpace(user.UserName) ? user.DisplayName : $"{user.DisplayName} ({user.UserName})")</option>
+                                        }
+                                    </select>
+                                }
+                                else
+                                {
+                                    <input type="text" class="form-control" name="TargetUserIdentifier" id="selectedUserId" disabled="@Model.CanBrowseRoles" required autocomplete="off" placeholder="@Localizer["Select a user..."]" />
+                                }
                             </div>
                         </div>
                         <div class="col-md-5">

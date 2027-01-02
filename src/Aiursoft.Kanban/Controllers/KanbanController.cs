@@ -1350,13 +1350,34 @@ public class KanbanController(
 
         var userId = userManager.GetUserId(User)!;
         var isOwner = board.UserId == userId;
-        var canManage = isOwner ||
+        var canManageAnyBoardShare =
             (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanManageAnyBoardShare)).Succeeded;
+        var canManage = isOwner || canManageAnyBoardShare;
 
         if (!canManage) return NotFound();
 
-        var allRoles = await db.Roles.ToListAsync();
-        var allUsers = await db.Users.Where(u => u.Id != userId).ToListAsync();
+        var canBrowseRoles = canManageAnyBoardShare ||
+            (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanReadRoles)).Succeeded;
+        var canBrowseUsers = canManageAnyBoardShare ||
+            (await authorizationService.AuthorizeAsync(User, AppPermissionNames.CanReadUsers)).Succeeded;
+
+        var existingRoleIds = board.BoardShares
+            .Where(s => s.SharedWithRoleId != null)
+            .Select(s => s.SharedWithRoleId!)
+            .Distinct()
+            .ToList();
+        var existingShareRoleNames = existingRoleIds.Count == 0
+            ? new Dictionary<string, string>()
+            : await db.Roles
+                .Where(r => existingRoleIds.Contains(r.Id))
+                .ToDictionaryAsync(r => r.Id, r => r.Name ?? r.Id);
+
+        var allRoles = canBrowseRoles
+            ? await db.Roles.OrderBy(r => r.Name).ToListAsync()
+            : [];
+        var allUsers = canBrowseUsers
+            ? await db.Users.Where(u => u.Id != userId).OrderBy(u => u.DisplayName).ToListAsync()
+            : [];
         var publicLink = Url.Action("View", "PublicKanban", new { boardId = board.Id }, Request.Scheme);
 
         return this.StackView(new ManageSharesViewModel(board.Name)
@@ -1367,6 +1388,9 @@ public class KanbanController(
             IsArchived = board.IsArchived,
             PublicLink = publicLink,
             ExistingShares = board.BoardShares.OrderByDescending(s => s.CreationTime).ToList(),
+            ExistingShareRoleNames = existingShareRoleNames,
+            CanBrowseRoles = canBrowseRoles,
+            CanBrowseUsers = canBrowseUsers,
             AvailableRoles = allRoles,
             AvailableUsers = allUsers
         });
@@ -1413,10 +1437,27 @@ public class KanbanController(
         if (!ModelState.IsValid)
             return RedirectToAction(nameof(ManageShares), new { id, error = "invalid" });
 
-        var targetUserId = string.IsNullOrWhiteSpace(model.TargetUserId) ? null : model.TargetUserId;
-        var targetRoleId = string.IsNullOrWhiteSpace(model.TargetRoleId) ? null : model.TargetRoleId;
+        var targetUserId = string.IsNullOrWhiteSpace(model.TargetUserId) ? null : model.TargetUserId.Trim();
+        var targetRoleId = string.IsNullOrWhiteSpace(model.TargetRoleId) ? null : model.TargetRoleId.Trim();
+
+        if (targetUserId == null && !string.IsNullOrWhiteSpace(model.TargetUserIdentifier))
+        {
+            var normalizedIdentifier = model.TargetUserIdentifier.Trim().ToUpperInvariant();
+            targetUserId = await db.Users
+                .Where(u => u.Id != userId &&
+                            (u.NormalizedEmail == normalizedIdentifier ||
+                             u.NormalizedUserName == normalizedIdentifier))
+                .Select(u => u.Id)
+                .FirstOrDefaultAsync();
+        }
 
         if (targetUserId == null && targetRoleId == null)
+            return RedirectToAction(nameof(ManageShares), new { id, error = "invalid" });
+
+        if (targetUserId != null && (targetUserId == userId || !await db.Users.AnyAsync(u => u.Id == targetUserId)))
+            return RedirectToAction(nameof(ManageShares), new { id, error = "invalid" });
+
+        if (targetRoleId != null && !await db.Roles.AnyAsync(r => r.Id == targetRoleId))
             return RedirectToAction(nameof(ManageShares), new { id, error = "invalid" });
 
         var exists = await db.BoardShares.AnyAsync(s =>

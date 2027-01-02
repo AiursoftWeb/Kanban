@@ -41,24 +41,49 @@ public static class CardSubscriptionService
         var subscriptions = await db.KanbanCardSubscriptions
             .Where(subscription => subscription.Card.Column.BoardId == boardId)
             .ToListAsync(ct);
-        if (subscriptions.Count == 0) return;
+        if (subscriptions.Count > 0)
+        {
+            var allowedSubscriberIds = await NotificationRecipientFilter.KeepUsersWithBoardReadAccess(
+                db, boardId, subscriptions.Select(subscription => subscription.UserId), ct);
+            db.KanbanCardSubscriptions.RemoveRange(
+                subscriptions.Where(subscription => !allowedSubscriberIds.Contains(subscription.UserId)));
+        }
 
-        var allowedUserIds = await NotificationRecipientFilter.KeepUsersWithBoardReadAccess(
-            db, boardId, subscriptions.Select(subscription => subscription.UserId), ct);
-        db.KanbanCardSubscriptions.RemoveRange(
-            subscriptions.Where(subscription => !allowedUserIds.Contains(subscription.UserId)));
+        await UnassignCardsWithoutBoardAccessAsync(db, boardId, ct);
+    }
+
+    public static async Task UnassignCardsWithoutBoardAccessAsync(
+        TemplateDbContext db, int boardId, CancellationToken ct = default)
+    {
+        var assignedCards = await db.KanbanCards
+            .Where(card => card.Column.BoardId == boardId && card.AssignedUserId != null)
+            .ToListAsync(ct);
+        if (assignedCards.Count == 0) return;
+
+        var allowedAssigneeIds = await NotificationRecipientFilter.KeepUsersWithBoardReadAccess(
+            db, boardId, assignedCards.Select(card => card.AssignedUserId!), ct);
+        foreach (var card in assignedCards.Where(card => !allowedAssigneeIds.Contains(card.AssignedUserId!)))
+        {
+            card.AssignedUserId = null;
+        }
     }
 
     public static async Task RemoveUserSubscriptionsWithoutBoardAccessAsync(
         TemplateDbContext db, string userId, CancellationToken ct = default)
     {
-        var boardIds = await db.KanbanCardSubscriptions
+        var subscriptionBoardIds = await db.KanbanCardSubscriptions
             .Where(subscription => subscription.UserId == userId)
             .Select(subscription => subscription.Card.Column.BoardId)
             .Distinct()
             .ToListAsync(ct);
 
-        foreach (var boardId in boardIds)
+        var assignedBoardIds = await db.KanbanCards
+            .Where(card => card.AssignedUserId == userId)
+            .Select(card => card.Column.BoardId)
+            .Distinct()
+            .ToListAsync(ct);
+
+        foreach (var boardId in subscriptionBoardIds.Union(assignedBoardIds))
         {
             var allowedUserIds = await NotificationRecipientFilter.KeepUsersWithBoardReadAccess(
                 db, boardId, new[] { userId }, ct);
@@ -69,6 +94,15 @@ public static class CardSubscriptionService
                                        subscription.Card.Column.BoardId == boardId)
                 .ToListAsync(ct);
             db.KanbanCardSubscriptions.RemoveRange(subscriptions);
+
+            var assignedCards = await db.KanbanCards
+                .Where(card => card.AssignedUserId == userId &&
+                               card.Column.BoardId == boardId)
+                .ToListAsync(ct);
+            foreach (var card in assignedCards)
+            {
+                card.AssignedUserId = null;
+            }
         }
     }
 }

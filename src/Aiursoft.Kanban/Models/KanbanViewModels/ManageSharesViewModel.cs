@@ -17,6 +17,9 @@ public class ManageSharesViewModel : UiStackLayoutViewModel
     public bool IsArchived { get; init; }
     public string? PublicLink { get; init; }
     public required List<BoardShare> ExistingShares { get; init; }
+    public Dictionary<string, string> ExistingShareRoleNames { get; init; } = [];
+    public bool CanBrowseRoles { get; init; }
+    public bool CanBrowseUsers { get; init; }
     public required List<IdentityRole> AvailableRoles { get; init; }
     public required List<User> AvailableUsers { get; init; }
 }

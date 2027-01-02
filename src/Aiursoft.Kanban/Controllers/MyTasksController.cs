@@ -2,6 +2,7 @@ using Aiursoft.Kanban.Authorization;
 using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Models.MyTasksViewModels;
 using Aiursoft.Kanban.Services;
+using Aiursoft.Kanban.Services.Access;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -55,13 +56,14 @@ public class MyTasksController(
         var normalizedSort = NormalizeSort(sort);
         var selectedLabelIds = ParseLabelIds(labelIds);
 
+        var readableBoardIds = await KanbanAccessService.GetReadableBoardIdsAsync(db, queryUserId);
         var cardsQuery = db.KanbanCards
             .Include(card => card.CardLabels)
                 .ThenInclude(link => link.Label)
             .Include(card => card.Column)
                 .ThenInclude(column => column.Board)
             .Include(card => card.AssignedUser)
-            .Where(card => card.AssignedUserId == queryUserId);
+            .Where(card => card.AssignedUserId == queryUserId && readableBoardIds.Contains(card.Column.BoardId));
 
         cardsQuery = normalizedStatus switch
         {

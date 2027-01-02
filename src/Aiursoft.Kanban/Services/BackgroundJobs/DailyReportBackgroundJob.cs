@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using Aiursoft.Canon.BackgroundJobs;
 using Aiursoft.Kanban.Entities;
+using Aiursoft.Kanban.Services.Access;
 using Aiursoft.Kanban.Services.Agent.Subagent;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -338,12 +339,15 @@ public class DailyReportBackgroundJob : IBackgroundJob
                     $"- ... and {omitted} more board(s) omitted to fit context budget."));
         }
 
+        var readableBoardIds = await KanbanAccessService.GetReadableBoardIdsAsync(db, userId);
+
         // ── Incomplete cards assigned to user, sorted by priority then due date ──
         var now = DateTime.UtcNow;
         var incompleteCards = await db.KanbanCards
             .Include(c => c.Column).ThenInclude(col => col.Board)
             .Include(c => c.Category)
             .Where(c => c.AssignedUserId == userId
+                && readableBoardIds.Contains(c.Column.BoardId)
                 && c.Column.ColumnStatus != ColumnStatus.Completed)
             .OrderBy(c => c.Priority)
             .ThenBy(c => c.DueDate == null ? 1 : 0)
@@ -422,6 +426,7 @@ public class DailyReportBackgroundJob : IBackgroundJob
                 .Include(c => c.Column).ThenInclude(col => col.Board)
                 .Include(c => c.Category)
                 .Where(c => c.AssignedUserId == userId
+                    && readableBoardIds.Contains(c.Column.BoardId)
                     && c.Column.ColumnStatus == ColumnStatus.Completed
                     && c.ActualEndTime >= todayStart)
                 .OrderByDescending(c => c.ActualEndTime)

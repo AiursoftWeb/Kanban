@@ -1,6 +1,3 @@
-using System.Net.Security;
-using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
 using Android.Content;
 using Aiursoft.Kanban.Android.Oidc;
 using Aiursoft.Kanban.SDK;
@@ -18,7 +15,6 @@ public sealed class AppSession : IDisposable
     private readonly ISharedPreferences _preferences;
     private readonly AndroidAccessTokenProvider _tokens;
     private readonly HttpClient _oidcHttp;
-    private readonly byte[] _pinnedCertificateHash;
     private ServiceProvider? _services;
     private OidcPkceClient? _oidc;
 
@@ -26,7 +22,6 @@ public sealed class AppSession : IDisposable
     {
         _preferences = context.GetSharedPreferences("kanban", FileCreationMode.Private)!;
         _tokens = new AndroidAccessTokenProvider(new AndroidKeystoreTokenStore(context));
-        _pinnedCertificateHash = LoadPinnedCertificateHash(context);
         _oidcHttp = new HttpClient(CreateHttpHandler());
         ConfigureApi(Endpoint);
 
@@ -154,13 +149,7 @@ public sealed class AppSession : IDisposable
         _oidcHttp.Dispose();
     }
 
-    private SocketsHttpHandler CreateHttpHandler() => new()
-    {
-        SslOptions = new SslClientAuthenticationOptions
-        {
-            RemoteCertificateValidationCallback = ValidateServerCertificate
-        }
-    };
+    private static SocketsHttpHandler CreateHttpHandler() => new();
 
     private void ConfigureApi(string endpoint)
     {
@@ -173,30 +162,6 @@ public sealed class AppSession : IDisposable
         services.AddHttpClient(string.Empty).ConfigurePrimaryHttpMessageHandler(CreateHttpHandler);
         _services = services.BuildServiceProvider();
         Api = _services.GetRequiredService<KanbanApiClient>();
-    }
-
-    private bool ValidateServerCertificate(
-        object _,
-        X509Certificate? certificate,
-        X509Chain? _chain,
-        SslPolicyErrors errors)
-    {
-        if (errors == SslPolicyErrors.None)
-        {
-            return true;
-        }
-        return certificate != null && CryptographicOperations.FixedTimeEquals(
-            certificate.GetCertHash(HashAlgorithmName.SHA256),
-            _pinnedCertificateHash);
-    }
-
-    private static byte[] LoadPinnedCertificateHash(Context context)
-    {
-        using var source = context.Resources!.OpenRawResource(Resource.Raw.kanban_server_leaf);
-        using var buffer = new MemoryStream();
-        source.CopyTo(buffer);
-        using var certificate = X509CertificateLoader.LoadCertificate(buffer.ToArray());
-        return certificate.GetCertHash(HashAlgorithmName.SHA256);
     }
 
     private static string NormalizeEndpoint(string? value)

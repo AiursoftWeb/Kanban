@@ -225,11 +225,12 @@ public class CardReadTools(
             _ => "incomplete"
         };
 
+        var readableBoardIds = await KanbanAccessService.GetReadableBoardIdsAsync(db, userId);
         var query = db.KanbanCards
             .Include(c => c.Category)
             .Include(c => c.Column).ThenInclude(col => col.Board)
             .Include(c => c.AssignedUser)
-            .Where(c => c.AssignedUserId == userId);
+            .Where(c => c.AssignedUserId == userId && readableBoardIds.Contains(c.Column.BoardId));
 
         if (boardId.HasValue)
             query = query.Where(c => c.Column.BoardId == boardId.Value);

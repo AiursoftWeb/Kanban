@@ -571,15 +571,17 @@ public class AgentService : IAgentService
     /// recently created cards (newest first). Card titles over 200 characters are
     /// truncated.
     /// </summary>
-    private string BuildRecentCardsBlock(string userId, int count = 10)
+    internal string BuildRecentCardsBlock(string userId, int count = 10)
     {
         using var scope = _scopeFactory.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
 
+        var readableBoardIds = KanbanAccessService.GetReadableBoardIds(db, userId);
         var recentCards = db.KanbanCards
             .Include(c => c.Column)
             .ThenInclude(col => col.Board)
-            .Where(c => c.Column.Board.UserId == userId || c.AssignedUserId == userId)
+            .Where(c => c.Column.Board.UserId == userId ||
+                        (c.AssignedUserId == userId && readableBoardIds.Contains(c.Column.BoardId)))
             .OrderByDescending(c => c.CreationTime)
             .Take(count)
             .Select(c => new
@@ -622,15 +624,16 @@ public class AgentService : IAgentService
     /// sorted by priority (urgent first) then due date (earliest first).
     /// Card titles over 200 characters are truncated.
     /// </summary>
-    private string BuildAssignedCardsBlock(string userId)
+    internal string BuildAssignedCardsBlock(string userId)
     {
         using var scope = _scopeFactory.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<TemplateDbContext>();
 
+        var readableBoardIds = KanbanAccessService.GetReadableBoardIds(db, userId);
         var assignedCards = db.KanbanCards
             .Include(c => c.Column)
             .ThenInclude(col => col.Board)
-            .Where(c => c.AssignedUserId == userId)
+            .Where(c => c.AssignedUserId == userId && readableBoardIds.Contains(c.Column.BoardId))
             .OrderBy(c => c.Priority)                         // Urgent(0) first, None(4) last
             .ThenBy(c => c.DueDate ?? DateTime.MaxValue)      // earliest due date first, nulls last
             .ThenByDescending(c => c.CreationTime)            // newest first within same bucket

@@ -2,6 +2,7 @@ using Aiursoft.Kanban.Entities;
 using Aiursoft.Kanban.Models.DailyReportViewModels;
 using Aiursoft.Kanban.Models.DashboardViewModels;
 using Aiursoft.Kanban.Services;
+using Aiursoft.Kanban.Services.Access;
 using Aiursoft.UiStack.Navigation;
 using Aiursoft.WebTools.Attributes;
 using Microsoft.AspNetCore.Authorization;
@@ -65,12 +66,15 @@ public class DashboardController(
             .OrderBy(board => board.Name, StringComparer.CurrentCulture)
             .ToList();
 
+        var readableBoardIds = await KanbanAccessService.GetReadableBoardIdsAsync(db, userId);
         var assignedTasksQuery = db.KanbanCards
             .Include(card => card.CardLabels)
                 .ThenInclude(link => link.Label)
             .Include(card => card.Column)
                 .ThenInclude(column => column.Board)
-            .Where(card => card.AssignedUserId == userId && card.Column.ColumnStatus != ColumnStatus.Completed);
+            .Where(card => card.AssignedUserId == userId &&
+                           readableBoardIds.Contains(card.Column.BoardId) &&
+                           card.Column.ColumnStatus != ColumnStatus.Completed);
 
         var assignedTaskCount = await assignedTasksQuery.CountAsync();
         var overdueTaskCount = await assignedTasksQuery
