@@ -172,7 +172,10 @@ public class CategoryAgentToolTests : TestBase
             await cards.GetCardById(cardId), await cards.SearchCards("Selected card"),
             await cards.GetMyTasks(), await cards.GetOverdueCards(boardId),
             await cards.GetCardsByPriority(boardId, "None"),
-            await cards.GetCardsByDateRange("2026-01-01", "2027-01-01", dateType: "created"),
+            await cards.GetCardsByDateRange(
+                DateTime.UtcNow.AddDays(-1).ToString("yyyy-MM-dd"),
+                DateTime.UtcNow.AddDays(1).ToString("yyyy-MM-dd"),
+                dateType: "created"),
             await fresh.GetRequiredService<BoardReadTools>().GetBoardById(boardId),
             await fresh.GetRequiredService<ColumnReadTools>().GetCardsInColumn(columnId)
         })
